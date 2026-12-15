@@ -209,7 +209,6 @@ export const PAGES: DocPage[] = [
     description,
     soon: true,
     blocks: [
-      p(description),
       {
         type: 'note',
         text: 'Not built yet. This page holds its place in the docs; the component, its demo and its props come when it is ready.',
