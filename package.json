@@ -1,0 +1,35 @@
+{
+  "name": "liquidglass-docs",
+  "private": true,
+  "description": "The liquidglass docs site.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check --deny-warnings",
+    "fix": "vp check --fix"
+  },
+  "dependencies": {
+    "@liquidglass/core": "file:../liquidglass/packages/core",
+    "@liquidglass/react": "file:../liquidglass/packages/react",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "nitro": "3.0.261211-rc",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "vite-plus": "1.10.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}
