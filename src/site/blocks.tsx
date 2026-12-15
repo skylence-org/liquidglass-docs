@@ -1,8 +1,17 @@
 import type { ReactNode } from 'react'
 
-import type { Block } from '../docs/content.ts'
+import type { Block, DemoId } from '../docs/content.ts'
+import { ButtonDemo } from '../docs/demos/button-demo.tsx'
+// Vite's ?raw import gives the file's text as the default export, which the lint cannot see.
+// oxlint-disable-next-line import/default
+import buttonSource from '../docs/demos/button-demo.tsx?raw'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
+
+/** Each live example, and the file it is in, shown as its code. */
+const DEMOS: Record<DemoId, { view: () => ReactNode; source: string }> = {
+  'button-demo': { view: ButtonDemo, source: buttonSource },
+}
 
 /** Heading ids come from the heading text. */
 export const anchor = (text: string): string =>
@@ -49,6 +58,15 @@ export function BlockView({ block }: { block: Block }): ReactNode {
     }
     case 'code': {
       return <CodeBlock code={block.code} title={block.title} />
+    }
+    case 'demo': {
+      const { view: View, source } = DEMOS[block.demo]
+      return (
+        <div className="mt-6 flex flex-col gap-3">
+          <View />
+          <CodeBlock code={source} title={`${block.demo}.tsx`} />
+        </div>
+      )
     }
   }
 }

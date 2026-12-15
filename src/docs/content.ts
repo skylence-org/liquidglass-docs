@@ -7,8 +7,13 @@ export type Block =
   | { type: 'list'; items: string[] }
   | { type: 'note'; text: string }
   | { type: 'code'; code: string; title?: string }
+  /** A live example from src/docs/demos, shown with its own source. */
+  | { type: 'demo'; demo: DemoId }
 
-export type DocGroup = 'start'
+/** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
+export type DemoId = 'button-demo'
+
+export type DocGroup = 'start' | 'glass'
 
 export type DocPage = {
   slug: string
@@ -18,7 +23,10 @@ export type DocPage = {
   blocks: Block[]
 }
 
-export const GROUPS: { id: DocGroup; title: string }[] = [{ id: 'start', title: 'Get started' }]
+export const GROUPS: { id: DocGroup; title: string }[] = [
+  { id: 'start', title: 'Get started' },
+  { id: 'glass', title: 'Glass' },
+]
 
 const h = (text: string): Block => ({ type: 'h', text })
 const p = (text: string): Block => ({ type: 'p', text })
@@ -125,6 +133,37 @@ export const PAGES: DocPage[] = [
         '`<Glass>` renders a div with `data-glass` and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image, a canvas or a ref to one.',
       ),
       { type: 'code', title: 'hero.tsx', code: REACT },
+    ],
+  },
+  {
+    slug: 'button',
+    group: 'glass',
+    title: 'Button glass',
+    description: "Liquid Glass UI's button glass, over a backdrop you pass in.",
+    blocks: [
+      p(
+        'A pill of clear glass over a canvas. Where WebGL2 is available it bends the backdrop at its rim, tints it, lights its rim and casts its shadow, drawn by the same shader as Liquid Glass UI, so the two match pixel for pixel. Elsewhere it is the CSS material.',
+      ),
+      { type: 'demo', demo: 'button-demo' },
+      h('Backdrop'),
+      p(
+        'The glass draws only what you pass as `backdrop`: an image or a canvas under it, or a ref to one. Page content between the backdrop and the glass does not show through. Pass `live` when the canvas keeps changing, so it is read again on every frame.',
+      ),
+      h('Props'),
+      {
+        type: 'list',
+        items: [
+          '`backdrop`: the image or canvas under the glass, or a ref to it. Read when the glass mounts.',
+          '`live`: read the backdrop again on every frame. Default false.',
+          "`refraction`: how far the very edge reads into the glass, in CSS pixels. Default: the kit's own.",
+          '`tier`: the highest tier to use (`css`, `svg` or `webgl2`).',
+          'Everything else goes to the `div`, `className` and `children` included.',
+        ],
+      },
+      {
+        type: 'note',
+        text: 'This is the look. A press does not light it or make it swell yet, and the glass is a `div`: put a `<button>` inside it, or wait for the Button component, which brings the keyboard, focus and the press.',
+      },
     ],
   },
 ]

@@ -47,6 +47,8 @@ export default defineConfig({
       // DOM types (Document, MediaQueryList) are not readonly, so every function that takes one
       // would need a wrapper type.
       'typescript/prefer-readonly-parameter-types': 'off',
+      // A stylesheet is imported for its effect; the demos show that import as users write it.
+      'import/no-unassigned-import': ['error', { allow: ['**/*.css'] }],
     },
     options: {
       typeAware: true,
@@ -72,7 +74,9 @@ export default defineConfig({
       },
     ],
   },
-  resolve: { conditions },
+  // The library is linked from its own checkout, which has its own node_modules. Its imports of
+  // itself and of React resolve from here, so the page has one copy of each.
+  resolve: { conditions, dedupe: ['react', 'react-dom', '@skylence-ai/liquidglass', '@skylence-ai/liquidglass-react'] },
   ssr: { resolve: { conditions: ['@liquidglass/source', 'module', 'node', 'development|production'] } },
   plugins: [
     tailwindcss(),
