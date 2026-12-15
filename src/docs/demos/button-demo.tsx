@@ -71,6 +71,7 @@ export function ButtonDemo(): ReactNode {
       />
       <Glass
         backdrop={scene}
+        interactive
         tint={0}
         className="flex h-16 items-center gap-2.5 rounded-full px-8 text-lg font-semibold text-foreground"
       >
