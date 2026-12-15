@@ -69,14 +69,12 @@ export function ButtonDemo(): ReactNode {
         aria-hidden
         className="absolute inset-0 -z-10 size-full bg-stage text-black/10 dark:text-white/10"
       />
-      <Glass
-        backdrop={scene}
-        interactive
-        tint={0}
-        className="flex h-16 items-center gap-2.5 rounded-full px-8 text-lg font-semibold text-foreground"
-      >
-        <HugeiconsIcon icon={PlayIcon} className="size-5" />
-        Play
+      <Glass backdrop={scene} interactive tint={0} className="h-16 rounded-full text-lg font-semibold text-foreground">
+        {/* The glass is a div: a real button inside it brings the pointer, focus and keyboard. */}
+        <button type="button" className="flex h-full cursor-pointer items-center gap-2.5 rounded-full px-8">
+          <HugeiconsIcon icon={PlayIcon} className="size-5" />
+          Play
+        </button>
       </Glass>
     </div>
   )
