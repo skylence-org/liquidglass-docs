@@ -28,6 +28,7 @@ export function DocsSidebar(): ReactNode {
             {PAGES.filter((page) => page.group === group.id).map((page) => (
               <DocLink key={page.slug} page={page} className={row(pathname === pathOf(page))}>
                 <span className="truncate">{page.title}</span>
+                {page.soon && <span className="ml-auto text-micro text-faint">{UI.nav.soon}</span>}
               </DocLink>
             ))}
           </div>

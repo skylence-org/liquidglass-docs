@@ -21,6 +21,8 @@ export type DocPage = {
   title: string
   description: string
   blocks: Block[]
+  /** A component that is planned but not built yet: the sidebar marks it Soon. */
+  soon?: true
 }
 
 export const GROUPS: { id: DocGroup; title: string }[] = [
@@ -60,6 +62,38 @@ export function Hero() {
     </div>
   )
 }`
+
+/** The components still to come, in the order Liquid Glass UI's docs list them: slug, title, what it is. */
+const PLANNED: [slug: string, title: string, description: string][] = [
+  [
+    'action-button',
+    'Action Button',
+    'A button that runs its action in place and shows how it went: working, done or failed.',
+  ],
+  ['tabs', 'Tabs', 'A segmented control whose glass lens slides to the tab you pick.'],
+  ['badge', 'Badge', 'A small glass label for a count or a status.'],
+  [
+    'slide-to-confirm',
+    'Slide to Confirm',
+    'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
+  ],
+  ['card', 'Card', 'A frosted glass panel that holds content and keeps it readable over anything.'],
+  ['slider', 'Slider', 'A range slider with a glass thumb.'],
+  ['switch', 'Switch', 'An on and off switch with a glass knob.'],
+  ['checkbox', 'Checkbox', 'A checkbox in glass.'],
+  ['select', 'Select', 'A select whose list of options opens in glass.'],
+  ['button-group', 'Button Group', 'Buttons that sit together on one strip of glass, like a toolbar.'],
+  ['dropdown-menu', 'Dropdown Menu', 'A menu of actions that drops down from a glass button.'],
+  ['popover', 'Popover', 'Floating glass content anchored to the element that opens it.'],
+  ['menu', 'Menu', 'A menu of actions and choices on a glass surface.'],
+  ['search', 'Search', 'A search field and its results, in glass.'],
+  ['input', 'Input', 'A text field in glass that shows its error under it.'],
+  ['dialog', 'Dialog', 'A modal glass pane, alerts included.'],
+  ['accordion', 'Accordion', 'Sections of glass that open and close.'],
+  ['toast', 'Toast', 'Short glass notices that stack at the edge of the screen.'],
+  ['date-reel', 'Date Reel', 'A date and time input made of spinning wheels.'],
+  ['sweep', 'Sweep', 'A page turn: a wave of colour that crosses the screen while the page changes behind it.'],
+]
 
 export const PAGES: DocPage[] = [
   {
@@ -168,6 +202,20 @@ export const PAGES: DocPage[] = [
       },
     ],
   },
+  ...PLANNED.map(([slug, title, description]): DocPage => ({
+    slug,
+    group: 'glass',
+    title,
+    description,
+    soon: true,
+    blocks: [
+      p(description),
+      {
+        type: 'note',
+        text: 'Not built yet. This page holds its place in the docs; the component, its demo and its props come when it is ready.',
+      },
+    ],
+  })),
 ]
 
 export const pageBySlug = (slug: string): DocPage | undefined => PAGES.find((page) => page.slug === slug)
