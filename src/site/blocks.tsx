@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { Block, DemoId } from '../docs/content.ts'
+import type { Block, DemoId, PropRow } from '../docs/content.ts'
 import { ButtonDemo } from '../docs/demos/button-demo.tsx'
 // Vite's ?raw import gives the file's text as the default export, which the lint cannot see.
 // oxlint-disable-next-line import/default
@@ -68,5 +68,37 @@ export function BlockView({ block }: { block: Block }): ReactNode {
         </div>
       )
     }
+    case 'props':
+      return <PropsTable rows={block.rows} />
   }
+}
+
+/** A component's API reference: one row per prop. */
+function PropsTable({ rows }: { rows: PropRow[] }): ReactNode {
+  return (
+    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+      <table className="w-full border-collapse text-left text-ui">
+        <thead className="text-muted-foreground">
+          <tr className="border-b border-border">
+            <th className="px-4 py-2.5 font-medium">Prop</th>
+            <th className="px-4 py-2.5 font-medium">Type</th>
+            <th className="px-4 py-2.5 font-medium">Default</th>
+            <th className="px-4 py-2.5 font-medium">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.name} className="border-b border-border align-top last:border-b-0">
+              <td className="px-4 py-2.5 font-mono whitespace-nowrap text-foreground">{row.name}</td>
+              <td className="px-4 py-2.5 font-mono text-muted-foreground">{row.type}</td>
+              <td className="px-4 py-2.5 font-mono whitespace-nowrap text-muted-foreground">{row.default ?? '-'}</td>
+              <td className="px-4 py-2.5 text-muted-foreground">
+                <Inline text={row.description} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
 }

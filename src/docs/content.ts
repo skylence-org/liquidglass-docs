@@ -1,6 +1,8 @@
 // The single source of truth for the documentation. Plain data, no React: the site renders it,
 // and vite.config.ts reads it to list the pages to prerender.
 
+import { CORE, LINK, REACT, USAGE } from './samples.ts'
+
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'h'; text: string }
@@ -9,9 +11,14 @@ export type Block =
   | { type: 'code'; code: string; title?: string }
   /** A live example from src/docs/demos, shown with its own source. */
   | { type: 'demo'; demo: DemoId; code?: boolean }
+  /** A component's props, as a table. */
+  | { type: 'props'; rows: PropRow[] }
 
 /** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type DemoId = 'button-demo'
+
+/** One row of a component's API reference. */
+export type PropRow = { name: string; type: string; default?: string; description: string }
 
 export type DocGroup = 'start' | 'glass'
 
@@ -32,36 +39,6 @@ export const GROUPS: { id: DocGroup; title: string }[] = [
 
 const h = (text: string): Block => ({ type: 'h', text })
 const p = (text: string): Block => ({ type: 'p', text })
-
-const CORE = `import '@skylence-ai/liquidglass/glass.css'
-import { createGlass } from '@skylence-ai/liquidglass'
-
-const card = document.querySelector<HTMLElement>('.card')
-const photo = document.querySelector<HTMLImageElement>('img.backdrop')
-
-if (card && photo) {
-  // The webgl2 tier, drawn from the image under the glass.
-  const glass = createGlass(card, { backdrop: photo })
-
-  // When the card goes away:
-  glass.destroy()
-}`
-
-const REACT = `import '@skylence-ai/liquidglass/glass.css'
-import { Glass } from '@skylence-ai/liquidglass-react'
-import { useRef } from 'react'
-
-export function Hero() {
-  const photo = useRef<HTMLImageElement>(null)
-  return (
-    <div className="relative">
-      <img ref={photo} src="/hero.jpg" alt="" />
-      <Glass backdrop={photo} className="absolute inset-x-6 bottom-6 rounded-3xl p-6">
-        Glass over the photo.
-      </Glass>
-    </div>
-  )
-}`
 
 /** The components still to come, in the order Liquid Glass UI's docs list them: slug, title, what it is. */
 const PLANNED: [slug: string, title: string, description: string][] = [
@@ -138,7 +115,7 @@ export const PAGES: DocPage[] = [
         type: 'list',
         items: [
           '`@skylence-ai/liquidglass`: the material, the tier detection and `createGlass`. It has no framework in it.',
-          '`@skylence-ai/liquidglass-react`: `<Glass>`, a div of glass that calls `createGlass` once it has mounted.',
+          '`@skylence-ai/liquidglass-react`: `<Glass>`, a div of glass, `<GlassButton>`, a button of glass, and `useGlass` for glass on an element of your own.',
         ],
       },
     ],
@@ -175,30 +152,108 @@ export const PAGES: DocPage[] = [
     slug: 'button',
     group: 'glass',
     title: 'Button',
-    description: "Liquid Glass UI's button glass, over a backdrop you pass in.",
+    description: 'A button made of glass. It swells under the pointer and bends the backdrop behind it.',
     blocks: [
       p(
-        'A pill of clear glass over a canvas. Where WebGL2 is available it bends the backdrop at its rim, tints it, lights its rim and casts its shadow, drawn by the same shader as Liquid Glass UI, so the two match pixel for pixel. Elsewhere it is the CSS material.',
+        "`GlassButton` is a real `<button>` that is the glass itself. Over a backdrop you pass in, and where WebGL2 is available, it bends that backdrop at its rim, lights its rim and casts its shadow, drawn by the same shader as Liquid Glass UI's GlassButton, and it swells under the mouse and grows when pressed. Elsewhere it keeps the look Liquid Glass UI's button has before its glass draws.",
       ),
       { type: 'demo', demo: 'button-demo' },
+      h('Usage'),
+      { type: 'code', title: 'player.tsx', code: USAGE },
+      p(
+        'Import `glass.css` once. It holds the button\'s sizes, layout and fallback look, so the button needs no Tailwind; your own classes override all of it. `type` is `"button"` unless you pass another, and `onClick`, `disabled`, `className` and every other attribute go to the `<button>`.',
+      ),
+      h('Sizes'),
+      p(
+        '`size` is `sm`, `md`, `lg` or `xl`: 32, 40, 48 or 64 px high, with the padding, gap, type size and icon size of each. `md` is the default. It is a pill unless you give it corners of your own: a `rounded-*` class, or `border-radius` in a class of yours, and the glass takes them.',
+      ),
+      h('Icons'),
+      p(
+        "`icon` takes any element, such as a Hugeicons or Lucide icon. It sits after the label unless `iconPosition` is `start`, and an `svg` inside the button gets the size that goes with the button's size. An icon-only button needs an `aria-label`.",
+      ),
       h('Backdrop'),
       p(
-        'The glass draws only what you pass as `backdrop`: an image or a canvas under it, or a ref to one. Page content between the backdrop and the glass does not show through. Pass `live` when the canvas keeps changing, so it is read again on every frame.',
+        'The glass draws only what you pass as `backdrop`: an image or a canvas under it, or a ref to one, read when the button mounts. Page content between the backdrop and the button does not show through. Pass `live` when the canvas keeps changing. With no backdrop, or no WebGL2, the button keeps its fallback look: a thin border, a 60% white fill (10% in the dark), a blur and a small shadow.',
       ),
-      h('Props'),
+      p(
+        'Once the glass draws, the button sets `data-glass-tone` to `light` or `dark`, and its text turns dark or white with it.',
+      ),
+      h('API reference'),
+      {
+        type: 'props',
+        rows: [
+          {
+            name: 'size',
+            type: "'sm' | 'md' | 'lg' | 'xl'",
+            default: "'md'",
+            description: 'Height 32, 40, 48 or 64 px.',
+          },
+          { name: 'icon', type: 'ReactNode', description: 'An icon element, beside the label.' },
+          {
+            name: 'iconPosition',
+            type: "'start' | 'end'",
+            default: "'end'",
+            description: 'Which side of the label the icon is on.',
+          },
+          {
+            name: 'backdrop',
+            type: 'image, canvas or a ref to one',
+            description: 'What the glass draws from, on the webgl2 tier.',
+          },
+          {
+            name: 'interactive',
+            type: 'boolean',
+            default: 'true',
+            description: 'Swell under the mouse, grow and light up under a press.',
+          },
+          {
+            name: 'tint',
+            type: 'number',
+            default: '0.6',
+            description: "How much of the glass's own colour covers the backdrop: 0 is clear, 1 opaque.",
+          },
+          {
+            name: 'refraction',
+            type: 'number',
+            description: "How far the very edge reads into the glass, in CSS pixels. Default: Liquid Glass UI's own.",
+          },
+          {
+            name: 'live',
+            type: 'boolean',
+            default: 'false',
+            description: 'Read the backdrop again on every frame, for a canvas that changes.',
+          },
+          {
+            name: 'tier',
+            type: "'css' | 'svg' | 'webgl2'",
+            default: "'webgl2'",
+            description: 'The highest tier to use.',
+          },
+          {
+            name: '…rest',
+            type: 'button attributes',
+            description: 'Passed to the `<button>`: `onClick`, `disabled`, `type`, `className`, `ref` and the rest.',
+          },
+        ],
+      },
+      h('Accessibility'),
       {
         type: 'list',
         items: [
-          '`backdrop`: the image or canvas under the glass, or a ref to it. Read when the glass mounts.',
-          '`live`: read the backdrop again on every frame. Default false.',
-          "`refraction`: how far the very edge reads into the glass, in CSS pixels. Default: the kit's own.",
-          '`tier`: the highest tier to use (`css`, `svg` or `webgl2`).',
-          'Everything else goes to the `div`, `className` and `children` included.',
+          'A native `<button>`: focus, Enter, Space, `disabled` and forms work as they always do.',
+          'Holding Space or Enter on the focused button lights its glass as a press does, until the key is up. A disabled button never lights or swells, and one that disables itself when clicked lets go of its hover and press.',
+          'The glass canvas is `aria-hidden`; only your label is announced.',
+          'Under reduced motion it does not swell, and the light under a press comes and goes at once.',
         ],
       },
+      h('On a link'),
+      p(
+        'For a link that looks like the button, such as a router `Link`, give your element `data-glass`, `data-glass-button` and `data-glass-size`, and put the glass on it with `useGlass`.',
+      ),
+      { type: 'code', title: 'docs-link.tsx', code: LINK },
       {
         type: 'note',
-        text: 'This is the look. A press does not light it or make it swell yet, and the glass is a `div`: put a `<button>` inside it, or wait for the Button component, which brings the keyboard, focus and the press.',
+        text: 'Not here yet, from Liquid Glass UI\'s GlassButton: tinted glass (`material="tinted"`), a label that changes letter by letter out of a blur, the pull of a held button, `tempo`, and `asChild` (use `useGlass` on your own element instead).',
       },
     ],
   },

@@ -1,7 +1,7 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import { PlayIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Glass } from '@skylence-ai/liquidglass-react'
+import { GlassButton } from '@skylence-ai/liquidglass-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 const COLS = 13
@@ -43,7 +43,8 @@ function paint(canvas: HTMLCanvasElement): void {
 }
 
 // Clear glass bends whatever sits behind it: here, only a fine grid centred on the glass, on the
-// stage's own colour. Watch its lines bend at the rim.
+// stage's own colour. Watch its lines bend at the rim. The button is a real <button>: the pointer,
+// focus, Space and Enter are the browser's, and the glass answers them.
 export function ButtonDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
 
@@ -69,13 +70,9 @@ export function ButtonDemo(): ReactNode {
         aria-hidden
         className="absolute inset-0 -z-10 size-full bg-stage text-black/10 dark:text-white/10"
       />
-      <Glass backdrop={scene} interactive tint={0} className="h-16 rounded-full text-lg font-semibold text-foreground">
-        {/* The glass is a div: a real button inside it brings the pointer, focus and keyboard. */}
-        <button type="button" className="flex h-full cursor-pointer items-center gap-2.5 rounded-full px-8">
-          <HugeiconsIcon icon={PlayIcon} className="size-5" />
-          Play
-        </button>
-      </Glass>
+      <GlassButton backdrop={scene} size="xl" tint={0} icon={<HugeiconsIcon icon={PlayIcon} />} iconPosition="start">
+        Play
+      </GlassButton>
     </div>
   )
 }
