@@ -1,0 +1,38 @@
+liquidglass-docs
+Copyright (c) 2026 Skylence
+
+This site's chrome (the frame, rails and rivets, the header dock with its Docs menu, the phone
+menu, the docs shell with its sidebar, table of contents and previous/next links, the code
+blocks, the type scale, the colour tokens, the light and dark themes, the focus ring and the
+press motion) and its styles are ported from the docs site of Liquid Glass UI:
+
+  Liquid Glass UI
+  https://github.com/bilalgursen/liquid-glass
+  Ported from commit ce60ac1.
+  MIT License, Copyright (c) 2026 Bilal Abdullah Gürşen
+
+The ported code lives in src/styles.css, src/lib/utils.ts, src/components/ui/, src/site/,
+src/routes/ and the page and block model of src/docs/content.ts.
+Its licence follows.
+
+MIT License
+
+Copyright (c) 2026 Bilal Abdullah Gürşen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
