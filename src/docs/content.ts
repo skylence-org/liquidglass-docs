@@ -23,8 +23,8 @@ export const GROUPS: { id: DocGroup; title: string }[] = [{ id: 'start', title: 
 const h = (text: string): Block => ({ type: 'h', text })
 const p = (text: string): Block => ({ type: 'p', text })
 
-const CORE = `import '@liquidglass/core/glass.css'
-import { createGlass } from '@liquidglass/core'
+const CORE = `import '@skylence-ai/liquidglass/glass.css'
+import { createGlass } from '@skylence-ai/liquidglass'
 
 const card = document.querySelector<HTMLElement>('.card')
 const photo = document.querySelector<HTMLImageElement>('img.backdrop')
@@ -37,8 +37,8 @@ if (card && photo) {
   glass.destroy()
 }`
 
-const REACT = `import '@liquidglass/core/glass.css'
-import { Glass } from '@liquidglass/react'
+const REACT = `import '@skylence-ai/liquidglass/glass.css'
+import { Glass } from '@skylence-ai/liquidglass-react'
 import { useRef } from 'react'
 
 export function Hero() {
@@ -65,7 +65,7 @@ export const PAGES: DocPage[] = [
       ),
       h('CSS first'),
       p(
-        '`@liquidglass/core/glass.css` gives any element with `data-glass` a frosted material from CSS alone, before any script runs. It sits in the `components` cascade layer with no specificity, so your own classes and Tailwind utilities override it in any load order.',
+        '`@skylence-ai/liquidglass/glass.css` gives any element with `data-glass` a frosted material from CSS alone, before any script runs. It sits in the `components` cascade layer with no specificity, so your own classes and Tailwind utilities override it in any load order.',
       ),
       p(
         'Dark mode, reduced transparency, more contrast and forced colours are states of the material. The opaque states follow the page theme.',
@@ -93,8 +93,8 @@ export const PAGES: DocPage[] = [
       {
         type: 'list',
         items: [
-          '`@liquidglass/core`: the material, the tier detection and `createGlass`. It has no framework in it.',
-          '`@liquidglass/react`: `<Glass>`, a div of glass that calls `createGlass` once it has mounted.',
+          '`@skylence-ai/liquidglass`: the material, the tier detection and `createGlass`. It has no framework in it.',
+          '`@skylence-ai/liquidglass-react`: `<Glass>`, a div of glass that calls `createGlass` once it has mounted.',
         ],
       },
     ],
@@ -103,15 +103,17 @@ export const PAGES: DocPage[] = [
     slug: 'installation',
     group: 'start',
     title: 'Installation',
-    description: 'How the packages will be imported once they are published.',
+    description: 'Install the packages from npm and import the material.',
     blocks: [
+      p('Install the core, or the React package, which brings the core with it.'),
       {
-        type: 'note',
-        text: 'liquidglass is not published yet. The packages exist in the repository, and the imports on this page are the ones they will have on npm.',
+        type: 'code',
+        title: 'Terminal',
+        code: 'npm install @skylence-ai/liquidglass\n# or, for React\nnpm install @skylence-ai/liquidglass-react',
       },
       h('The material'),
       p('Import the stylesheet once. Every element with `data-glass` then gets the frosted material, with no script.'),
-      { type: 'code', title: 'main.ts', code: `import '@liquidglass/core/glass.css'` },
+      { type: 'code', title: 'main.ts', code: `import '@skylence-ai/liquidglass/glass.css'` },
       { type: 'code', title: 'index.html', code: '<div class="card" data-glass>Glass</div>' },
       h('Refraction'),
       p(
