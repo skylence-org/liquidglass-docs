@@ -1,6 +1,6 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import { Glass } from '@skylence-ai/liquidglass-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 
 /** The backdrop: flat shapes on a canvas, for the glass to bend. */
 function paint(canvas: HTMLCanvasElement): void {
@@ -26,26 +26,22 @@ function paint(canvas: HTMLCanvasElement): void {
 
 export function ButtonDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
-  const [painted, setPainted] = useState(false)
 
+  // The glass notices the canvas's new size and draws again.
   useEffect(() => {
-    if (scene.current === null) return
-    paint(scene.current)
-    setPainted(true)
+    if (scene.current !== null) paint(scene.current)
   }, [])
 
   return (
     <div className="relative h-72 overflow-hidden rounded-xl bg-[#f2efe8]">
       <canvas ref={scene} className="absolute inset-0 size-full" />
       <div className="absolute inset-0 grid place-items-center">
-        {painted && (
-          <Glass
-            backdrop={scene}
-            className="grid h-16 w-56 place-items-center rounded-full text-[15px] font-semibold text-neutral-900"
-          >
-            Continue
-          </Glass>
-        )}
+        <Glass
+          backdrop={scene}
+          className="grid h-16 w-56 place-items-center rounded-full text-[15px] font-semibold text-neutral-900"
+        >
+          Continue
+        </Glass>
       </div>
     </div>
   )
