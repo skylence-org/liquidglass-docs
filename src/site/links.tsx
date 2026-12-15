@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 
-import type { DocPage } from '../docs/content.ts'
+import { INTRODUCTION, type DocPage } from '../docs/content.ts'
 
 /**
  * A link is the current page only on that exact page. TanStack's default also marks every
@@ -10,11 +10,12 @@ import type { DocPage } from '../docs/content.ts'
  */
 export const exactActive = { exact: true } as const
 
-/** Links to a docs page. Other props (ref, handlers) reach the <a>, so it works inside shadcn's
- * `asChild` slots. */
+/** Links to a docs page (the Introduction is /docs itself). Other props (ref, handlers) reach the
+ * <a>, so it works inside shadcn's `asChild` slots. */
 export function DocLink({
   page,
   ...rest
 }: { page: DocPage } & Omit<ComponentPropsWithRef<'a'>, 'href' | 'target'>): ReactNode {
+  if (page.slug === INTRODUCTION) return <Link {...rest} to="/docs" activeOptions={exactActive} />
   return <Link {...rest} to="/docs/$slug" params={{ slug: page.slug }} activeOptions={exactActive} />
 }

@@ -27,9 +27,6 @@ export function SiteFooter(): ReactNode {
         </div>
         <nav aria-label={UI.nav.docs} className="flex flex-col gap-2">
           <p className={head}>{UI.nav.docs}</p>
-          <Link to="/docs" activeOptions={exactActive} className={link}>
-            {UI.nav.overview}
-          </Link>
           {PAGES.map((page) => (
             <DocLink key={page.slug} page={page} className={link}>
               {page.title}

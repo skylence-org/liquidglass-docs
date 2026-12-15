@@ -1,9 +1,9 @@
-import { Link, useLocation } from '@tanstack/react-router'
+import { useLocation } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
-import { GROUPS, PAGES } from '../docs/content.ts'
+import { GROUPS, PAGES, pathOf } from '../docs/content.ts'
 import { column } from './chrome.tsx'
-import { DocLink, exactActive } from './links.tsx'
+import { DocLink } from './links.tsx'
 import { UI } from './ui.ts'
 
 // The focus ring sits inside the row: the scrolling list would clip one drawn outside it.
@@ -22,14 +22,11 @@ export function DocsSidebar(): ReactNode {
         aria-label={UI.nav.docs}
         className="flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto overscroll-contain text-ui [scrollbar-width:thin]"
       >
-        <Link to="/docs" activeOptions={exactActive} className={row(pathname === '/docs')}>
-          {UI.nav.overview}
-        </Link>
         {GROUPS.map((group) => (
           <div key={group.id} className="flex flex-col gap-0.5">
             <p className={heading}>{group.title}</p>
             {PAGES.filter((page) => page.group === group.id).map((page) => (
-              <DocLink key={page.slug} page={page} className={row(pathname === `/docs/${page.slug}`)}>
+              <DocLink key={page.slug} page={page} className={row(pathname === pathOf(page))}>
                 <span className="truncate">{page.title}</span>
               </DocLink>
             ))}

@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import { nitro } from 'nitro/vite'
 import { defineConfig } from 'vite-plus'
 
-import { PAGES } from './src/docs/content.ts'
+import { PAGES, pathOf } from './src/docs/content.ts'
 
 const ignored = [
   '**/node_modules/**',
@@ -19,7 +19,7 @@ const ignored = [
  * Every page of the site, read from the docs content, and the 404 page (static hosts serve
  * /404.html for unknown addresses). The prerenderer writes each one as static HTML.
  */
-const pages = ['/', '/docs', ...PAGES.map((page) => `/docs/${page.slug}`), '/404']
+const pages = ['/', ...PAGES.map((page) => pathOf(page)), '/404']
 
 // The library is read from its source (the @liquidglass/source export condition), so it needs no
 // build first.

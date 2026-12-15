@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import { useCallback, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 import {
@@ -11,7 +10,7 @@ import {
 } from '../components/ui/navigation-menu.tsx'
 import { PAGES } from '../docs/content.ts'
 import { cn } from '../lib/utils.ts'
-import { DocLink, exactActive } from './links.tsx'
+import { DocLink } from './links.tsx'
 import { UI } from './ui.ts'
 
 // The dock in the middle of the header: one highlight that slides between items, and the Docs
@@ -24,14 +23,6 @@ function DocsPanel(): ReactNode {
   return (
     <div className="flex w-[min(520px,calc(100vw-2rem))] flex-col gap-1 p-2">
       <ul className="flex flex-col gap-0.5">
-        <li>
-          <NavigationMenuLink asChild>
-            <Link to="/docs" activeOptions={exactActive} className={row}>
-              <span className="text-ui leading-none font-medium text-foreground">{UI.nav.overview}</span>
-              <span className="text-ui leading-snug text-muted-foreground">{UI.nav.overviewDescription}</span>
-            </Link>
-          </NavigationMenuLink>
-        </li>
         {PAGES.map((page) => (
           <li key={page.slug}>
             <NavigationMenuLink asChild>

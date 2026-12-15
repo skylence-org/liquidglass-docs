@@ -64,7 +64,7 @@ export function BlockView({ block }: { block: Block }): ReactNode {
       return (
         <div className="mt-6 flex flex-col gap-3">
           <View />
-          <CodeBlock code={source} title={`${block.demo}.tsx`} />
+          {block.code === false ? null : <CodeBlock code={source} title={`${block.demo}.tsx`} />}
         </div>
       )
     }

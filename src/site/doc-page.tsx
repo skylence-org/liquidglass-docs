@@ -101,32 +101,3 @@ export function DocArticle({ page }: { page: DocPage }): ReactNode {
     </div>
   )
 }
-
-/** /docs: every page of the docs as a card, by group. */
-export function DocsIndex(): ReactNode {
-  return (
-    <div className="flex min-w-0 flex-1 gap-12">
-      <article className={article}>
-        <header className="flex flex-col gap-3 pb-3">
-          <h1 className={title}>{UI.docs.title}</h1>
-          <p className="max-w-[60ch] text-lead text-muted-foreground">{UI.docs.description}</p>
-        </header>
-        {GROUPS.map((group) => (
-          <section key={group.id} className="flex flex-col gap-3">
-            <h2 className="pt-4 font-mono text-caption text-faint">{group.title}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {PAGES.filter((page) => page.group === group.id).map((page) => (
-                <li key={page.slug} className="flex">
-                  <DocLink page={page} className={`${card} flex-1 text-ui`}>
-                    <span className="font-medium text-foreground">{page.title}</span>
-                    <span className="leading-snug text-muted-foreground">{page.description}</span>
-                  </DocLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </article>
-    </div>
-  )
-}

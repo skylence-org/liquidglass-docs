@@ -8,8 +8,6 @@ export const THEME_KEY = 'liquidglass-theme'
 export const UI = {
   nav: {
     docs: 'Docs',
-    overview: 'Overview',
-    overviewDescription: 'Every page of the docs, in one list.',
     github: 'GitHub',
     skip: 'Skip to content',
     menu: 'Menu',

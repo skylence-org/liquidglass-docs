@@ -8,7 +8,7 @@ export type Block =
   | { type: 'note'; text: string }
   | { type: 'code'; code: string; title?: string }
   /** A live example from src/docs/demos, shown with its own source. */
-  | { type: 'demo'; demo: DemoId }
+  | { type: 'demo'; demo: DemoId; code?: boolean }
 
 /** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type DemoId = 'button-demo'
@@ -25,7 +25,7 @@ export type DocPage = {
 
 export const GROUPS: { id: DocGroup; title: string }[] = [
   { id: 'start', title: 'Get started' },
-  { id: 'glass', title: 'Glass' },
+  { id: 'glass', title: 'Components' },
 ]
 
 const h = (text: string): Block => ({ type: 'h', text })
@@ -71,6 +71,8 @@ export const PAGES: DocPage[] = [
       p(
         'liquidglass is liquid glass for the web. It starts as a CSS material you can put on any element, and adds refraction on top where the browser can draw it.',
       ),
+      // As on Liquid Glass UI's Introduction: the demo alone, its code is on its own page.
+      { type: 'demo', demo: 'button-demo', code: false },
       h('CSS first'),
       p(
         '`@skylence-ai/liquidglass/glass.css` gives any element with `data-glass` a frosted material from CSS alone, before any script runs. It sits in the `components` cascade layer with no specificity, so your own classes and Tailwind utilities override it in any load order.',
@@ -138,7 +140,7 @@ export const PAGES: DocPage[] = [
   {
     slug: 'button',
     group: 'glass',
-    title: 'Button glass',
+    title: 'Button',
     description: "Liquid Glass UI's button glass, over a backdrop you pass in.",
     blocks: [
       p(
@@ -169,3 +171,9 @@ export const PAGES: DocPage[] = [
 ]
 
 export const pageBySlug = (slug: string): DocPage | undefined => PAGES.find((page) => page.slug === slug)
+
+/** The page /docs itself shows, as Liquid Glass UI's docs do. */
+export const INTRODUCTION = 'introduction'
+
+/** Where a page lives: /docs for the Introduction, /docs/<slug> for the rest. */
+export const pathOf = (page: DocPage): string => (page.slug === INTRODUCTION ? '/docs' : `/docs/${page.slug}`)
