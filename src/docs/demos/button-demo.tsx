@@ -1,8 +1,24 @@
 import '@skylence-ai/liquidglass-react/glass.css'
+import { PlayIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { Glass } from '@skylence-ai/liquidglass-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 
-/** The backdrop: flat shapes on a canvas, for the glass to bend. */
+const COLS = 13
+const ROWS = 7
+const CELL = 40
+
+/** 1 around the middle of the grid, falling to 0 at its edge. */
+const fade = (col: number, row: number): number => {
+  const distance = Math.hypot((col - (COLS - 1) / 2) / (COLS / 2), (row - (ROWS - 1) / 2) / (ROWS / 2))
+  return Math.min(1, Math.max(0, (1 - distance) / 0.45))
+}
+
+/**
+ * The backdrop: the stage's own colour and a fine grid centred on the glass, each cell drawing its
+ * top and left line, fainter the further it is from the glass. Colours come from the stage, so
+ * the grid follows the theme.
+ */
 function paint(canvas: HTMLCanvasElement): void {
   const dpr = window.devicePixelRatio
   const { width, height } = canvas.getBoundingClientRect()
@@ -10,39 +26,57 @@ function paint(canvas: HTMLCanvasElement): void {
   canvas.height = Math.round(height * dpr)
   const ctx = canvas.getContext('2d')
   if (ctx === null) return
+  const style = getComputedStyle(canvas)
   ctx.scale(dpr, dpr)
-  ctx.fillStyle = '#f2efe8'
+  ctx.fillStyle = style.backgroundColor
   ctx.fillRect(0, 0, width, height)
-  const colours = ['#ff5a36', '#2f6bff', '#ffc531', '#16a34a']
-  for (const [i, colour] of colours.entries()) {
-    ctx.fillStyle = colour
-    ctx.fillRect(0, height * 0.18 + i * 22, width, 12)
+  const left = Math.round((width - COLS * CELL) / 2)
+  const top = Math.round((height - ROWS * CELL) / 2)
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const col = i % COLS
+    const row = Math.floor(i / COLS)
+    ctx.globalAlpha = fade(col, row)
+    ctx.fillStyle = style.color
+    ctx.fillRect(left + col * CELL, top + row * CELL, CELL, 1)
+    ctx.fillRect(left + col * CELL, top + row * CELL, 1, CELL)
   }
-  ctx.fillStyle = '#111111'
-  ctx.font = '600 44px system-ui, sans-serif'
-  ctx.textAlign = 'center'
-  ctx.fillText('liquidglass', width / 2, height * 0.82)
 }
 
+// Clear glass bends whatever sits behind it: here, only a fine grid centred on the glass, on the
+// stage's own colour. Watch its lines bend at the rim.
 export function ButtonDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
 
-  // The glass notices the canvas's new size and draws again.
   useEffect(() => {
-    if (scene.current !== null) paint(scene.current)
+    const canvas = scene.current
+    // A theme change repaints the grid; the glass notices the canvas and draws again.
+    const theme = new MutationObserver(() => {
+      if (canvas !== null) paint(canvas)
+    })
+    if (canvas !== null) {
+      paint(canvas)
+      theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    }
+    return () => {
+      theme.disconnect()
+    }
   }, [])
 
   return (
-    <div className="relative h-72 overflow-hidden rounded-xl bg-[#f2efe8]">
-      <canvas ref={scene} className="absolute inset-0 size-full" />
-      <div className="absolute inset-0 grid place-items-center">
-        <Glass
-          backdrop={scene}
-          className="grid h-16 w-56 place-items-center rounded-full text-[15px] font-semibold text-neutral-900"
-        >
-          Continue
-        </Glass>
-      </div>
+    <div className="relative isolate flex h-96 w-full items-center justify-center overflow-hidden rounded-xl bg-stage">
+      <canvas
+        ref={scene}
+        aria-hidden
+        className="absolute inset-0 -z-10 size-full bg-stage text-black/10 dark:text-white/10"
+      />
+      <Glass
+        backdrop={scene}
+        tint={0}
+        className="flex h-16 items-center gap-2.5 rounded-full px-8 text-lg font-semibold text-foreground"
+      >
+        <HugeiconsIcon icon={PlayIcon} className="size-5" />
+        Play
+      </Glass>
     </div>
   )
 }
