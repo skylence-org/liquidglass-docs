@@ -173,7 +173,7 @@ export const PAGES: DocPage[] = [
       ),
       h('Backdrop'),
       p(
-        'The glass draws only what you pass as `backdrop`: an image or a canvas under it, or a ref to one, read when the button mounts. Page content between the backdrop and the button does not show through. Pass `live` when the canvas keeps changing. With no backdrop, or no WebGL2, the button keeps its fallback look: a thin border, a 60% white fill (10% in the dark), a blur and a small shadow.',
+        'The glass draws only what you pass as `backdrop`: an image or a canvas under it, or a ref to one, read when the button mounts. Page content between the backdrop and the button does not show through. Pass `live` when the canvas keeps changing. With no backdrop, or no WebGL2, the button keeps its fallback look: a thin border, a 60% white fill (10% in the dark), a blur and a small shadow. Chromium also bends its rim there, through an SVG filter (the svg tier); `tier="css"` leaves that out.',
       ),
       p(
         'Once the glass draws, the button sets `data-glass-tone` to `light` or `dark`, and its text turns dark or white with it.',
