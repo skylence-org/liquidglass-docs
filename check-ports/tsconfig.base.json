@@ -1,0 +1,22 @@
+{
+  // Type-checks the samples in src/docs/ports against the library's real API. The site imports the
+  // library through symlinks in node_modules; preserveSymlinks keeps their imports ('vue',
+  // 'solid-js', '@angular/core') resolving from this project's node_modules, where the
+  // frameworks are installed, instead of from the library checkout, where they are not.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "customConditions": ["@liquidglass/source"],
+    "preserveSymlinks": true,
+    "types": [],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  }
+}

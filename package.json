@@ -9,7 +9,12 @@
     "build": "vp build",
     "preview": "vp preview",
     "check": "vp check --deny-warnings",
-    "fix": "vp check --fix"
+    "fix": "vp check --fix",
+    "check:ports": "npm run check:ports:vue && npm run check:ports:svelte && npm run check:ports:solid && npm run check:ports:angular",
+    "check:ports:vue": "vue-tsc --noEmit -p check-ports/tsconfig.vue.json",
+    "check:ports:svelte": "svelte-check --tsconfig check-ports/tsconfig.svelte.json --fail-on-warnings",
+    "check:ports:solid": "tsc -p check-ports/tsconfig.solid.json",
+    "check:ports:angular": "ngc -p check-ports/tsconfig.angular.json"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "4.5.0",
@@ -26,14 +31,31 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/router": "22.3.3",
+    "@skylence-ai/liquidglass-angular": "file:../liquidglass/packages/angular",
+    "@skylence-ai/liquidglass-solid": "file:../liquidglass/packages/solid",
+    "@skylence-ai/liquidglass-svelte": "file:../liquidglass/packages/svelte",
+    "@skylence-ai/liquidglass-vue": "file:../liquidglass/packages/vue",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
+    "rxjs": "7.8.2",
+    "solid-js": "1.9.21",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.1",
     "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-    "vite-plus": "1.10.0"
+    "vite-plus": "1.10.0",
+    "vue": "3.5.47",
+    "vue-tsc": "3.4.2"
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
