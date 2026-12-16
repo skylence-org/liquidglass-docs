@@ -56,13 +56,21 @@ export function Player({ onPlay }: { onPlay: () => void }) {
 
 export const LINK = `import { useGlass } from '@skylence-ai/liquidglass-react'
 import { Link } from '@tanstack/react-router'
-import { useRef, type RefObject } from 'react'
+import { useRef } from 'react'
 
-export function DocsLink({ backdrop }: { backdrop: RefObject<HTMLImageElement | null> }) {
+export function DocsLink() {
   const link = useRef<HTMLAnchorElement>(null)
-  useGlass(link, { backdrop, interactive: true })
+  useGlass(link, { material: 'tinted', interactive: true, pull: true })
   return (
-    <Link ref={link} to="/docs" data-glass="" data-glass-button="" data-glass-size="lg">
+    <Link
+      ref={link}
+      to="/docs"
+      data-glass=""
+      data-glass-button=""
+      data-glass-size="lg"
+      data-glass-material="tinted"
+      className="bg-violet-600 text-white"
+    >
       Read the docs
     </Link>
   )

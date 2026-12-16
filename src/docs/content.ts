@@ -207,7 +207,7 @@ export const PAGES: DocPage[] = [
       p(
         '`material="tinted"` makes the glass out of the button\'s own background class, then adds the light and the shadow. It draws no backdrop, so the colour is all you pass. Any class that sets a background works: a brand colour, a destructive red, or white with a border. Text colour is yours too.',
       ),
-      { type: 'demo', demo: 'button-pull', title: 'Hold and drag' },
+      { type: 'demo', demo: 'button-pull', title: 'Hold and drag (pull)' },
       p(
         'Press a button and drag: it follows the pointer a little way, stretches along the pull and thins across it, then swings back when you let go. A press that does not move is a click as ever, the keys move nothing, and under reduced motion nothing is pulled. The two round buttons follow from the point you pressed; the wide one waits until the pointer is past its edge. The ruler is plain canvas, there to read the stretch against. Pass `pull={false}` to keep a button still.',
       ),

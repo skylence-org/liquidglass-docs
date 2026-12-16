@@ -44,7 +44,8 @@ export const BUTTON_PROPS: PropRow[] = [
     name: 'pull',
     type: 'boolean',
     default: 'true',
-    description: 'Hold and drag: the button follows the pointer a little way, stretched, and swings back when let go.',
+    description:
+      'Hold and drag: the button follows the pointer a little way, stretched, and swings back when let go. Needs `interactive`: with `interactive={false}` there is no pull.',
   },
   {
     name: 'refraction',
