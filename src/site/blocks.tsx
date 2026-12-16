@@ -1,22 +1,9 @@
 import type { ReactNode } from 'react'
 
-import type { Block, DemoId, PropRow } from '../docs/content.ts'
-import { ButtonCornersDemo } from '../docs/demos/button-corners.tsx'
-import { ButtonDemo } from '../docs/demos/button-demo.tsx'
-import { ButtonLinkDemo } from '../docs/demos/button-link.tsx'
-import { ButtonPropsDemo } from '../docs/demos/button-props.tsx'
-import { ButtonScrimDemo } from '../docs/demos/button-scrim.tsx'
+import type { Block, PropRow } from '../docs/content.ts'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
-
-/** Each live example, by the file it is in. */
-const DEMOS: Record<DemoId, () => ReactNode> = {
-  'button-demo': ButtonDemo,
-  'button-props': ButtonPropsDemo,
-  'button-link': ButtonLinkDemo,
-  'button-scrim': ButtonScrimDemo,
-  'button-corners': ButtonCornersDemo,
-}
+import { DEMOS } from './demos.ts'
 
 /** The text of every demo file, shown as its code. */
 const SOURCES = import.meta.glob<string>('../docs/demos/*.tsx', { query: '?raw', import: 'default', eager: true })

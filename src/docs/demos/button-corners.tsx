@@ -28,8 +28,9 @@ function paint(canvas: HTMLCanvasElement): void {
   }
 }
 
-// A `rounded-*` class on the button sets the radius the glass is drawn with. Over evenly ruled
-// lines, the bend is easy to see where the sides run straight and where they turn.
+// A `rounded-*` class on the button sets the radius the glass is drawn with, clear or tinted. Over
+// evenly ruled lines, the bend of the clear one is easy to see where its sides run straight and
+// where they turn; the tinted one takes the same corners and no backdrop.
 export function ButtonCornersDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
 
@@ -67,7 +68,11 @@ export function ButtonCornersDemo(): ReactNode {
         >
           New project
         </GlassButton>
-        <GlassButton backdrop={scene} size="xl" className="rounded-2xl">
+        <GlassButton
+          size="xl"
+          material="tinted"
+          className="rounded-2xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+        >
           Open
         </GlassButton>
       </div>

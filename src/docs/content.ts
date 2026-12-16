@@ -1,6 +1,7 @@
 // The single source of truth for the documentation. Plain data, no React: the site renders it,
 // and vite.config.ts reads it to list the pages to prerender.
 
+import { BUTTON_PROPS } from './button-api.ts'
 import { CORE, LINK, REACT, USAGE } from './samples.ts'
 
 export type Block =
@@ -15,7 +16,14 @@ export type Block =
   | { type: 'props'; rows: PropRow[] }
 
 /** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
-export type DemoId = 'button-demo' | 'button-props' | 'button-link' | 'button-scrim' | 'button-corners'
+export type DemoId =
+  | 'button-demo'
+  | 'button-props'
+  | 'button-link'
+  | 'button-scrim'
+  | 'button-corners'
+  | 'button-tinted'
+  | 'button-pull'
 
 /** One row of a component's API reference. */
 export type PropRow = { name: string; type: string; default?: string; description: string }
@@ -181,11 +189,11 @@ export const PAGES: DocPage[] = [
       h('Examples'),
       { type: 'demo', demo: 'button-props', title: 'The props, row by row' },
       p(
-        'Each row tries one prop at several values. `tint` runs from 0 to 1 in quarter steps, each button over an orange disc so you can see how much of it still comes through. `size` goes from `sm` to `xl`, and `icon` sits before the label, after it, or alone in a round button that names itself with `aria-label`. One canvas under the whole example, painted with the stage colour, the discs and the row names, is the backdrop of every button.',
+        'Each row tries one prop at several values. `material` is clear or tinted: the tinted buttons take their colour from a background class and need no backdrop. `tint`, for clear glass, runs from 0 to 1 in quarter steps, each button over an orange disc so you can see how much of it still comes through. `size` goes from `sm` to `xl`, and `icon` sits before the label, after it, or alone in a round button that names itself with `aria-label`. `pull` is on unless you turn it off. One canvas under the whole example, painted with the stage colour, the discs and the row names, is the backdrop of every clear button.',
       ),
       { type: 'demo', demo: 'button-link', title: 'A link that looks like the button' },
       p(
-        "Liquid Glass UI does this with `asChild`; here a plain `<a>` carries the button's data attributes and `useGlass` puts the glass on it, so it navigates as any link does.",
+        'Liquid Glass UI does this with `asChild`; here a plain `<a>` carries the button\'s data attributes, `data-glass-material="tinted"` and a violet background class, and `useGlass` puts the glass on it, so it navigates as any link does. The canvas holds only the two lines of text.',
       ),
       { type: 'demo', demo: 'button-scrim', title: 'Clear glass on a coloured scene' },
       p(
@@ -193,66 +201,18 @@ export const PAGES: DocPage[] = [
       ),
       { type: 'demo', demo: 'button-corners', title: 'Corners of your own' },
       p(
-        'Give the button a `rounded-2xl` class and the glass is drawn to that radius, rim light and drop shadow included. Behind it, evenly ruled lines make the bend easy to follow along the straight edges and through the turns.',
+        'Give the button a `rounded-2xl` class and the glass is drawn to that radius, rim light and drop shadow included, whether it is clear or tinted. Behind the clear one, evenly ruled lines make the bend easy to follow along the straight edges and through the turns.',
+      ),
+      { type: 'demo', demo: 'button-tinted', title: 'Tinted glass' },
+      p(
+        '`material="tinted"` makes the glass out of the button\'s own background class, then adds the light and the shadow. It draws no backdrop, so the colour is all you pass. Any class that sets a background works: a brand colour, a destructive red, or white with a border. Text colour is yours too.',
+      ),
+      { type: 'demo', demo: 'button-pull', title: 'Hold and drag' },
+      p(
+        'Press a button and drag: it follows the pointer a little way, stretches along the pull and thins across it, then swings back when you let go. A press that does not move is a click as ever, the keys move nothing, and under reduced motion nothing is pulled. The two round buttons follow from the point you pressed; the wide one waits until the pointer is past its edge. The ruler is plain canvas, there to read the stretch against. Pass `pull={false}` to keep a button still.',
       ),
       h('API reference'),
-      {
-        type: 'props',
-        rows: [
-          {
-            name: 'size',
-            type: "'sm' | 'md' | 'lg' | 'xl'",
-            default: "'md'",
-            description: 'Height 32, 40, 48 or 64 px.',
-          },
-          { name: 'icon', type: 'ReactNode', description: 'An icon element, beside the label.' },
-          {
-            name: 'iconPosition',
-            type: "'start' | 'end'",
-            default: "'end'",
-            description: 'Which side of the label the icon is on.',
-          },
-          {
-            name: 'backdrop',
-            type: 'image, canvas or a ref to one',
-            description: 'What the glass draws from, on the webgl2 tier.',
-          },
-          {
-            name: 'interactive',
-            type: 'boolean',
-            default: 'true',
-            description: 'Swell under the mouse, grow and light up under a press.',
-          },
-          {
-            name: 'tint',
-            type: 'number',
-            default: '0.6',
-            description: "How much of the glass's own colour covers the backdrop: 0 is clear, 1 opaque.",
-          },
-          {
-            name: 'refraction',
-            type: 'number',
-            description: "How far the very edge reads into the glass, in CSS pixels. Default: Liquid Glass UI's own.",
-          },
-          {
-            name: 'live',
-            type: 'boolean',
-            default: 'false',
-            description: 'Read the backdrop again on every frame, for a canvas that changes.',
-          },
-          {
-            name: 'tier',
-            type: "'css' | 'svg' | 'webgl2'",
-            default: "'webgl2'",
-            description: 'The highest tier to use.',
-          },
-          {
-            name: '…rest',
-            type: 'button attributes',
-            description: 'Passed to the `<button>`: `onClick`, `disabled`, `type`, `className`, `ref` and the rest.',
-          },
-        ],
-      },
+      { type: 'props', rows: BUTTON_PROPS },
       h('Accessibility'),
       {
         type: 'list',
@@ -270,7 +230,7 @@ export const PAGES: DocPage[] = [
       { type: 'code', title: 'docs-link.tsx', code: LINK },
       {
         type: 'note',
-        text: 'Not here yet, from Liquid Glass UI\'s GlassButton: tinted glass (`material="tinted"`), a label that changes letter by letter out of a blur, the pull of a held button, `tempo`, and `asChild` (use `useGlass` on your own element instead).',
+        text: "Not here yet, from Liquid Glass UI's GlassButton: a label that changes letter by letter out of a blur, `tempo`, and `asChild` (use `useGlass` on your own element instead).",
       },
     ],
   },

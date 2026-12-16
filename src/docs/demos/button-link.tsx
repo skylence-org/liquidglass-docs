@@ -30,7 +30,7 @@ function paintWords(ctx: CanvasRenderingContext2D, root: Element, origin: DOMRec
   }
 }
 
-/** The backdrop: the stage's own colour and the two lines of text, in the page's colours. */
+/** The backdrop: the stage's own colour and the two lines of text, in the page's colours. The link needs none. */
 function paint(canvas: HTMLCanvasElement): void {
   const dpr = window.devicePixelRatio
   const origin = canvas.getBoundingClientRect()
@@ -46,11 +46,12 @@ function paint(canvas: HTMLCanvasElement): void {
 }
 
 // Your own <a> (or a router's Link) dressed as the button: its data attributes give it the
-// button's layout and size, and `useGlass` draws the glass on it. A click is plain navigation.
+// button's layout, size and material, and `useGlass` draws the glass on it, tinted by the violet
+// class. A press that does not move is a click, and a click is plain navigation.
 export function ButtonLinkDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
   const link = useRef<HTMLAnchorElement>(null)
-  useGlass(link, { backdrop: scene, interactive: true })
+  useGlass(link, { material: 'tinted', interactive: true, pull: true })
 
   useEffect(() => {
     const canvas = scene.current
@@ -81,7 +82,15 @@ export function ButtonLinkDemo(): ReactNode {
             Everything you need is in the docs.
           </p>
         </div>
-        <a ref={link} href="/docs" data-glass="" data-glass-button="" data-glass-size="lg">
+        <a
+          ref={link}
+          href="/docs"
+          data-glass=""
+          data-glass-button=""
+          data-glass-size="lg"
+          data-glass-material="tinted"
+          className="bg-violet-600 text-white"
+        >
           Read the docs
           <HugeiconsIcon icon={ArrowRight02Icon} />
         </a>

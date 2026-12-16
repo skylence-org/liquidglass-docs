@@ -66,55 +66,120 @@ function Row({ prop, children }: { prop: string; children: ReactNode }): ReactNo
   )
 }
 
-/** The rows: one canvas under the whole example is every button's backdrop. */
-function Rows({ scene }: { scene: RefObject<HTMLCanvasElement | null> }): ReactNode {
+type SceneProps = { scene: RefObject<HTMLCanvasElement | null> }
+
+function MaterialRow({ scene }: SceneProps): ReactNode {
+  // Clear glass bends its backdrop. Tinted glass is the button's own background colour, so it
+  // needs a class for one and no backdrop at all.
+  return (
+    <Row prop="material">
+      <GlassButton backdrop={scene} size="lg">
+        Clear
+      </GlassButton>
+      <GlassButton size="lg" material="tinted" className="bg-blue-600 text-white">
+        Save
+      </GlassButton>
+      <GlassButton size="lg" material="tinted" className="bg-rose-600 text-white">
+        Delete
+      </GlassButton>
+      <GlassButton size="lg" material="tinted" className="border border-black/15 bg-white text-neutral-900">
+        Share
+      </GlassButton>
+    </Row>
+  )
+}
+
+function TintRow({ scene }: SceneProps): ReactNode {
+  // Each clear button sits on an orange disc: the higher the tint, the less of the disc shows.
+  return (
+    <Row prop="tint">
+      {[0, 0.25, 0.5, 0.75, 1].map((tint) => (
+        <span key={tint} data-disc>
+          <GlassButton backdrop={scene} size="lg" tint={tint} className="w-20 px-0">
+            {tint}
+          </GlassButton>
+        </span>
+      ))}
+    </Row>
+  )
+}
+
+function SizeRow(): ReactNode {
+  return (
+    <Row prop="size">
+      <GlassButton size="sm" material="tinted" className="bg-emerald-600 text-white">
+        sm
+      </GlassButton>
+      <GlassButton size="md" material="tinted" className="bg-emerald-600 text-white">
+        md
+      </GlassButton>
+      <GlassButton size="lg" material="tinted" className="bg-emerald-600 text-white">
+        lg
+      </GlassButton>
+      <GlassButton size="xl" material="tinted" className="bg-emerald-600 text-white">
+        xl
+      </GlassButton>
+    </Row>
+  )
+}
+
+function IconRow({ scene }: SceneProps): ReactNode {
+  // The icon before the label, after it, or alone, and then aria-label gives the button its name.
+  return (
+    <Row prop="icon">
+      <GlassButton backdrop={scene} size="lg" icon={<HugeiconsIcon icon={ArrowLeft02Icon} />} iconPosition="start">
+        Back
+      </GlassButton>
+      <GlassButton
+        size="lg"
+        material="tinted"
+        className="bg-violet-600 text-white"
+        icon={<HugeiconsIcon icon={ArrowRight02Icon} />}
+      >
+        Next
+      </GlassButton>
+      <GlassButton size="lg" material="tinted" aria-label="Add" className="w-12 bg-amber-500 px-0 text-neutral-950">
+        <HugeiconsIcon icon={PlusIcon} />
+      </GlassButton>
+    </Row>
+  )
+}
+
+function PullRow({ scene }: SceneProps): ReactNode {
+  // Held and dragged, a button follows the pointer a little way; `pull={false}` keeps it where it is.
+  return (
+    <Row prop="pull">
+      <GlassButton
+        size="lg"
+        material="tinted"
+        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+      >
+        Hold and drag
+      </GlassButton>
+      <GlassButton backdrop={scene} size="lg" pull={false}>
+        Stays put
+      </GlassButton>
+    </Row>
+  )
+}
+
+/** The rows: one canvas under the whole example is the backdrop of every clear button. */
+function Rows({ scene }: SceneProps): ReactNode {
   return (
     <div className="flex w-full max-w-xl flex-col gap-10">
-      {/* Each button sits on an orange disc: the higher the tint, the less of the disc shows. */}
-      <Row prop="tint">
-        {[0, 0.25, 0.5, 0.75, 1].map((tint) => (
-          <span key={tint} data-disc>
-            <GlassButton backdrop={scene} size="lg" tint={tint} className="w-20 px-0">
-              {tint}
-            </GlassButton>
-          </span>
-        ))}
-      </Row>
-
-      <Row prop="size">
-        <GlassButton backdrop={scene} size="sm">
-          sm
-        </GlassButton>
-        <GlassButton backdrop={scene} size="md">
-          md
-        </GlassButton>
-        <GlassButton backdrop={scene} size="lg">
-          lg
-        </GlassButton>
-        <GlassButton backdrop={scene} size="xl">
-          xl
-        </GlassButton>
-      </Row>
-
-      {/* The icon before the label, after it, or alone, and then aria-label gives the button its name. */}
-      <Row prop="icon">
-        <GlassButton backdrop={scene} size="lg" icon={<HugeiconsIcon icon={ArrowLeft02Icon} />} iconPosition="start">
-          Back
-        </GlassButton>
-        <GlassButton backdrop={scene} size="lg" icon={<HugeiconsIcon icon={ArrowRight02Icon} />}>
-          Next
-        </GlassButton>
-        <GlassButton backdrop={scene} size="lg" aria-label="Add" className="w-12 px-0">
-          <HugeiconsIcon icon={PlusIcon} />
-        </GlassButton>
-      </Row>
+      <MaterialRow scene={scene} />
+      <TintRow scene={scene} />
+      <SizeRow />
+      <IconRow scene={scene} />
+      <PullRow scene={scene} />
     </div>
   )
 }
 
-// A row for each prop worth comparing. The glass bends nothing but its backdrop, so the stage,
+// A row for each prop worth comparing. Clear glass bends nothing but its backdrop, so the stage,
 // the discs and the row names are painted on a canvas under the buttons; the names in the page
-// stay invisible, holding their place for the layout and for screen readers.
+// stay invisible, holding their place for the layout and for screen readers. Tinted buttons draw
+// from their own colour and ignore the canvas.
 export function ButtonPropsDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
 
