@@ -9,13 +9,13 @@ export type Block =
   | { type: 'list'; items: string[] }
   | { type: 'note'; text: string }
   | { type: 'code'; code: string; title?: string }
-  /** A live example from src/docs/demos, shown with its own source. */
-  | { type: 'demo'; demo: DemoId; code?: boolean }
+  /** A live example from src/docs/demos, shown with its own source unless `code` is false. */
+  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean }
   /** A component's props, as a table. */
   | { type: 'props'; rows: PropRow[] }
 
 /** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
-export type DemoId = 'button-demo'
+export type DemoId = 'button-demo' | 'button-props' | 'button-link' | 'button-scrim' | 'button-corners'
 
 /** One row of a component's API reference. */
 export type PropRow = { name: string; type: string; default?: string; description: string }
@@ -177,6 +177,23 @@ export const PAGES: DocPage[] = [
       ),
       p(
         'Once the glass draws, the button sets `data-glass-tone` to `light` or `dark`, and its text turns dark or white with it.',
+      ),
+      h('Examples'),
+      { type: 'demo', demo: 'button-props', title: 'The props, row by row' },
+      p(
+        'Each row is one prop with its values next to each other. `tint` runs from 0 to 1 in quarter steps, each button over an orange disc so you can see how much of it still comes through. `size` goes from `sm` to `xl`, and `icon` sits before the label, after it, or alone in a round button that names itself with `aria-label`. One canvas under the whole example, painted with the stage colour, the discs and the row names, is the backdrop of every button.',
+      ),
+      { type: 'demo', demo: 'button-link', title: 'A link that looks like the button' },
+      p(
+        "Liquid Glass UI does this with `asChild`; here a plain `<a>` carries the button's data attributes and `useGlass` puts the glass on it, so it navigates as any link does.",
+      ),
+      { type: 'demo', demo: 'button-scrim', title: 'Clear glass on a coloured scene' },
+      p(
+        "The card is a canvas: four flat discs on dark blue, a black scrim at 35% over them, and the words on top. The glass bends all of it, so the buttons belong to the scene. The card's own background is dark, so both buttons get dark glass and white text in either theme, and their low `tint` (0.35 and 0.15) lets the colour through.",
+      ),
+      { type: 'demo', demo: 'button-corners', title: 'Corners of your own' },
+      p(
+        'A `rounded-2xl` class gives the button its corners, and the glass follows them: the rim, the light and the shadow. The ruled lines behind show it along the straight sides and around each corner.',
       ),
       h('API reference'),
       {

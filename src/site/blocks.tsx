@@ -1,17 +1,25 @@
 import type { ReactNode } from 'react'
 
 import type { Block, DemoId, PropRow } from '../docs/content.ts'
+import { ButtonCornersDemo } from '../docs/demos/button-corners.tsx'
 import { ButtonDemo } from '../docs/demos/button-demo.tsx'
-// Vite's ?raw import gives the file's text as the default export, which the lint cannot see.
-// oxlint-disable-next-line import/default
-import buttonSource from '../docs/demos/button-demo.tsx?raw'
+import { ButtonLinkDemo } from '../docs/demos/button-link.tsx'
+import { ButtonPropsDemo } from '../docs/demos/button-props.tsx'
+import { ButtonScrimDemo } from '../docs/demos/button-scrim.tsx'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
 
-/** Each live example, and the file it is in, shown as its code. */
-const DEMOS: Record<DemoId, { view: () => ReactNode; source: string }> = {
-  'button-demo': { view: ButtonDemo, source: buttonSource },
+/** Each live example, by the file it is in. */
+const DEMOS: Record<DemoId, () => ReactNode> = {
+  'button-demo': ButtonDemo,
+  'button-props': ButtonPropsDemo,
+  'button-link': ButtonLinkDemo,
+  'button-scrim': ButtonScrimDemo,
+  'button-corners': ButtonCornersDemo,
 }
+
+/** The text of every demo file, shown as its code. */
+const SOURCES = import.meta.glob<string>('../docs/demos/*.tsx', { query: '?raw', import: 'default', eager: true })
 
 /** Heading ids come from the heading text. */
 export const anchor = (text: string): string =>
@@ -60,17 +68,26 @@ export function BlockView({ block }: { block: Block }): ReactNode {
       return <CodeBlock code={block.code} title={block.title} />
     }
     case 'demo': {
-      const { view: View, source } = DEMOS[block.demo]
-      return (
-        <div className="mt-6 flex flex-col gap-3">
-          <View />
-          {block.code === false ? null : <CodeBlock code={source} title={`${block.demo}.tsx`} />}
-        </div>
-      )
+      return <DemoView block={block} />
     }
     case 'props':
       return <PropsTable rows={block.rows} />
   }
+}
+
+/** A live example, under its title, and its file shown as its code unless `code` is false. */
+function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): ReactNode {
+  const View = DEMOS[block.demo]
+  const source = SOURCES[`../docs/demos/${block.demo}.tsx`] ?? ''
+  return (
+    <figure className="mt-6 flex flex-col gap-3">
+      {block.title === undefined ? null : (
+        <figcaption className="text-body-sm font-medium text-foreground">{block.title}</figcaption>
+      )}
+      <View />
+      {block.code === false ? null : <CodeBlock code={source} title={`${block.demo}.tsx`} />}
+    </figure>
+  )
 }
 
 /** A component's API reference: one row per prop. */
