@@ -157,7 +157,7 @@ export const PAGES: DocPage[] = [
       { type: 'install' },
       h('Without a framework'),
       p('The core on its own has no framework in it and works on any element.'),
-      { type: 'code', title: 'Terminal', code: 'npm install @skylence-ai/liquidglass' },
+      { type: 'code', title: 'terminal', code: 'npm install @skylence-ai/liquidglass' },
       h('The material'),
       p('Import the stylesheet once. Every element with `data-glass` then gets the frosted material, with no script.'),
       { type: 'code', title: 'main.ts', code: `import '@skylence-ai/liquidglass/glass.css'` },

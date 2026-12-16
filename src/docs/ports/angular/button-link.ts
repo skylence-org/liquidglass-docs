@@ -53,7 +53,7 @@ function paint(canvas: HTMLCanvasElement): void {
 }
 
 // Your own <a> (or a router's Link) dressed as the button: its data attributes give it the
-// button's layout, size and material, and `useGlass` draws the glass on it, tinted by the violet
+// button's layout, size and material, and the `lgGlass` directive draws the glass on it, tinted by the violet
 // class. A press that does not move is a click, and a click is plain navigation.
 @Component({
   selector: 'app-button-link',

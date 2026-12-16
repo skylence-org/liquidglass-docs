@@ -94,7 +94,10 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="flex min-h-[340px] w-full items-center justify-center rounded-xl bg-stage p-6 sm:p-12">
-    <!-- The card's own background tells the glass it sits on a dark surface: dark glass, white text. -->
+    <!--
+      The card's own background tells the glass it sits on a dark surface: dark
+      glass, white text.
+    -->
     <div
       class="relative isolate flex h-96 w-full max-w-2xl flex-col items-start justify-end overflow-hidden rounded-3xl bg-[#0b1030] p-8"
     >

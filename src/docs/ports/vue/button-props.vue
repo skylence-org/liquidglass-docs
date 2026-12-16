@@ -91,7 +91,10 @@ onBeforeUnmount(() => {
   >
     <canvas ref="scene" aria-hidden="true" class="absolute inset-0 -z-10 size-full bg-stage"></canvas>
     <div class="flex w-full max-w-xl flex-col gap-10">
-      <!-- material: clear glass bends its backdrop. Tinted glass is the button's own background colour, so it needs a class for one and no backdrop at all. -->
+      <!--
+        material: clear glass bends its backdrop. Tinted glass is the button's own
+        background colour, so it needs a class for one and no backdrop at all.
+      -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         <code
           data-paint
@@ -112,7 +115,10 @@ onBeforeUnmount(() => {
           </GlassButton>
         </div>
       </div>
-      <!-- tint: each clear button sits on an orange disc; the higher the tint, the less of the disc shows. -->
+      <!--
+        tint: each clear button sits on an orange disc; the higher the tint, the
+        less of the disc shows.
+      -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         <code
           data-paint
@@ -140,7 +146,10 @@ onBeforeUnmount(() => {
           <GlassButton size="xl" material="tinted" class="bg-emerald-600 text-white">xl</GlassButton>
         </div>
       </div>
-      <!-- icon: before the label, after it, or alone, and then aria-label gives the button its name. -->
+      <!--
+        icon: before the label, after it, or alone, and then aria-label gives the
+        button its name.
+      -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         <code
           data-paint
@@ -195,7 +204,10 @@ onBeforeUnmount(() => {
           </GlassButton>
         </div>
       </div>
-      <!-- pull: held and dragged, a button follows the pointer a little way; pull off keeps it where it is. -->
+      <!--
+        pull: held and dragged, a button follows the pointer a little way; pull off
+        keeps it where it is.
+      -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         <code
           data-paint
