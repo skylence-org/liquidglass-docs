@@ -24,6 +24,6 @@
     "skipLibCheck": true
   },
   "include": ["vite.config.ts", "src"],
-  // The samples in src/docs/ports are shown as text, in frameworks this site does not install.
+  // The samples in src/docs/ports are shown as text, in frameworks this site does not build with. `npm run check:ports` type-checks them.
   "exclude": ["src/docs/ports"]
 }
