@@ -14,7 +14,7 @@ if (card && photo) {
   glass.destroy()
 }`
 
-export const REACT = `import '@skylence-ai/liquidglass/glass.css'
+export const REACT = `import '@skylence-ai/liquidglass-react/glass.css'
 import { Glass } from '@skylence-ai/liquidglass-react'
 import { useRef } from 'react'
 

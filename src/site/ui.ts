@@ -4,6 +4,8 @@
 export const REPO_URL = 'https://github.com/skylence-org/liquidglass'
 /** localStorage key of an explicit theme choice. */
 export const THEME_KEY = 'liquidglass-theme'
+/** localStorage key of the framework the code samples are shown in. */
+export const FRAMEWORK_KEY = 'liquidglass-framework'
 
 export const UI = {
   nav: {
@@ -27,6 +29,8 @@ export const UI = {
     next: 'Next',
     backToTop: 'Back to top',
     resources: 'Resources',
+    framework: 'Framework',
+    ready: 'Ready',
   },
   hero: {
     subtitle:

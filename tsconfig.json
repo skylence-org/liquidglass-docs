@@ -23,5 +23,7 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "src"]
+  "include": ["vite.config.ts", "src"],
+  // The samples in src/docs/ports are shown as text, in frameworks this site does not install.
+  "exclude": ["src/docs/ports"]
 }

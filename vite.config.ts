@@ -13,6 +13,8 @@ const ignored = [
   '**/.nitro/**',
   '**/routeTree.gen.ts',
   '**/package-lock.json',
+  // Samples for Vue, Svelte, Solid and Angular, shown as text: their frameworks are not installed here.
+  '**/src/docs/ports/**',
 ]
 
 /**

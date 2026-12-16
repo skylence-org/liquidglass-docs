@@ -9,7 +9,12 @@ export type Block =
   | { type: 'h'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'note'; text: string }
-  | { type: 'code'; code: string; title?: string }
+  /** Code, with the same sample in the other frameworks when `port` names its files (src/docs/ports/<framework>/<port>.*). */
+  | { type: 'code'; code: string; title?: string; port?: PortId }
+  /** The install steps of each framework, behind its tabs. */
+  | { type: 'install' }
+  /** The five frameworks, each with its package. */
+  | { type: 'frameworks' }
   /** A live example from src/docs/demos, shown with its own source unless `code` is false. */
   | { type: 'demo'; demo: DemoId; title?: string; code?: boolean }
   /** A component's props, as a table. */
@@ -24,6 +29,9 @@ export type DemoId =
   | 'button-corners'
   | 'button-tinted'
   | 'button-pull'
+
+/** A code sample that has a file in each framework, besides the demos' own. */
+export type PortId = DemoId | 'hero' | 'player' | 'docs-link'
 
 /** One row of a component's API reference. */
 export type PropRow = { name: string; type: string; default?: string; description: string }
@@ -119,11 +127,19 @@ export const PAGES: DocPage[] = [
         'The backdrop is one the page passes in. liquidglass does not take a picture of the page by itself. Every glass on a page shares one WebGL context, and each backdrop is uploaded once, not on every frame.',
       ),
       h('Packages'),
+      p(
+        'One core with no framework in it, and a package for each of five frameworks. The glass is drawn by the core, so it looks the same in all of them.',
+      ),
+      { type: 'frameworks' },
       {
         type: 'list',
         items: [
           '`@skylence-ai/liquidglass`: the material, the tier detection and `createGlass`. It has no framework in it.',
           '`@skylence-ai/liquidglass-react`: `<Glass>`, a div of glass, `<GlassButton>`, a button of glass, and `useGlass` for glass on an element of your own.',
+          '`@skylence-ai/liquidglass-vue`: `<Glass>` and `<GlassButton>` as Vue 3.5 components, and `useGlass`.',
+          '`@skylence-ai/liquidglass-svelte`: `<Glass>` and `<GlassButton>` for Svelte 5, and the `glass` attachment for an element of your own.',
+          '`@skylence-ai/liquidglass-solid`: `<Glass>`, `<GlassButton>` and `useGlass` for Solid 1.9.',
+          '`@skylence-ai/liquidglass-angular`: `<lg-glass>`, `<button lgGlassButton>` and the `lgGlass` directive, as standalone components for Angular 22.',
         ],
       },
     ],
@@ -134,12 +150,14 @@ export const PAGES: DocPage[] = [
     title: 'Installation',
     description: 'Install the packages from npm and import the material.',
     blocks: [
-      p('Install the core, or the React package, which brings the core with it.'),
-      {
-        type: 'code',
-        title: 'Terminal',
-        code: 'npm install @skylence-ai/liquidglass\n# or, for React\nnpm install @skylence-ai/liquidglass-react',
-      },
+      p(
+        'Install the package for your framework. It brings the core with it. Your pick sets the code tabs on every page of the docs.',
+      ),
+      h('Install'),
+      { type: 'install' },
+      h('Without a framework'),
+      p('The core on its own has no framework in it and works on any element.'),
+      { type: 'code', title: 'Terminal', code: 'npm install @skylence-ai/liquidglass' },
       h('The material'),
       p('Import the stylesheet once. Every element with `data-glass` then gets the frosted material, with no script.'),
       { type: 'code', title: 'main.ts', code: `import '@skylence-ai/liquidglass/glass.css'` },
@@ -149,11 +167,11 @@ export const PAGES: DocPage[] = [
         '`createGlass` adds the best tier the browser can draw. Without `backdrop` that is the svg tier where it is drawn; with `backdrop` it is the webgl2 tier. Call `destroy` when the element goes away.',
       ),
       { type: 'code', title: 'main.ts', code: CORE },
-      h('React'),
+      h('In a framework'),
       p(
-        '`<Glass>` renders a div with `data-glass` and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image, a canvas or a ref to one.',
+        "Each package's `Glass` renders a div with `data-glass` and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image or a canvas, or what your framework holds one in: a ref, a template reference or a bound element.",
       ),
-      { type: 'code', title: 'hero.tsx', code: REACT },
+      { type: 'code', title: 'hero.tsx', code: REACT, port: 'hero' },
     ],
   },
   {
@@ -167,7 +185,7 @@ export const PAGES: DocPage[] = [
       ),
       { type: 'demo', demo: 'button-demo' },
       h('Usage'),
-      { type: 'code', title: 'player.tsx', code: USAGE },
+      { type: 'code', title: 'player.tsx', code: USAGE, port: 'player' },
       p(
         'Import `glass.css` once. It holds the button\'s sizes, layout and fallback look, so the button needs no Tailwind; your own classes override all of it. `type` is `"button"` unless you pass another, and `onClick`, `disabled`, `className` and every other attribute go to the `<button>`.',
       ),
@@ -213,6 +231,17 @@ export const PAGES: DocPage[] = [
       ),
       h('API reference'),
       { type: 'props', rows: BUTTON_PROPS },
+      h('In your framework'),
+      p('The props are the same in every package; a framework only spells some of them its own way.'),
+      {
+        type: 'list',
+        items: [
+          '**Vue**: `icon` is the `icon` slot and the label is the default slot. `iconPosition` is `icon-position` in a template, a number is bound with a colon (`:tint="0.3"`), and `class` and `@click` go to the button.',
+          '**Svelte**: `icon` is a snippet (`{#snippet icon()}`), `onclick` is the event and `class` the class. `backdrop` is the element, so hold it in a `$state` set with `bind:this`. `bind:ref` gives you the button.',
+          "**Solid**: the props are React's, but the class is `class` and a ref is a `let` variable given to `ref`. `icon` is JSX, and `backdrop` is the element or a function that returns it.",
+          '**Angular**: the button is a real `<button lgGlassButton>`. The icon is a child with `lgIcon`, a number is bound with brackets (`[tint]="0.3"`), `backdrop` takes a template reference, and `(click)` is the event. `useGlass` is the `lgGlass` directive.',
+        ],
+      },
       h('Accessibility'),
       {
         type: 'list',
@@ -227,7 +256,7 @@ export const PAGES: DocPage[] = [
       p(
         'For a link that looks like the button, such as a router `Link`, give your element `data-glass`, `data-glass-button` and `data-glass-size`, and put the glass on it with `useGlass`.',
       ),
-      { type: 'code', title: 'docs-link.tsx', code: LINK },
+      { type: 'code', title: 'docs-link.tsx', code: LINK, port: 'docs-link' },
       {
         type: 'note',
         text: "Not here yet, from Liquid Glass UI's GlassButton: a label that changes letter by letter out of a blur, `tempo`, and `asChild` (use `useGlass` on your own element instead).",

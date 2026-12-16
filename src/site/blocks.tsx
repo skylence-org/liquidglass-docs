@@ -1,12 +1,19 @@
 import type { ReactNode } from 'react'
 
-import type { Block, PropRow } from '../docs/content.ts'
+import type { Block, PortId, PropRow } from '../docs/content.ts'
+import { FRAMEWORKS, frameworkById, type FrameworkId } from '../docs/frameworks.ts'
+import { REACT } from '../docs/samples.ts'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
 import { DEMOS } from './demos.ts'
+import { FrameworkTabs } from './framework.tsx'
+import { UI } from './ui.ts'
 
 /** The text of every demo file, shown as its code. */
 const SOURCES = import.meta.glob<string>('../docs/demos/*.tsx', { query: '?raw', import: 'default', eager: true })
+
+/** The same samples in Vue, Svelte, Solid and Angular, by path (src/docs/ports/<framework>/<port>.<ext>). */
+const PORTS = import.meta.glob<string>('../docs/ports/*/*', { query: '?raw', import: 'default', eager: true })
 
 /** Heading ids come from the heading text. */
 export const anchor = (text: string): string =>
@@ -52,8 +59,12 @@ export function BlockView({ block }: { block: Block }): ReactNode {
       )
     }
     case 'code': {
-      return <CodeBlock code={block.code} title={block.title} />
+      return <CodeView block={block} />
     }
+    case 'install':
+      return <InstallView />
+    case 'frameworks':
+      return <FrameworkList />
     case 'demo': {
       return <DemoView block={block} />
     }
@@ -72,8 +83,73 @@ function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): React
         <figcaption className="text-body-sm font-medium text-foreground">{block.title}</figcaption>
       )}
       <View />
-      {block.code === false ? null : <CodeBlock code={source} title={`${block.demo}.tsx`} />}
+      {block.code === false ? null : <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} />}
     </figure>
+  )
+}
+
+/** The file of a sample in a framework other than React. */
+function portOf(id: FrameworkId, port: PortId): { code: string; title: string } {
+  const title = `${port}.${frameworkById(id).ext}`
+  return { code: PORTS[`../docs/ports/${id}/${title}`] ?? '', title }
+}
+
+/** A sample behind the framework tabs: React's is the one given, the others come from src/docs/ports. */
+function Sample({ react, port }: { react: { code: string; title?: string | undefined }; port: PortId }): ReactNode {
+  return (
+    <FrameworkTabs
+      panel={(id) =>
+        id === 'react' ? <CodeBlock code={react.code} title={react.title} /> : <CodeBlock {...portOf(id, port)} />
+      }
+    />
+  )
+}
+
+/** A code block: one file, or the same sample behind the framework tabs when it has `port`. */
+function CodeView({ block }: { block: Extract<Block, { type: 'code' }> }): ReactNode {
+  return block.port === undefined ? (
+    <CodeBlock code={block.code} title={block.title} />
+  ) : (
+    <Sample react={{ code: block.code, title: block.title }} port={block.port} />
+  )
+}
+
+/** The Installation page's steps, for the framework picked: package, peer, stylesheet, smallest snippet. */
+function InstallView(): ReactNode {
+  return (
+    <FrameworkTabs
+      panel={(id) => {
+        const framework = frameworkById(id)
+        const hero = id === 'react' ? { code: REACT, title: 'hero.tsx' } : portOf(id, 'hero')
+        return (
+          <>
+            <p className="text-body text-muted-foreground">
+              <Inline text={`\`${framework.pkg}\` needs ${framework.requires}.`} />
+            </p>
+            <CodeBlock code={`npm install ${framework.pkg}`} title="terminal" />
+            <p className="text-body text-muted-foreground">
+              <Inline text={framework.styles} />
+            </p>
+            <CodeBlock code={hero.code} title={hero.title} />
+          </>
+        )
+      }}
+    />
+  )
+}
+
+/** The five frameworks and their packages. */
+function FrameworkList(): ReactNode {
+  return (
+    <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+      {FRAMEWORKS.map((framework) => (
+        <li key={framework.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+          <span className="w-20 text-body-sm font-medium text-foreground">{framework.name}</span>
+          <code className="min-w-0 flex-1 font-mono text-ui break-all text-muted-foreground">{framework.pkg}</code>
+          <span className="text-caption text-faint">{UI.docs.ready}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 

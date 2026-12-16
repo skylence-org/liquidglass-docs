@@ -8,7 +8,7 @@ import { UI } from './ui.ts'
 // One pass over the source: comments, strings, JSX tag names, attributes, keywords.
 const TSX = new RegExp(
   [
-    String.raw`(?<comment>\/\/[^\n]*|\/\*[\s\S]*?\*\/)`,
+    String.raw`(?<comment>\/\/[^\n]*|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->)`,
     String.raw`(?<string>'[^'\n]*'|"[^"\n]*"|\x60[^\x60]*\x60)`,
     String.raw`(?<=<\/?)(?<tag>[A-Za-z][\w.]*)`,
     String.raw`(?<attr>\b[a-zA-Z][\w-]*)(?==[{"'])`,
@@ -20,7 +20,7 @@ const BASH = /(?<comment>#[^\n]*)|(?<string>'[^'\n]*'|"[^"\n]*")|^(?<keyword>[\w
 
 type CodeLang = 'tsx' | 'bash'
 
-const langOf = (title?: string): CodeLang => (title === 'terminal' ? 'bash' : 'tsx')
+const langOf = (title?: string): CodeLang => (title?.toLowerCase() === 'terminal' ? 'bash' : 'tsx')
 
 function highlight(code: string, lang: CodeLang): ReactNode[] {
   const out: ReactNode[] = []
