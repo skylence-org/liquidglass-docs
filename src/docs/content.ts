@@ -2,7 +2,7 @@
 // and vite.config.ts reads it to list the pages to prerender.
 
 import { BUTTON_PROPS } from './button-api.ts'
-import { CORE, LINK, REACT, USAGE } from './samples.ts'
+import { CORE, LINK, USAGE } from './samples.ts'
 
 export type Block =
   | { type: 'p'; text: string }
@@ -169,9 +169,8 @@ export const PAGES: DocPage[] = [
       { type: 'code', title: 'main.ts', code: CORE },
       h('In a framework'),
       p(
-        "Each package's `Glass` renders a div with `data-glass` and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image or a canvas, or what your framework holds one in: a ref, a template reference or a bound element.",
+        "Each package's `Glass` renders an element with `data-glass` (a div, and `<lg-glass>` in Angular) and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image or a canvas, or what your framework holds one in: a ref, a template reference or a bound element.",
       ),
-      { type: 'code', title: 'hero.tsx', code: REACT, port: 'hero' },
     ],
   },
   {
