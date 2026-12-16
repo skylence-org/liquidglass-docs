@@ -67,9 +67,9 @@ function paint(canvas: HTMLCanvasElement): void {
   paintWords(ctx, card, origin)
 }
 
-// Clear glass over colour. The card's scene is painted on a canvas: flat discs on dark blue, a
-// dark scrim over them and the words on top. The glass bends all of it, so the buttons sit in the
-// scene. Its colours are its own, the same in either theme.
+// A travel card in strong colour. Everything behind the buttons, from the dark blue ground and
+// its four discs to the scrim and the words, is painted on one canvas, and the glass draws from
+// that. The card keeps its colours in both themes.
 export function ButtonScrimDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
 

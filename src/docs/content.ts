@@ -181,7 +181,7 @@ export const PAGES: DocPage[] = [
       h('Examples'),
       { type: 'demo', demo: 'button-props', title: 'The props, row by row' },
       p(
-        'Each row is one prop with its values next to each other. `tint` runs from 0 to 1 in quarter steps, each button over an orange disc so you can see how much of it still comes through. `size` goes from `sm` to `xl`, and `icon` sits before the label, after it, or alone in a round button that names itself with `aria-label`. One canvas under the whole example, painted with the stage colour, the discs and the row names, is the backdrop of every button.',
+        'Each row tries one prop at several values. `tint` runs from 0 to 1 in quarter steps, each button over an orange disc so you can see how much of it still comes through. `size` goes from `sm` to `xl`, and `icon` sits before the label, after it, or alone in a round button that names itself with `aria-label`. One canvas under the whole example, painted with the stage colour, the discs and the row names, is the backdrop of every button.',
       ),
       { type: 'demo', demo: 'button-link', title: 'A link that looks like the button' },
       p(
@@ -189,11 +189,11 @@ export const PAGES: DocPage[] = [
       ),
       { type: 'demo', demo: 'button-scrim', title: 'Clear glass on a coloured scene' },
       p(
-        "The card is a canvas: four flat discs on dark blue, a black scrim at 35% over them, and the words on top. The glass bends all of it, so the buttons belong to the scene. The card's own background is dark, so both buttons get dark glass and white text in either theme, and their low `tint` (0.35 and 0.15) lets the colour through.",
+        "The card is a canvas: four flat discs on dark blue, a black scrim at 35% over them, and the words on top. The glass bends every layer of it. The card's own background is dark, so both buttons get dark glass and white text in either theme, and their low `tint` (0.35 and 0.15) lets the colour through.",
       ),
       { type: 'demo', demo: 'button-corners', title: 'Corners of your own' },
       p(
-        'A `rounded-2xl` class gives the button its corners, and the glass follows them: the rim, the light and the shadow. The ruled lines behind show it along the straight sides and around each corner.',
+        'Give the button a `rounded-2xl` class and the glass is drawn to that radius, rim light and drop shadow included. Behind it, evenly ruled lines make the bend easy to follow along the straight edges and through the turns.',
       ),
       h('API reference'),
       {

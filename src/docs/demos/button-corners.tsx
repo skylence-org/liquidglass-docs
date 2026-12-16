@@ -23,13 +23,13 @@ function paint(canvas: HTMLCanvasElement): void {
   ctx.fillRect(0, 0, width, height)
   ctx.fillStyle = style.color
   for (let i = 0; i < LINES; i++) {
-    ctx.fillRect(0, (i * (height - 1)) / (LINES - 1), width, 1)
+    // Each line on a whole device pixel, as the page would lay out a 1 px line.
+    ctx.fillRect(0, Math.round(((i * (height - 1)) / (LINES - 1)) * dpr) / dpr, width, 1)
   }
 }
 
-// The glass takes the button's own corners: give it a `rounded-*` class and the rim, the light
-// and the shadow follow. The ruled lines show the bend along the straight sides and around each
-// corner.
+// A `rounded-*` class on the button sets the radius the glass is drawn with. Over evenly ruled
+// lines, the bend is easy to see where the sides run straight and where they turn.
 export function ButtonCornersDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
 

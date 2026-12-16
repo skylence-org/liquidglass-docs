@@ -70,7 +70,7 @@ function Row({ prop, children }: { prop: string; children: ReactNode }): ReactNo
 function Rows({ scene }: { scene: RefObject<HTMLCanvasElement | null> }): ReactNode {
   return (
     <div className="flex w-full max-w-xl flex-col gap-10">
-      {/* 0 lets the disc behind through, 1 covers it, and the steps between cover it by that much. */}
+      {/* Each button sits on an orange disc: the higher the tint, the less of the disc shows. */}
       <Row prop="tint">
         {[0, 0.25, 0.5, 0.75, 1].map((tint) => (
           <span key={tint} data-disc>
@@ -96,7 +96,7 @@ function Rows({ scene }: { scene: RefObject<HTMLCanvasElement | null> }): ReactN
         </GlassButton>
       </Row>
 
-      {/* `icon` with `iconPosition`; an icon alone needs an `aria-label`. */}
+      {/* The icon before the label, after it, or alone, and then aria-label gives the button its name. */}
       <Row prop="icon">
         <GlassButton backdrop={scene} size="lg" icon={<HugeiconsIcon icon={ArrowLeft02Icon} />} iconPosition="start">
           Back
@@ -112,7 +112,7 @@ function Rows({ scene }: { scene: RefObject<HTMLCanvasElement | null> }): ReactN
   )
 }
 
-// One row per prop, its values side by side. The glass bends only its backdrop, so the stage,
+// A row for each prop worth comparing. The glass bends nothing but its backdrop, so the stage,
 // the discs and the row names are painted on a canvas under the buttons; the names in the page
 // stay invisible, holding their place for the layout and for screen readers.
 export function ButtonPropsDemo(): ReactNode {

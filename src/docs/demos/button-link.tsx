@@ -45,8 +45,8 @@ function paint(canvas: HTMLCanvasElement): void {
   paintWords(ctx, stage, origin)
 }
 
-// A link that looks like the button: your own <a> (or a router's Link) with the button's data
-// attributes, and `useGlass` to put the glass on it. It stays a real link that navigates as links do.
+// Your own <a> (or a router's Link) dressed as the button: its data attributes give it the
+// button's layout and size, and `useGlass` draws the glass on it. A click is plain navigation.
 export function ButtonLinkDemo(): ReactNode {
   const scene = useRef<HTMLCanvasElement>(null)
   const link = useRef<HTMLAnchorElement>(null)
