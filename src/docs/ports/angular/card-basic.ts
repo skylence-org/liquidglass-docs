@@ -77,7 +77,7 @@ function run(canvas: HTMLCanvasElement): () => void {
   template: `
     <div class="@container relative isolate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
       <canvas #scene aria-hidden="true" class="absolute inset-0 -z-10 size-full bg-stage"></canvas>
-      <lg-glass-card [live]="true" [backdrop]="scene" class="flex size-44 flex-col justify-between p-4">
+      <div lgGlassCard [live]="true" [backdrop]="scene" class="flex size-44 flex-col justify-between p-4">
         <div>
           <p class="text-[13px] font-semibold">Istanbul</p>
           <p class="mt-0.5 text-[44px] leading-none font-light tracking-[-0.04em]">16°</p>
@@ -86,8 +86,8 @@ function run(canvas: HTMLCanvasElement): () => void {
           <p>Cloudy</p>
           <p class="opacity-60">H:19° L:15°</p>
         </div>
-      </lg-glass-card>
-      <lg-glass-card [live]="true" [backdrop]="scene" class="hidden h-44 w-64 flex-col justify-between p-5 @min-[452px]:flex">
+      </div>
+      <div lgGlassCard [live]="true" [backdrop]="scene" class="hidden h-44 w-64 flex-col justify-between p-5 @min-[452px]:flex">
         <div class="flex items-baseline justify-between">
           <p class="text-[14px] font-semibold">Wednesday</p>
           <p class="text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums">17</p>
@@ -103,7 +103,7 @@ function run(canvas: HTMLCanvasElement): () => void {
             </li>
           }
         </ul>
-      </lg-glass-card>
+      </div>
     </div>
   `,
 })

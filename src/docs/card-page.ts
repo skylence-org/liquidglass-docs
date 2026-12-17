@@ -46,7 +46,7 @@ export const CARD_BLOCKS: Block[] = [
       '**Vue**: the content is the default slot, `class` goes to the `<div>`, and `backdrop` takes a template ref.',
       '**Svelte**: the content is the children, `class` is the class, and `backdrop` is the element, so hold it in a `$state` set with `bind:this`.',
       "**Solid**: the props are React's, but the class is `class` and a ref is a `let` variable given to `ref`. `backdrop` is the element or a function that returns it.",
-      '**Angular**: the card is `<lg-glass-card>`, with the content inside it. `backdrop` takes a template reference and a boolean is bound with brackets (`[live]="true"`).',
+      '**Angular**: the card is the `lgGlassCard` attribute on a real `<div>`, with the content inside it. `backdrop` takes a template reference and a boolean is bound with brackets (`[live]="true"`).',
     ],
   },
   h('Accessibility'),

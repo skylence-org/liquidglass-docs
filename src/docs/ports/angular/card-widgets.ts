@@ -69,7 +69,7 @@ function paint(canvas: HTMLCanvasElement): void {
     <div class="relative isolate flex w-full justify-center overflow-hidden rounded-xl px-3 py-10 sm:px-5 sm:py-16">
       <canvas #scene aria-hidden="true" class="absolute inset-0 -z-10 size-full"></canvas>
       <div class="grid w-full max-w-[316px] grid-cols-2 gap-3 sm:max-w-[372px] sm:gap-5">
-        <lg-glass-card [backdrop]="scene" class="flex aspect-square flex-col justify-between p-3 sm:p-4">
+        <div lgGlassCard [backdrop]="scene" class="flex aspect-square flex-col justify-between p-3 sm:p-4">
           <span class="block w-12 sm:w-[72px]">
             <span role="img" aria-label="70%" class="block aspect-square rounded-full" style="background: conic-gradient(#ff375f 70%, rgb(255 55 95 / 0.22) 0); mask-image: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px))"></span>
           </span>
@@ -79,8 +79,8 @@ function paint(canvas: HTMLCanvasElement): void {
             </p>
             <p class="mt-1 text-[10px] font-semibold tracking-wide whitespace-nowrap text-[#ff375f] uppercase sm:text-[11px]">Move · kcal</p>
           </div>
-        </lg-glass-card>
-        <lg-glass-card [backdrop]="scene" class="flex aspect-square flex-col justify-between p-3 sm:p-4">
+        </div>
+        <div lgGlassCard [backdrop]="scene" class="flex aspect-square flex-col justify-between p-3 sm:p-4">
           @for (d of devices; track d.name) {
             <div>
               <p class="flex items-center gap-1 text-[11px] leading-none font-semibold sm:gap-1.5 sm:text-[12px]">
@@ -92,8 +92,8 @@ function paint(canvas: HTMLCanvasElement): void {
               </span>
             </div>
           }
-        </lg-glass-card>
-        <lg-glass-card [backdrop]="scene" class="col-span-2 flex items-center gap-3.5 p-3.5 sm:gap-5 sm:p-5">
+        </div>
+        <div lgGlassCard [backdrop]="scene" class="col-span-2 flex items-center gap-3.5 p-3.5 sm:gap-5 sm:p-5">
           <span
             aria-hidden="true"
             class="size-[72px] shrink-0 rounded-2xl sm:size-[104px]"
@@ -111,7 +111,7 @@ function paint(canvas: HTMLCanvasElement): void {
               <span>-2:04</span>
             </p>
           </div>
-        </lg-glass-card>
+        </div>
       </div>
     </div>
   `,

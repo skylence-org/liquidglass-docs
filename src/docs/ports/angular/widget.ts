@@ -9,10 +9,10 @@ import { GlassCard } from '@skylence-ai/liquidglass-angular'
   template: `
     <div class="relative">
       <img #photo src="/wallpaper.jpg" alt="" />
-      <lg-glass-card [backdrop]="photo" class="absolute bottom-6 left-6 w-64 p-5">
+      <div lgGlassCard [backdrop]="photo" class="absolute bottom-6 left-6 w-64 p-5">
         <p class="font-semibold">Wednesday</p>
         <p class="text-sm opacity-60">Design review · 10:00</p>
-      </lg-glass-card>
+      </div>
     </div>
   `,
 })
