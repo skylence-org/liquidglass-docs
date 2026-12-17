@@ -2,6 +2,7 @@
 // and vite.config.ts reads it to list the pages to prerender.
 
 import { BUTTON_PROPS } from './button-api.ts'
+import { CARD_BLOCKS } from './card-page.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
 
 export type Block =
@@ -29,9 +30,11 @@ export type DemoId =
   | 'button-corners'
   | 'button-tinted'
   | 'button-pull'
+  | 'card-basic'
+  | 'card-widgets'
 
 /** A code sample that has a file in each framework, besides the demos' own. */
-export type PortId = DemoId | 'hero' | 'player' | 'docs-link'
+export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
 
 /** One row of a component's API reference. */
 export type PropRow = { name: string; type: string; default?: string; description: string }
@@ -70,7 +73,6 @@ const PLANNED: [slug: string, title: string, description: string][] = [
     'Slide to Confirm',
     'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
   ],
-  ['card', 'Card', 'A frosted glass panel that holds content and keeps it readable over anything.'],
   ['slider', 'Slider', 'A range slider with a glass thumb.'],
   ['switch', 'Switch', 'An on and off switch with a glass knob.'],
   ['checkbox', 'Checkbox', 'A checkbox in glass.'],
@@ -261,6 +263,13 @@ export const PAGES: DocPage[] = [
         text: "Not here yet, from Liquid Glass UI's GlassButton: a label that changes letter by letter out of a blur, `tempo`, and `asChild` (use `useGlass` on your own element instead).",
       },
     ],
+  },
+  {
+    slug: 'card',
+    group: 'glass',
+    title: 'Card',
+    description: 'A frosted glass panel that holds content and keeps it readable over anything.',
+    blocks: CARD_BLOCKS,
   },
   ...PLANNED.map(([slug, title, description]): DocPage => ({
     slug,

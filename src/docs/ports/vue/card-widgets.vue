@@ -1,0 +1,131 @@
+<script setup lang="ts">
+import '@skylence-ai/liquidglass-vue/glass.css'
+import { GlassCard } from '@skylence-ai/liquidglass-vue'
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+
+const DEVICES = [
+  { name: 'Phone', level: 82 },
+  { name: 'Earbuds', level: 64 },
+  { name: 'Watch', level: 18 },
+]
+
+const BANDS: [color: string, from: number, to: number][] = [
+  ['#0a84ff', 0, 0.24],
+  ['#5e5ce6', 0.24, 0.46],
+  ['#bf5af2', 0.46, 0.66],
+  ['#ff375f', 0.66, 0.84],
+  ['#ff9f0a', 0.84, 1],
+]
+
+/** The backdrop: a wallpaper of five hard-edged bands along a 155 degree line, and three flat discs. */
+function paint(canvas: HTMLCanvasElement): void {
+  const dpr = window.devicePixelRatio
+  const { width, height } = canvas.getBoundingClientRect()
+  canvas.width = Math.round(width * dpr)
+  canvas.height = Math.round(height * dpr)
+  const ctx = canvas.getContext('2d')
+  if (ctx === null) return
+  ctx.scale(dpr, dpr)
+  // CSS's 155deg line: it runs along (dx, dy) through the middle, as long as the box is along it.
+  const angle = (155 * Math.PI) / 180
+  const dx = Math.sin(angle)
+  const dy = -Math.cos(angle)
+  const half = (Math.abs(width * dx) + Math.abs(height * dy)) / 2
+  const wallpaper = ctx.createLinearGradient(
+    width / 2 - dx * half,
+    height / 2 - dy * half,
+    width / 2 + dx * half,
+    height / 2 + dy * half,
+  )
+  for (const [color, from, to] of BANDS) {
+    wallpaper.addColorStop(from, color)
+    wallpaper.addColorStop(to, color)
+  }
+  ctx.fillStyle = wallpaper
+  ctx.fillRect(0, 0, width, height)
+  const discs: [color: string, x: number, y: number, r: number][] = [
+    ['#ffd60a', width * 0.08 + 80, 40, 80],
+    ['#30d158', width * 0.94 - 112, height * 0.38 + 112, 112],
+    ['#ffffff', width * 0.22 + 96, height - 32, 96],
+  ]
+  for (const [color, x, y, r] of discs) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.fill()
+  }
+}
+
+// A home screen of widgets over a still wallpaper: bands of colour and three hard-edged discs,
+// painted on one canvas, and the rims bend them. Nothing moves behind the cards, so they need no
+// `live`: the glass draws when something changes and rests otherwise.
+const scene = useTemplateRef<HTMLCanvasElement>('scene')
+let stop: (() => void) | undefined
+
+onMounted(() => {
+  const canvas = scene.value
+  if (canvas === null) return
+  const repaint = (): void => {
+    paint(canvas)
+  }
+  // A new size repaints the wallpaper; the glass draws again.
+  const resize = new ResizeObserver(repaint)
+  resize.observe(canvas)
+  stop = () => {
+    resize.disconnect()
+  }
+})
+
+onBeforeUnmount(() => {
+  stop?.()
+})
+</script>
+
+<template>
+  <div class="relative isolate flex w-full justify-center overflow-hidden rounded-xl px-3 py-10 sm:px-5 sm:py-16">
+    <canvas ref="scene" aria-hidden="true" class="absolute inset-0 -z-10 size-full"></canvas>
+    <div class="grid w-full max-w-[316px] grid-cols-2 gap-3 sm:max-w-[372px] sm:gap-5">
+      <GlassCard :backdrop="scene" class="flex aspect-square flex-col justify-between p-3 sm:p-4">
+        <span class="block w-12 sm:w-[72px]">
+          <span role="img" aria-label="70%" class="block aspect-square rounded-full" style="background: conic-gradient(#ff375f 70%, rgb(255 55 95 / 0.22) 0); mask-image: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px))"></span>
+        </span>
+        <div>
+          <p class="text-[20px] leading-none font-semibold tracking-[-0.03em] tabular-nums sm:text-[26px]">
+            420<span class="opacity-50">/600</span>
+          </p>
+          <p class="mt-1 text-[10px] font-semibold tracking-wide whitespace-nowrap text-[#ff375f] uppercase sm:text-[11px]">Move · kcal</p>
+        </div>
+      </GlassCard>
+      <GlassCard :backdrop="scene" class="flex aspect-square flex-col justify-between p-3 sm:p-4">
+        <div v-for="d in DEVICES" :key="d.name">
+          <p class="flex items-center gap-1 text-[11px] leading-none font-semibold sm:gap-1.5 sm:text-[12px]">
+            <span class="flex-1">{{ d.name }}</span>
+            <span class="tabular-nums opacity-60">{{ d.level }}%</span>
+          </p>
+          <span class="mt-1.5 block h-1 overflow-hidden rounded-full bg-current/15">
+            <span class="block h-full rounded-full" :style="{ width: d.level + '%', background: d.level > 20 ? '#30d158' : '#ff375f' }"></span>
+          </span>
+        </div>
+      </GlassCard>
+      <GlassCard :backdrop="scene" class="col-span-2 flex items-center gap-3.5 p-3.5 sm:gap-5 sm:p-5">
+        <span
+          aria-hidden="true"
+          class="size-[72px] shrink-0 rounded-2xl sm:size-[104px]"
+          style="background: radial-gradient(circle at 30% 30%, #ffd60a 0 22%, transparent 23%), linear-gradient(135deg, #ff375f, #5e5ce6)"
+        ></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-semibold tracking-wide uppercase opacity-60">Now playing</p>
+          <p class="mt-1 truncate text-[17px] leading-tight font-semibold tracking-[-0.01em]">Slow Liquid</p>
+          <p class="truncate text-[13px] font-medium opacity-60">Glasswork</p>
+          <span class="mt-3 block h-1 overflow-hidden rounded-full bg-current/15">
+            <span class="block h-full w-[38%] rounded-full bg-current"></span>
+          </span>
+          <p class="mt-1.5 flex justify-between text-[11px] font-medium tabular-nums opacity-60">
+            <span>1:12</span>
+            <span>-2:04</span>
+          </p>
+        </div>
+      </GlassCard>
+    </div>
+  </div>
+</template>
