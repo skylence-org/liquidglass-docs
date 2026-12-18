@@ -13,8 +13,18 @@ export function ThemeToggle(): ReactNode {
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => {
-        setTheme(theme === 'dark' ? 'light' : 'dark')
+      onClick={(event) => {
+        const to = theme === 'dark' ? 'light' : 'dark'
+        const control = event.currentTarget
+        // Loaded on the first press only, so visitors who never toggle do not pay for the sweep.
+        import('@skylence-ai/liquidglass/page-effects').then(
+          ({ turnTheme }) => {
+            turnTheme(to, control, setTheme)
+          },
+          () => {
+            setTheme(to)
+          },
+        )
       }}
       aria-label={UI.theme.label}
     >
