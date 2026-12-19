@@ -6,6 +6,7 @@ import { CARD_PAGE } from './card-page.ts'
 import { CHECKBOX_PAGE, type CheckboxDemoId } from './checkbox-page.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
 import { SLIDER_PAGE, type SliderDemoId } from './slider-page.ts'
+import { SWEEP_PAGE, type SweepDemoId } from './sweep-page.ts'
 import { SWITCH_PAGE, type SwitchDemoId } from './switch-page.ts'
 
 export type Block =
@@ -38,6 +39,7 @@ export type DemoId =
   | SwitchDemoId
   | SliderDemoId
   | CheckboxDemoId
+  | SweepDemoId
 
 /** A code sample that has a file in each framework, besides the demos' own. */
 export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
@@ -90,7 +92,6 @@ const PLANNED: [slug: string, title: string, description: string][] = [
   ['accordion', 'Accordion', 'Sections of glass that open and close.'],
   ['toast', 'Toast', 'Short glass notices that stack at the edge of the screen.'],
   ['date-reel', 'Date Reel', 'A date and time input made of spinning wheels.'],
-  ['sweep', 'Sweep', 'A page turn: a wave of colour that crosses the screen while the page changes behind it.'],
 ]
 
 export const PAGES: DocPage[] = [
@@ -271,6 +272,7 @@ export const PAGES: DocPage[] = [
   SWITCH_PAGE,
   SLIDER_PAGE,
   CHECKBOX_PAGE,
+  SWEEP_PAGE,
   ...PLANNED.map(([slug, title, description]): DocPage => ({
     slug,
     group: 'glass',
