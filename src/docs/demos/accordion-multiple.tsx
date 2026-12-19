@@ -1,6 +1,7 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import {
   GlassAccordion,
+  GlassAccordionClose,
   GlassAccordionContent,
   GlassAccordionItem,
   GlassAccordionList,
@@ -14,11 +15,13 @@ const ITEMS = [
   { value: 'warranty', title: 'Warranty', text: 'Every product has two years of cover.' },
 ]
 
-// `multiple` lets more than one item stay open. Each pill opens and closes on its own.
+// `multiple` lets more than one item stay open. An open card hides its pill: `GlassAccordionClose` closes
+// the open card, and so does Escape.
 export function AccordionMultipleDemo(): ReactNode {
   return (
     <div className="flex min-h-80 w-full items-center justify-center rounded-xl bg-stage p-6">
       <GlassAccordion multiple defaultValue={['shipping']}>
+        <GlassAccordionClose />
         <GlassAccordionList>
           {ITEMS.map((item) => (
             <GlassAccordionItem key={item.value} value={item.value}>

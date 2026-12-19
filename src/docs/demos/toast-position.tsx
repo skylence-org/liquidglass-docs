@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 
 const SIDES = ['top', 'bottom'] as const
 const ALIGNS = ['start', 'center', 'end'] as const
+type Shown = { id: number; side: (typeof SIDES)[number]; align: (typeof ALIGNS)[number] }
 
 function Choices<T extends string>({
   names,
@@ -38,29 +39,28 @@ function Choices<T extends string>({
 export function ToastPositionDemo(): ReactNode {
   const [side, setSide] = useState<(typeof SIDES)[number]>('bottom')
   const [align, setAlign] = useState<(typeof ALIGNS)[number]>('center')
-  const [run, setRun] = useState(0)
+  const [shown, setShown] = useState<Shown | null>(null)
   useEffect(() => {
-    if (run !== 0) toast({ title: `${side} ${align}`, duration: 2500 })
+    if (shown !== null) toast({ title: `${shown.side} ${shown.align}`, duration: 2500 })
     const gone =
-      run === 0
+      shown === null
         ? undefined
         : setTimeout(() => {
-            setRun(0)
+            setShown(null)
           }, 3200)
     return () => {
       clearTimeout(gone)
     }
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [run])
+  }, [shown])
   return (
     <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      {run === 0 ? null : <GlassToaster key={run} side={side} align={align} />}
+      {shown === null ? null : <GlassToaster key={shown.id} side={shown.side} align={shown.align} />}
       <Choices names={SIDES} value={side} onPick={setSide} />
       <Choices names={ALIGNS} value={align} onPick={setAlign} />
       <button
         type="button"
         onClick={() => {
-          setRun(run + 1)
+          setShown({ id: (shown?.id ?? 0) + 1, side, align })
         }}
         className="h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background"
       >

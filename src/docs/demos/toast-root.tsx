@@ -1,5 +1,5 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { GlassToaster, toast } from '@skylence-ai/liquidglass-react'
+import { toast } from '@skylence-ai/liquidglass-react'
 import type { ReactNode } from 'react'
 
 const wait = (ms: number): Promise<void> =>
@@ -29,12 +29,11 @@ function SaveButton(): ReactNode {
   )
 }
 
-// The toaster goes once, near the root of the app. It renders nothing itself: its stack stands in the top
-// layer of the page, over everything else.
+// No toaster here: the app mounts one near its root (this page mounts it in the first example). It renders
+// nothing itself: its stack stands in the top layer of the page, over everything else.
 export function ToastRootDemo(): ReactNode {
   return (
     <div className="flex min-h-48 w-full items-center justify-center rounded-xl bg-stage p-6">
-      <GlassToaster />
       <div className="flex items-center gap-3">
         <SaveButton />
       </div>

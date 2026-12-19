@@ -43,9 +43,10 @@ const KINDS: [name: string, show: () => void][] = [
   ],
 ]
 
-// Mount a `GlassToaster` once, then call `toast` from anywhere. A toast goes by itself after 5 seconds, a
-// `loading` one stays until it is closed, and `toast.promise` turns its toast into `success` or `error` as the
-// promise settles. An error is announced at once, the others politely.
+// The page mounts one `GlassToaster`, this one, and `toast` can be called from anywhere. Press the buttons
+// one at a time: the toaster shows three toasts at once and the others wait for room. A toast goes by itself
+// after 5 seconds, a `loading` one stays until it is closed, and `toast.promise` turns its toast into
+// `success` or `error` as the promise settles. An error is announced at once, the others politely.
 export function ToastKindsDemo(): ReactNode {
   return (
     <div className="flex min-h-48 w-full flex-wrap items-center justify-center gap-3 rounded-xl bg-stage p-6">
