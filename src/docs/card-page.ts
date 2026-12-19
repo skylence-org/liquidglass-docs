@@ -1,6 +1,6 @@
 // The blocks of the Card page, kept apart from the page itself.
 
-import type { Block } from './content.ts'
+import type { Block, DocPage } from './content.ts'
 import { CARD_PROPS } from './card-api.ts'
 import { CARD_USAGE } from './samples.ts'
 
@@ -60,3 +60,11 @@ export const CARD_BLOCKS: Block[] = [
     ],
   },
 ]
+
+export const CARD_PAGE: DocPage = {
+  slug: 'card',
+  group: 'glass',
+  title: 'Card',
+  description: 'A frosted glass panel that holds content and keeps it readable over anything.',
+  blocks: CARD_BLOCKS,
+}

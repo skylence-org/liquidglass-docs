@@ -2,7 +2,8 @@
 // and vite.config.ts reads it to list the pages to prerender.
 
 import { BUTTON_PROPS } from './button-api.ts'
-import { CARD_BLOCKS } from './card-page.ts'
+import { CARD_PAGE } from './card-page.ts'
+import { CHECKBOX_PAGE, type CheckboxDemoId } from './checkbox-page.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
 import { SLIDER_PAGE, type SliderDemoId } from './slider-page.ts'
 import { SWITCH_PAGE, type SwitchDemoId } from './switch-page.ts'
@@ -36,6 +37,7 @@ export type DemoId =
   | 'card-widgets'
   | SwitchDemoId
   | SliderDemoId
+  | CheckboxDemoId
 
 /** A code sample that has a file in each framework, besides the demos' own. */
 export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
@@ -77,7 +79,6 @@ const PLANNED: [slug: string, title: string, description: string][] = [
     'Slide to Confirm',
     'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
   ],
-  ['checkbox', 'Checkbox', 'A checkbox in glass.'],
   ['select', 'Select', 'A select whose list of options opens in glass.'],
   ['button-group', 'Button Group', 'Buttons that sit together on one strip of glass, like a toolbar.'],
   ['dropdown-menu', 'Dropdown Menu', 'A menu of actions that drops down from a glass button.'],
@@ -266,15 +267,10 @@ export const PAGES: DocPage[] = [
       },
     ],
   },
-  {
-    slug: 'card',
-    group: 'glass',
-    title: 'Card',
-    description: 'A frosted glass panel that holds content and keeps it readable over anything.',
-    blocks: CARD_BLOCKS,
-  },
+  CARD_PAGE,
   SWITCH_PAGE,
   SLIDER_PAGE,
+  CHECKBOX_PAGE,
   ...PLANNED.map(([slug, title, description]): DocPage => ({
     slug,
     group: 'glass',
