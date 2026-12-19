@@ -8,9 +8,9 @@ import {
 } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode, type SubmitEvent } from 'react'
 
-// A form inside the popover. It is controlled so that a valid submit can shut it, and Save is a plain submit button,
-// not a close part (a close part shuts the popover on every press): `required` keeps it open until the field is filled.
-// `GlassPopoverClose` is the cancel.
+// A form inside the popover. It is controlled so that a valid submit can shut it. Save is a plain submit button, not
+// a close part: the browser blocks the submit while the `required` field is empty, so the popover stays open until
+// it is filled. `GlassPopoverClose` is the cancel.
 const BUTTON =
   'h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background disabled:cursor-default disabled:opacity-40'
 

@@ -20,7 +20,7 @@ export const POPOVER_PAGE: DocPage = {
     { type: 'h', text: 'Open and close' },
     {
       type: 'p',
-      text: "The button opens it; the button again, Escape, a press outside or the close part shuts it. `bg-stage`, `bg-foreground`, `text-background`, `text-ui` and `text-muted-foreground` are this site's classes for the stage, the buttons and the text.",
+      text: "The button opens it; the button again, Escape, a press outside or the close part shuts it. `bg-stage`, `bg-foreground`, `text-background`, `text-ui`, `text-foreground`, `text-muted-foreground`, `bg-background` and `border-border` are this site's classes for the stage, the buttons, the field and the text.",
     },
     { type: 'demo', demo: 'popover-basic', react: true },
     { type: 'h', text: 'Placement' },
