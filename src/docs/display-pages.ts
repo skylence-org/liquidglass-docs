@@ -2,6 +2,7 @@
 
 import { ACCORDION_PAGE, type AccordionDemoId } from './accordion-page.ts'
 import { ACTION_BUTTON_PAGE, type ActionButtonDemoId } from './action-button-page.ts'
+import { ACTION_PAGES, type ActionDemoId } from './action-pages.ts'
 import { BADGE_PAGE, type BadgeDemoId } from './badge-page.ts'
 import { BUTTON_GROUP_PAGE, type ButtonGroupDemoId } from './button-group-page.ts'
 import { COUNTER_PAGE, type CounterDemoId } from './counter-page.ts'
@@ -20,6 +21,7 @@ export type DisplayDemoId =
   | BadgeDemoId
   | SearchDemoId
   | ControlDemoId
+  | ActionDemoId
 
 export const DISPLAY_PAGES = [
   COUNTER_PAGE,
@@ -31,4 +33,5 @@ export const DISPLAY_PAGES = [
   BADGE_PAGE,
   SEARCH_PAGE,
   ...CONTROL_PAGES,
+  ...ACTION_PAGES,
 ]

@@ -2,11 +2,6 @@
 
 /** The components still to come, in the order Liquid Glass UI's docs list them: slug, title, what it is. */
 export const PLANNED: [slug: string, title: string, description: string][] = [
-  [
-    'slide-to-confirm',
-    'Slide to Confirm',
-    'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
-  ],
   ['select', 'Select', 'A select whose list of options opens in glass.'],
   ['dropdown-menu', 'Dropdown Menu', 'A menu of actions that drops down from a glass button.'],
   ['popover', 'Popover', 'Floating glass content anchored to the element that opens it.'],
