@@ -10,7 +10,6 @@ export const PLANNED: [slug: string, title: string, description: string][] = [
     'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
   ],
   ['select', 'Select', 'A select whose list of options opens in glass.'],
-  ['button-group', 'Button Group', 'Buttons that sit together on one strip of glass, like a toolbar.'],
   ['dropdown-menu', 'Dropdown Menu', 'A menu of actions that drops down from a glass button.'],
   ['popover', 'Popover', 'Floating glass content anchored to the element that opens it.'],
   ['menu', 'Menu', 'A menu of actions and choices on a glass surface.'],

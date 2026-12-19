@@ -1,7 +1,14 @@
 import { ACCORDION_DEMOS } from './accordion-demos.ts'
 import { ACTION_BUTTON_DEMOS } from './action-button-demos.ts'
+import { BUTTON_GROUP_DEMOS } from './button-group-demos.ts'
 import { COUNTER_DEMOS } from './counter-demos.ts'
 import { TOAST_DEMOS } from './toast-demos.ts'
 
 /** The live examples of the pages in display-pages.ts, gathered so demos.ts stays under its import limit. */
-export const DISPLAY_DEMOS = { ...COUNTER_DEMOS, ...ACCORDION_DEMOS, ...TOAST_DEMOS, ...ACTION_BUTTON_DEMOS }
+export const DISPLAY_DEMOS = {
+  ...COUNTER_DEMOS,
+  ...ACCORDION_DEMOS,
+  ...TOAST_DEMOS,
+  ...ACTION_BUTTON_DEMOS,
+  ...BUTTON_GROUP_DEMOS,
+}
