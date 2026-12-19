@@ -4,8 +4,22 @@ import { ACCORDION_PAGE, type AccordionDemoId } from './accordion-page.ts'
 import { ACTION_BUTTON_PAGE, type ActionButtonDemoId } from './action-button-page.ts'
 import { BUTTON_GROUP_PAGE, type ButtonGroupDemoId } from './button-group-page.ts'
 import { COUNTER_PAGE, type CounterDemoId } from './counter-page.ts'
+import { DIALOG_PAGE, type DialogDemoId } from './dialog-page.ts'
 import { TOAST_PAGE, type ToastDemoId } from './toast-page.ts'
 
-export type DisplayDemoId = CounterDemoId | AccordionDemoId | ToastDemoId | ActionButtonDemoId | ButtonGroupDemoId
+export type DisplayDemoId =
+  | CounterDemoId
+  | AccordionDemoId
+  | ToastDemoId
+  | ActionButtonDemoId
+  | ButtonGroupDemoId
+  | DialogDemoId
 
-export const DISPLAY_PAGES = [COUNTER_PAGE, ACCORDION_PAGE, TOAST_PAGE, ACTION_BUTTON_PAGE, BUTTON_GROUP_PAGE]
+export const DISPLAY_PAGES = [
+  COUNTER_PAGE,
+  ACCORDION_PAGE,
+  TOAST_PAGE,
+  ACTION_BUTTON_PAGE,
+  BUTTON_GROUP_PAGE,
+  DIALOG_PAGE,
+]

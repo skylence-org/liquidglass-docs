@@ -15,6 +15,5 @@ export const PLANNED: [slug: string, title: string, description: string][] = [
   ['menu', 'Menu', 'A menu of actions and choices on a glass surface.'],
   ['search', 'Search', 'A search field and its results, in glass.'],
   ['input', 'Input', 'A text field in glass that shows its error under it.'],
-  ['dialog', 'Dialog', 'A modal glass pane, alerts included.'],
   ['date-reel', 'Date Reel', 'A date and time input made of spinning wheels.'],
 ]
