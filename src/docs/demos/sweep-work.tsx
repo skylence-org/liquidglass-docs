@@ -22,9 +22,20 @@ const wait = (ms: number): Promise<void> =>
     setTimeout(resolve, ms)
   })
 
+const until = (ready: () => boolean): Promise<void> =>
+  new Promise((resolve) => {
+    const check = (): void => {
+      if (ready()) resolve()
+      else setTimeout(check, 100)
+    }
+    check()
+  })
+
 // `work` is what the page waits on. The page leans in while it is pending and the wave leaves once it
 // settles, so `change` swaps a page that is already there. A `work` that rejects leaves the page as
 // it is, and one that never settles holds the sweep on the screen: give it a limit where that can happen.
+// `sweepPage` returns at once, so the button stays disabled until `canSweep()` is true again: a press
+// while a sweep is still on the screen would get `false` and turn the page with no wave.
 export function SweepWorkDemo(): ReactNode {
   const [index, setIndex] = useState(0)
   const [status, setStatus] = useState('Ready')
@@ -42,11 +53,11 @@ export function SweepWorkDemo(): ReactNode {
     setStatus('Loading')
     const work = wait(1500)
     try {
-      const { sweepFrom, sweepPage } = await import('@skylence-ai/liquidglass/page-effects')
-      if (!sweepPage({ ...sweepFrom(control, 'bottom'), work, change: show })) {
-        await work
-        show()
-      }
+      const { canSweep, sweepFrom, sweepPage } = await import('@skylence-ai/liquidglass/page-effects')
+      const played = sweepPage({ ...sweepFrom(control, 'bottom'), work, change: show })
+      await work
+      if (played) await until(canSweep)
+      else show()
     } catch {
       show()
     }
