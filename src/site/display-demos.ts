@@ -4,6 +4,7 @@ import { BADGE_DEMOS } from './badge-demos.ts'
 import { BUTTON_GROUP_DEMOS } from './button-group-demos.ts'
 import { COUNTER_DEMOS } from './counter-demos.ts'
 import { DIALOG_DEMOS } from './dialog-demos.ts'
+import { INPUT_DEMOS } from './input-demos.ts'
 import { SEARCH_DEMOS } from './search-demos.ts'
 import { TABS_DEMOS } from './tabs-demos.ts'
 import { TOAST_DEMOS } from './toast-demos.ts'
@@ -19,4 +20,5 @@ export const DISPLAY_DEMOS = {
   ...BADGE_DEMOS,
   ...SEARCH_DEMOS,
   ...TABS_DEMOS,
+  ...INPUT_DEMOS,
 }
