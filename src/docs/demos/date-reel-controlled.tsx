@@ -15,7 +15,7 @@ const PRESETS = [
 export function DateReelControlledDemo(): ReactNode {
   const [value, setValue] = useState('2026-12-19T09:30')
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+    <div className="flex min-h-[378px] w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
       <GlassDateReel aria-label="Reminder" value={value} onValueChange={setValue} />
       <div className="flex flex-wrap items-center justify-center gap-3">
         {PRESETS.map((preset) => (

@@ -7,17 +7,17 @@ import { useState, type ReactNode } from 'react'
 export function DateReelLimitsDemo(): ReactNode {
   const [value, setValue] = useState('2026-12-19')
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+    <div className="flex min-h-[326px] w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
       <GlassDateReel
         aria-label="Delivery date"
         mode="date"
-        min="2026-12-15"
-        max="2027-01-15"
-        defaultValue={value}
+        min="2026-03-01"
+        max="2026-12-31"
+        defaultValue="2026-12-19"
         onValueChange={setValue}
       />
       <p role="status" className="h-5 text-ui text-muted-foreground">
-        {value}, between 2026-12-15 and 2027-01-15
+        {value}, between 2026-03-01 and 2026-12-31
       </p>
     </div>
   )

@@ -8,8 +8,8 @@ import { useState, type ReactNode } from 'react'
 export function DateReelBasicDemo(): ReactNode {
   const [value, setValue] = useState('2026-12-19T09:30')
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassDateReel aria-label="Meeting time" defaultValue={value} onValueChange={setValue} />
+    <div className="flex min-h-[326px] w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+      <GlassDateReel aria-label="Meeting time" defaultValue="2026-12-19T09:30" onValueChange={setValue} />
       <p role="status" className="h-5 text-ui text-muted-foreground">
         {value}
       </p>

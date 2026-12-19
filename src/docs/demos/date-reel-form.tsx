@@ -15,7 +15,7 @@ export function DateReelFormDemo(): ReactNode {
     setSent(typeof starts === 'string' && starts !== '' ? `Sent starts=${starts}` : 'Sent nothing: no reel was turned')
   }
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+    <div className="flex min-h-[378px] w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
       <form onSubmit={submit} className="flex flex-col items-center gap-4">
         <GlassDateReel aria-label="Starts" name="starts" />
         <button type="submit" className={BUTTON}>
