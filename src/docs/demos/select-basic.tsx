@@ -8,8 +8,8 @@ const ROLES = [
   { value: 'viewer', label: 'Viewer' },
 ]
 
-// A native `<select>` sits underneath, so the label, the form and the keyboard are the browser's; the button and the
-// list in front are glass. `placeholder` shows until a value is chosen, and `onValueChange` hears each choice.
+// A native `<select>` sits underneath, so the label, the form and `required` are the browser's; the button and the
+// list in front are glass and take the arrows, Home, End and typing. `placeholder` shows until a value is chosen, and `onValueChange` hears each choice.
 export function SelectBasicDemo(): ReactNode {
   const [role, setRole] = useState('nothing yet')
   return (
