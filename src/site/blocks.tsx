@@ -83,7 +83,11 @@ function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): React
         <figcaption className="text-body-sm font-medium text-foreground">{block.title}</figcaption>
       )}
       <View />
-      {block.code === false ? null : <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} />}
+      {block.code === false ? null : block.react === true ? (
+        <CodeBlock code={source} title={`${block.demo}.tsx`} />
+      ) : (
+        <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} />
+      )}
     </figure>
   )
 }

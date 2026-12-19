@@ -4,6 +4,7 @@
 import { BUTTON_PROPS } from './button-api.ts'
 import { CARD_BLOCKS } from './card-page.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
+import { SWITCH_PAGE, type SwitchDemoId } from './switch-page.ts'
 
 export type Block =
   | { type: 'p'; text: string }
@@ -16,8 +17,8 @@ export type Block =
   | { type: 'install' }
   /** The five frameworks, each with its package. */
   | { type: 'frameworks' }
-  /** A live example from src/docs/demos, shown with its own source unless `code` is false. */
-  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean }
+  /** A live example from src/docs/demos, shown with its own source unless `code` is false. `react` shows that source without the framework tabs, for an example that has no ports yet. */
+  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean; react?: true }
   /** A component's props, as a table. */
   | { type: 'props'; rows: PropRow[] }
 
@@ -32,6 +33,7 @@ export type DemoId =
   | 'button-pull'
   | 'card-basic'
   | 'card-widgets'
+  | SwitchDemoId
 
 /** A code sample that has a file in each framework, besides the demos' own. */
 export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
@@ -74,7 +76,6 @@ const PLANNED: [slug: string, title: string, description: string][] = [
     'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
   ],
   ['slider', 'Slider', 'A range slider with a glass thumb.'],
-  ['switch', 'Switch', 'An on and off switch with a glass knob.'],
   ['checkbox', 'Checkbox', 'A checkbox in glass.'],
   ['select', 'Select', 'A select whose list of options opens in glass.'],
   ['button-group', 'Button Group', 'Buttons that sit together on one strip of glass, like a toolbar.'],
@@ -271,6 +272,7 @@ export const PAGES: DocPage[] = [
     description: 'A frosted glass panel that holds content and keeps it readable over anything.',
     blocks: CARD_BLOCKS,
   },
+  SWITCH_PAGE,
   ...PLANNED.map(([slug, title, description]): DocPage => ({
     slug,
     group: 'glass',
