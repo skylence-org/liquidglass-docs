@@ -10,19 +10,28 @@ import {
 } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
-// `modal={false}` puts the dialog beside the page: nothing is dimmed or made inert, and the page stays
-// in use while it is open. It still closes with Escape, with a press outside and with its close part.
+// `modal={false}` puts the dialog beside the page: nothing is dimmed or made inert. It is controlled, and a
+// press outside is refused, so pressing the page's own button leaves it open; Escape and its close part close
+// it. `inline` keeps it inside this box, at the top, clear of the button.
 export function DialogNonmodalDemo(): ReactNode {
+  const [open, setOpen] = useState(false)
   const [count, setCount] = useState(0)
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+    <div className="relative flex min-h-80 w-full flex-col items-center justify-end gap-4 rounded-xl bg-stage p-6">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <GlassDialog modal={false}>
+        <GlassDialog
+          modal={false}
+          open={open}
+          onOpenChange={(next, details) => {
+            if (details.reason === 'outside') return
+            setOpen(next)
+          }}
+        >
           <GlassDialogTrigger>Tips</GlassDialogTrigger>
-          <GlassDialogContent>
+          <GlassDialogContent inline className="top-4 bottom-auto">
             <GlassDialogTitle>Tip of the day</GlassDialogTitle>
             <GlassDialogDescription>
-              Keep this open and carry on: the page behind it still works.
+              Press the button below: the count goes up and this stays open. Escape or the button here closes it.
             </GlassDialogDescription>
             <GlassDialogFooter>
               <GlassDialogClose variant="solid">Got it</GlassDialogClose>

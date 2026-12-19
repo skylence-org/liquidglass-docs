@@ -21,6 +21,7 @@ export function DialogControlledDemo(): ReactNode {
         type="button"
         onClick={() => {
           setOpen(true)
+          setNote('Open')
         }}
         className="h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background"
       >

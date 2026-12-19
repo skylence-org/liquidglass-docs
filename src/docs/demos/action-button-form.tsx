@@ -8,7 +8,9 @@ const wait = (ms: number): Promise<void> =>
   })
 
 // `type="submit"` makes it the submit button of a form: Enter in the field presses it, and the form's
-// `onSubmit` runs as it always does. The button stays pending while its `onAction` runs.
+// `onSubmit` runs as it always does. The button stays pending while its `onAction` runs. `noValidate` leaves
+// the check of the address to you: otherwise the browser would stop an invalid one before `onSubmit`, while the
+// button still went pending and joined.
 export function ActionButtonFormDemo(): ReactNode {
   const [sent, setSent] = useState('Nothing sent yet')
   const submit = (event: SubmitEvent<HTMLFormElement>): void => {
@@ -18,7 +20,7 @@ export function ActionButtonFormDemo(): ReactNode {
   }
   return (
     <div className="flex min-h-48 w-full items-center justify-center rounded-xl bg-stage p-6">
-      <form onSubmit={submit} className="flex flex-col items-center gap-4">
+      <form noValidate onSubmit={submit} className="flex flex-col items-center gap-4">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <input
             name="email"
