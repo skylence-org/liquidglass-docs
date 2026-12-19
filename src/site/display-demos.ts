@@ -1,5 +1,6 @@
 import { ACCORDION_DEMOS } from './accordion-demos.ts'
 import { ACTION_BUTTON_DEMOS } from './action-button-demos.ts'
+import { BADGE_DEMOS } from './badge-demos.ts'
 import { BUTTON_GROUP_DEMOS } from './button-group-demos.ts'
 import { COUNTER_DEMOS } from './counter-demos.ts'
 import { DIALOG_DEMOS } from './dialog-demos.ts'
@@ -13,4 +14,5 @@ export const DISPLAY_DEMOS = {
   ...ACTION_BUTTON_DEMOS,
   ...BUTTON_GROUP_DEMOS,
   ...DIALOG_DEMOS,
+  ...BADGE_DEMOS,
 }
