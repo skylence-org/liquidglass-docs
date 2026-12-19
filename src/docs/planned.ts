@@ -2,7 +2,6 @@
 
 /** The components still to come, in the order Liquid Glass UI's docs list them: slug, title, what it is. */
 export const PLANNED: [slug: string, title: string, description: string][] = [
-  ['tabs', 'Tabs', 'A segmented control whose glass lens slides to the tab you pick.'],
   [
     'slide-to-confirm',
     'Slide to Confirm',

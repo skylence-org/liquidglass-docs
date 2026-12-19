@@ -7,6 +7,7 @@ import { BUTTON_GROUP_PAGE, type ButtonGroupDemoId } from './button-group-page.t
 import { COUNTER_PAGE, type CounterDemoId } from './counter-page.ts'
 import { DIALOG_PAGE, type DialogDemoId } from './dialog-page.ts'
 import { SEARCH_PAGE, type SearchDemoId } from './search-page.ts'
+import { TABS_PAGE, type TabsDemoId } from './tabs-page.ts'
 import { TOAST_PAGE, type ToastDemoId } from './toast-page.ts'
 
 export type DisplayDemoId =
@@ -18,6 +19,7 @@ export type DisplayDemoId =
   | DialogDemoId
   | BadgeDemoId
   | SearchDemoId
+  | TabsDemoId
 
 export const DISPLAY_PAGES = [
   COUNTER_PAGE,
@@ -28,4 +30,5 @@ export const DISPLAY_PAGES = [
   DIALOG_PAGE,
   BADGE_PAGE,
   SEARCH_PAGE,
+  TABS_PAGE,
 ]
