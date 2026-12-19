@@ -4,6 +4,7 @@
 import { BUTTON_PROPS } from './button-api.ts'
 import { CARD_BLOCKS } from './card-page.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
+import { SLIDER_PAGE, type SliderDemoId } from './slider-page.ts'
 import { SWITCH_PAGE, type SwitchDemoId } from './switch-page.ts'
 
 export type Block =
@@ -34,6 +35,7 @@ export type DemoId =
   | 'card-basic'
   | 'card-widgets'
   | SwitchDemoId
+  | SliderDemoId
 
 /** A code sample that has a file in each framework, besides the demos' own. */
 export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
@@ -75,7 +77,6 @@ const PLANNED: [slug: string, title: string, description: string][] = [
     'Slide to Confirm',
     'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
   ],
-  ['slider', 'Slider', 'A range slider with a glass thumb.'],
   ['checkbox', 'Checkbox', 'A checkbox in glass.'],
   ['select', 'Select', 'A select whose list of options opens in glass.'],
   ['button-group', 'Button Group', 'Buttons that sit together on one strip of glass, like a toolbar.'],
@@ -273,6 +274,7 @@ export const PAGES: DocPage[] = [
     blocks: CARD_BLOCKS,
   },
   SWITCH_PAGE,
+  SLIDER_PAGE,
   ...PLANNED.map(([slug, title, description]): DocPage => ({
     slug,
     group: 'glass',
