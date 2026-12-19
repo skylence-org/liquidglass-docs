@@ -1,0 +1,40 @@
+import '@skylence-ai/liquidglass-react/glass.css'
+import { GlassActionButton } from '@skylence-ai/liquidglass-react'
+import { useRef, useState, type ReactNode } from 'react'
+
+const wait = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
+
+// A promise that rejects, or an `onAction` that throws, is a failure: the button goes back to idle with
+// `errorLabel` in place of its label until the next press, and `onActionError` is called with the error.
+// The first press here fails and the second succeeds.
+export function ActionButtonFailureDemo(): ReactNode {
+  const presses = useRef(0)
+  const [message, setMessage] = useState('Press it')
+  return (
+    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+      <GlassActionButton
+        pendingLabel="Uploading"
+        successLabel="Uploaded"
+        errorLabel="Try again"
+        resetAfter={2000}
+        onAction={async () => {
+          presses.current += 1
+          await wait(1000)
+          if (presses.current % 2 === 1) throw new Error('The connection dropped')
+          setMessage('Uploaded')
+        }}
+        onActionError={(error) => {
+          setMessage(error instanceof Error ? error.message : 'Failed')
+        }}
+      >
+        Upload
+      </GlassActionButton>
+      <p role="status" className="h-5 text-ui text-muted-foreground">
+        {message}
+      </p>
+    </div>
+  )
+}

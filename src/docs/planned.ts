@@ -2,11 +2,6 @@
 
 /** The components still to come, in the order Liquid Glass UI's docs list them: slug, title, what it is. */
 export const PLANNED: [slug: string, title: string, description: string][] = [
-  [
-    'action-button',
-    'Action Button',
-    'A button that runs its action in place and shows how it went: working, done or failed.',
-  ],
   ['tabs', 'Tabs', 'A segmented control whose glass lens slides to the tab you pick.'],
   ['badge', 'Badge', 'A small glass label for a count or a status.'],
   [
