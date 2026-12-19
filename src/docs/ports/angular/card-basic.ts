@@ -5,6 +5,7 @@ import {
   DestroyRef,
   type ElementRef,
   inject,
+  signal,
   viewChild,
 } from '@angular/core'
 import { GlassCard } from '@skylence-ai/liquidglass-angular'
@@ -44,7 +45,7 @@ function paint(canvas: HTMLCanvasElement, seconds: number): void {
 }
 
 /** Paints now and, unless motion is reduced, on every frame. Returns what stops it. */
-function run(canvas: HTMLCanvasElement): () => void {
+function run(canvas: HTMLCanvasElement, setWide: (wide: boolean) => void): () => void {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   let frame = 0
   const draw = (now: number): void => {
@@ -56,7 +57,11 @@ function run(canvas: HTMLCanvasElement): () => void {
   const again = (): void => {
     paint(canvas, performance.now() / 1000)
   }
-  const resize = new ResizeObserver(again)
+  const resize = new ResizeObserver(([entry]) => {
+    again()
+    // The second card needs 452 px of stage. Below that it is not rendered, so it holds no glass.
+    setWide((entry?.contentRect.width ?? 0) >= 452)
+  })
   resize.observe(canvas)
   const theme = new MutationObserver(again)
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -75,7 +80,7 @@ function run(canvas: HTMLCanvasElement): () => void {
   imports: [GlassCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="@container relative isolate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
+    <div class="relative isolate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
       <canvas #scene aria-hidden="true" class="absolute inset-0 -z-10 size-full bg-stage"></canvas>
       <div lgGlassCard [live]="true" [backdrop]="scene" class="flex size-44 flex-col justify-between p-4">
         <div>
@@ -87,23 +92,25 @@ function run(canvas: HTMLCanvasElement): () => void {
           <p class="opacity-60">H:19° L:15°</p>
         </div>
       </div>
-      <div lgGlassCard [live]="true" [backdrop]="scene" class="hidden h-44 w-64 flex-col justify-between p-5 @min-[452px]:flex">
-        <div class="flex items-baseline justify-between">
-          <p class="text-[14px] font-semibold">Wednesday</p>
-          <p class="text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums">17</p>
+      @if (wide()) {
+        <div lgGlassCard [live]="true" [backdrop]="scene" class="flex h-44 w-64 flex-col justify-between p-5">
+          <div class="flex items-baseline justify-between">
+            <p class="text-[14px] font-semibold">Wednesday</p>
+            <p class="text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums">17</p>
+          </div>
+          <ul class="flex flex-col gap-2">
+            @for (e of events; track e.title) {
+              <li class="flex items-stretch gap-2.5">
+                <span class="w-1 shrink-0 rounded-full" [style.background]="e.colour"></span>
+                <span>
+                  <span class="block text-[13px] leading-tight font-semibold">{{ e.title }}</span>
+                  <span class="block text-[11px] font-medium opacity-60">{{ e.note }}</span>
+                </span>
+              </li>
+            }
+          </ul>
         </div>
-        <ul class="flex flex-col gap-2">
-          @for (e of events; track e.title) {
-            <li class="flex items-stretch gap-2.5">
-              <span class="w-1 shrink-0 rounded-full" [style.background]="e.colour"></span>
-              <span>
-                <span class="block text-[13px] leading-tight font-semibold">{{ e.title }}</span>
-                <span class="block text-[11px] font-medium opacity-60">{{ e.note }}</span>
-              </span>
-            </li>
-          }
-        </ul>
-      </div>
+      }
     </div>
   `,
 })
@@ -112,13 +119,16 @@ export class CardBasicDemo {
     { title: 'Design review', note: '10:00 · Studio', colour: '#0a84ff' },
     { title: 'Team standup', note: '14:30 · Room 4', colour: '#ff6b3d' },
   ]
+  protected readonly wide = signal(false)
   private readonly sceneRef = viewChild.required<ElementRef<HTMLCanvasElement>>('scene')
   private readonly destroyRef = inject(DestroyRef)
 
   constructor() {
     afterNextRender(() => {
       const canvas = this.sceneRef().nativeElement
-      const stop = run(canvas)
+      const stop = run(canvas, (w) => {
+        this.wide.set(w)
+      })
       this.destroyRef.onDestroy(() => {
         stop()
       })

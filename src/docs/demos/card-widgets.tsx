@@ -1,19 +1,12 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import { GlassCard } from '@skylence-ai/liquidglass-react'
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 
 const DEVICES = [
   { name: 'Phone', level: 82 },
   { name: 'Earbuds', level: 64 },
   { name: 'Watch', level: 18 },
 ]
-
-const RING: CSSProperties = {
-  background: 'conic-gradient(#ff375f 70%, rgb(255 55 95 / 0.22) 0)',
-  maskImage: 'radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px))',
-}
-const COVER =
-  'radial-gradient(circle at 30% 30%, #ffd60a 0 22%, transparent 23%), linear-gradient(135deg, #ff375f, #5e5ce6)'
 
 const BANDS: [color: string, from: number, to: number][] = [
   ['#0a84ff', 0, 0.24],
@@ -32,23 +25,19 @@ function paint(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d')
   if (ctx === null) return
   ctx.scale(dpr, dpr)
-  // CSS's 155deg line: it runs along (dx, dy) through the middle, as long as the box is along it.
+  // CSS's 155deg line: the bands lie across it. Rotate onto it, then fill each band as a flat rectangle
+  // that is as long as the box is along the line, so the bands cover every corner.
   const angle = (155 * Math.PI) / 180
-  const dx = Math.sin(angle)
-  const dy = -Math.cos(angle)
-  const half = (Math.abs(width * dx) + Math.abs(height * dy)) / 2
-  const wallpaper = ctx.createLinearGradient(
-    width / 2 - dx * half,
-    height / 2 - dy * half,
-    width / 2 + dx * half,
-    height / 2 + dy * half,
-  )
+  const half = (Math.abs(width * Math.sin(angle)) + Math.abs(height * Math.cos(angle))) / 2
+  const reach = Math.hypot(width, height)
+  ctx.save()
+  ctx.translate(width / 2, height / 2)
+  ctx.rotate(Math.atan2(-Math.cos(angle), Math.sin(angle)))
   for (const [color, from, to] of BANDS) {
-    wallpaper.addColorStop(from, color)
-    wallpaper.addColorStop(to, color)
+    ctx.fillStyle = color
+    ctx.fillRect(-half + from * 2 * half, -reach, (to - from) * 2 * half, 2 * reach)
   }
-  ctx.fillStyle = wallpaper
-  ctx.fillRect(0, 0, width, height)
+  ctx.restore()
   const discs: [color: string, x: number, y: number, r: number][] = [
     ['#ffd60a', width * 0.08 + 80, 40, 80],
     ['#30d158', width * 0.94 - 112, height * 0.38 + 112, 112],
@@ -69,7 +58,17 @@ function Activity({ scene }: SceneProps): ReactNode {
   return (
     <GlassCard backdrop={scene} className="flex aspect-square flex-col justify-between p-3 sm:p-4">
       <span className="block w-12 sm:w-[72px]">
-        <span role="img" aria-label="70%" className="block aspect-square rounded-full" style={RING}></span>
+        <svg
+          role="img"
+          aria-label="70%"
+          viewBox="0 0 36 36"
+          fill="none"
+          strokeWidth={4}
+          className="block aspect-square w-full -rotate-90"
+        >
+          <circle cx={18} cy={18} r={16} stroke="rgba(255, 55, 95, 0.22)" />
+          <circle cx={18} cy={18} r={16} stroke="#ff375f" pathLength={100} strokeDasharray="70 30" />
+        </svg>
       </span>
       <div>
         <p className="text-[20px] leading-none font-semibold tracking-[-0.03em] tabular-nums sm:text-[26px]">
@@ -109,11 +108,9 @@ function Batteries({ scene }: SceneProps): ReactNode {
 function NowPlaying({ scene }: SceneProps): ReactNode {
   return (
     <GlassCard backdrop={scene} className="col-span-2 flex items-center gap-3.5 p-3.5 sm:gap-5 sm:p-5">
-      <span
-        aria-hidden
-        className="size-[72px] shrink-0 rounded-2xl sm:size-[104px]"
-        style={{ background: COVER }}
-      ></span>
+      <span aria-hidden className="relative size-[72px] shrink-0 rounded-2xl bg-[#5e5ce6] sm:size-[104px]">
+        <span className="absolute top-[8%] left-[8%] size-[44%] rounded-full bg-[#ffd60a]"></span>
+      </span>
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-semibold tracking-wide uppercase opacity-60">Now playing</p>
         <p className="mt-1 truncate text-[17px] leading-tight font-semibold tracking-[-0.01em]">Slow Liquid</p>

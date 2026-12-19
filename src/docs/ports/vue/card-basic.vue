@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import '@skylence-ai/liquidglass-vue/glass.css'
 import { GlassCard } from '@skylence-ai/liquidglass-vue'
-import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 const EVENTS = [
   { title: 'Design review', note: '10:00 · Studio', colour: '#0a84ff' },
@@ -41,7 +41,7 @@ function paint(canvas: HTMLCanvasElement, seconds: number): void {
 }
 
 /** Paints now and, unless motion is reduced, on every frame. Returns what stops it. */
-function run(canvas: HTMLCanvasElement): () => void {
+function run(canvas: HTMLCanvasElement, setWide: (wide: boolean) => void): () => void {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   let frame = 0
   const draw = (now: number): void => {
@@ -53,7 +53,11 @@ function run(canvas: HTMLCanvasElement): () => void {
   const again = (): void => {
     paint(canvas, performance.now() / 1000)
   }
-  const resize = new ResizeObserver(again)
+  const resize = new ResizeObserver(([entry]) => {
+    again()
+    // The second card needs 452 px of stage. Below that it is not rendered, so it holds no glass.
+    setWide((entry?.contentRect.width ?? 0) >= 452)
+  })
   resize.observe(canvas)
   const theme = new MutationObserver(again)
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -68,12 +72,15 @@ function run(canvas: HTMLCanvasElement): () => void {
 // they pass. The rows move, so the cards are `live`: they read the canvas again on every frame.
 // Under reduced motion the rows stand still.
 const scene = useTemplateRef<HTMLCanvasElement>('scene')
+const wide = ref(false)
 let stop: (() => void) | undefined
 
 onMounted(() => {
   const canvas = scene.value
   if (canvas === null) return
-  stop = run(canvas)
+  stop = run(canvas, (w) => {
+    wide.value = w
+  })
 })
 
 onBeforeUnmount(() => {
@@ -82,7 +89,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="@container relative isolate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
+  <div class="relative isolate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
     <canvas ref="scene" aria-hidden="true" class="absolute inset-0 -z-10 size-full bg-stage"></canvas>
     <GlassCard live :backdrop="scene" class="flex size-44 flex-col justify-between p-4">
       <div>
@@ -94,7 +101,7 @@ onBeforeUnmount(() => {
         <p class="opacity-60">H:19° L:15°</p>
       </div>
     </GlassCard>
-    <GlassCard live :backdrop="scene" class="hidden h-44 w-64 flex-col justify-between p-5 @min-[452px]:flex">
+    <GlassCard v-if="wide" live :backdrop="scene" class="flex h-44 w-64 flex-col justify-between p-5">
       <div class="flex items-baseline justify-between">
         <p class="text-[14px] font-semibold">Wednesday</p>
         <p class="text-[34px] leading-none font-semibold tracking-[-0.05em] tabular-nums">17</p>

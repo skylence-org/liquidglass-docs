@@ -23,7 +23,7 @@ const BY_ID: Record<FrameworkId, Framework> = {
     requires: 'React 19 or later',
     ext: 'tsx',
     styles:
-      'Import `@skylence-ai/liquidglass-react/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button.',
+      'Import `@skylence-ai/liquidglass-react/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button, and the look of the card.',
   },
   vue: {
     id: 'vue',
@@ -32,7 +32,7 @@ const BY_ID: Record<FrameworkId, Framework> = {
     requires: 'Vue 3.5 or later',
     ext: 'vue',
     styles:
-      'Import `@skylence-ai/liquidglass-vue/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button.',
+      'Import `@skylence-ai/liquidglass-vue/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button, and the look of the card.',
   },
   svelte: {
     id: 'svelte',
@@ -41,7 +41,7 @@ const BY_ID: Record<FrameworkId, Framework> = {
     requires: 'Svelte 5.29 or later (the glass attachment needs it)',
     ext: 'svelte',
     styles:
-      'Import `@skylence-ai/liquidglass-svelte/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button.',
+      'Import `@skylence-ai/liquidglass-svelte/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button, and the look of the card.',
   },
   solid: {
     id: 'solid',
@@ -50,7 +50,7 @@ const BY_ID: Record<FrameworkId, Framework> = {
     requires: 'Solid 1.9 (`solid-js@^1.9`; Solid 2 is not supported yet)',
     ext: 'tsx',
     styles:
-      'Import `@skylence-ai/liquidglass-solid/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button.',
+      'Import `@skylence-ai/liquidglass-solid/glass.css` once, where the app starts or next to the component. It holds the material, and the sizes and fallback look of the button, and the look of the card.',
   },
   angular: {
     id: 'angular',
@@ -59,7 +59,7 @@ const BY_ID: Record<FrameworkId, Framework> = {
     requires: 'Angular 22 or later (`@angular/core` and `@angular/common`)',
     ext: 'ts',
     styles:
-      'Add `@skylence-ai/liquidglass-angular/glass.css` to the `styles` of `angular.json`, or `@import` it in your global stylesheet. It holds the material, and the sizes and fallback look of the button.',
+      'Add `@skylence-ai/liquidglass-angular/glass.css` to the `styles` of `angular.json`, or `@import` it in your global stylesheet. It holds the material, and the sizes and fallback look of the button, and the look of the card.',
   },
 }
 
