@@ -5,8 +5,8 @@ import { useState, type ReactNode } from 'react'
 const BUTTON =
   'h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background disabled:cursor-default disabled:opacity-40'
 
-// Drag the thumb to the end, or let go past nine tenths of the way: `onConfirm` runs once. The track stays
-// confirmed afterwards; a new `key` builds a fresh one, which is what the button does.
+// Drag the thumb to the end, let go past nine tenths of the way, or flick it forward past the middle: `onConfirm`
+// runs once. The track stays confirmed afterwards; a new `key` builds a fresh one, which is what the button does.
 export function SlideBasicDemo(): ReactNode {
   const [sent, setSent] = useState(false)
   const [round, setRound] = useState(0)
@@ -15,6 +15,7 @@ export function SlideBasicDemo(): ReactNode {
       <div className="w-full max-w-sm">
         <GlassSlideToConfirm
           key={round}
+          shimmer={false}
           onConfirm={() => {
             setSent(true)
           }}

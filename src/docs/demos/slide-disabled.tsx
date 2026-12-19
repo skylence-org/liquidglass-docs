@@ -13,6 +13,7 @@ export function SlideDisabledDemo(): ReactNode {
     <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl bg-stage p-6">
       <div className="w-full max-w-sm">
         <GlassSlideToConfirm
+          shimmer={false}
           disabled={locked}
           onConfirm={() => {
             setArmed(true)

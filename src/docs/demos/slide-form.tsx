@@ -23,6 +23,7 @@ export function SlideFormDemo(): ReactNode {
         <input name="to" required aria-label="Send to" placeholder="Send to" className={FIELD} />
         <input name="amount" required inputMode="decimal" aria-label="Amount" placeholder="Amount" className={FIELD} />
         <GlassSlideToConfirm
+          shimmer={false}
           errorLabel="Fill in both fields"
           resetAfter={2500}
           onConfirm={() => {

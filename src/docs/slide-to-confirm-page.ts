@@ -15,7 +15,7 @@ export const SLIDE_TO_CONFIRM_PAGE: DocPage = {
     { type: 'h', text: 'Drag to confirm' },
     {
       type: 'p',
-      text: "Drag the thumb to the end, or let go past nine tenths of the track. `bg-stage`, `bg-foreground`, `text-background`, `text-ui` and `text-muted-foreground` are this site's classes for the stage, the buttons and the text.",
+      text: "Drag the thumb to the end, let go past nine tenths of the track, or flick it forward past the middle. The label shimmers by default (a text mask); every example here turns that off with `shimmer={false}`. `bg-stage`, `bg-foreground`, `text-background`, `text-ui`, `text-foreground`, `text-muted-foreground`, `bg-background` and `border-border` are this site's classes for the stage, the buttons, the fields and the text.",
     },
     { type: 'demo', demo: 'slide-basic', react: true },
     { type: 'h', text: 'Pending and done' },
