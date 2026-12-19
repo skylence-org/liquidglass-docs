@@ -5,7 +5,6 @@ import { BUTTON_PROPS } from './button-api.ts'
 import { CARD_PAGE } from './card-page.ts'
 import { CHECKBOX_PAGE, type CheckboxDemoId } from './checkbox-page.ts'
 import { DISPLAY_PAGES, type DisplayDemoId } from './display-pages.ts'
-import { PLANNED } from './planned.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
 import { SLIDER_PAGE, type SliderDemoId } from './slider-page.ts'
 import { SWEEP_PAGE, type SweepDemoId } from './sweep-page.ts'
@@ -58,8 +57,6 @@ export type DocPage = {
   title: string
   description: string
   blocks: Block[]
-  /** A component that is planned but not built yet: the sidebar marks it Soon. */
-  soon?: true
 }
 
 export const GROUPS: { id: DocGroup; title: string }[] = [
@@ -250,19 +247,6 @@ export const PAGES: DocPage[] = [
   CHECKBOX_PAGE,
   SWEEP_PAGE,
   ...DISPLAY_PAGES,
-  ...PLANNED.map(([slug, title, description]): DocPage => ({
-    slug,
-    group: 'glass',
-    title,
-    description,
-    soon: true,
-    blocks: [
-      {
-        type: 'note',
-        text: 'Not built yet. This page holds its place in the docs; the component, its demo and its props come when it is ready.',
-      },
-    ],
-  })),
 ]
 
 export const pageBySlug = (slug: string): DocPage | undefined => PAGES.find((page) => page.slug === slug)

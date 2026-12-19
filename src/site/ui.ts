@@ -10,7 +10,6 @@ export const FRAMEWORK_KEY = 'liquidglass-framework'
 export const UI = {
   nav: {
     docs: 'Docs',
-    soon: 'Soon',
     github: 'GitHub',
     skip: 'Skip to content',
     menu: 'Menu',
