@@ -3,7 +3,7 @@
 import type { DocPage } from './content.ts'
 
 /** The Toast page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
-export type ToastDemoId = 'toast-kinds' | 'toast-action' | 'toast-stack' | 'toast-position' | 'toast-root'
+export type ToastDemoId = 'toast-kinds' | 'toast-action' | 'toast-stack' | 'toast-position' | 'toast-gather'
 
 // Only the examples so far; the text, the API table and the other frameworks come later.
 export const TOAST_PAGE: DocPage = {
@@ -20,7 +20,7 @@ export const TOAST_PAGE: DocPage = {
     { type: 'demo', demo: 'toast-stack', react: true },
     { type: 'h', text: 'Position' },
     { type: 'demo', demo: 'toast-position', react: true },
-    { type: 'h', text: 'One toaster for the app' },
-    { type: 'demo', demo: 'toast-root', react: true },
+    { type: 'h', text: 'The page leans in' },
+    { type: 'demo', demo: 'toast-gather', react: true },
   ],
 }
