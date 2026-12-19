@@ -1,6 +1,7 @@
 // The single source of truth for the documentation. Plain data, no React: the site renders it,
 // and vite.config.ts reads it to list the pages to prerender.
 
+import { ACCORDION_PAGE, type AccordionDemoId } from './accordion-page.ts'
 import { BUTTON_PROPS } from './button-api.ts'
 import { CARD_PAGE } from './card-page.ts'
 import { CHECKBOX_PAGE, type CheckboxDemoId } from './checkbox-page.ts'
@@ -43,6 +44,7 @@ export type DemoId =
   | CheckboxDemoId
   | SweepDemoId
   | CounterDemoId
+  | AccordionDemoId
 
 /** A code sample that has a file in each framework, besides the demos' own. */
 export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
@@ -250,6 +252,7 @@ export const PAGES: DocPage[] = [
   CHECKBOX_PAGE,
   SWEEP_PAGE,
   COUNTER_PAGE,
+  ACCORDION_PAGE,
   ...PLANNED.map(([slug, title, description]): DocPage => ({
     slug,
     group: 'glass',

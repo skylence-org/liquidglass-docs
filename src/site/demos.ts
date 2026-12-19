@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import type { DemoId } from '../docs/content.ts'
+import { ACCORDION_DEMOS } from './accordion-demos.ts'
 import { BUTTON_DEMOS } from './button-demos.ts'
 import { CARD_DEMOS } from './card-demos.ts'
 import { CHECKBOX_DEMOS } from './checkbox-demos.ts'
@@ -18,4 +19,5 @@ export const DEMOS: Record<DemoId, () => ReactNode> = {
   ...CHECKBOX_DEMOS,
   ...SWEEP_DEMOS,
   ...COUNTER_DEMOS,
+  ...ACCORDION_DEMOS,
 }
