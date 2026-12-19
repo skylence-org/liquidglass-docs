@@ -1,6 +1,8 @@
+import { SELECT_DEMOS } from './select-demos.ts'
 import { SLIDE_DEMOS } from './slide-demos.ts'
 
 /** The live examples of the pages in action-pages.ts, gathered so display-demos.ts stays under its import limit. */
 export const ACTION_DEMOS = {
   ...SLIDE_DEMOS,
+  ...SELECT_DEMOS,
 }
