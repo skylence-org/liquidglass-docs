@@ -5,10 +5,9 @@ import { ACTION_BUTTON_PAGE, type ActionButtonDemoId } from './action-button-pag
 import { BADGE_PAGE, type BadgeDemoId } from './badge-page.ts'
 import { BUTTON_GROUP_PAGE, type ButtonGroupDemoId } from './button-group-page.ts'
 import { COUNTER_PAGE, type CounterDemoId } from './counter-page.ts'
+import { CONTROL_PAGES, type ControlDemoId } from './control-pages.ts'
 import { DIALOG_PAGE, type DialogDemoId } from './dialog-page.ts'
-import { INPUT_PAGE, type InputDemoId } from './input-page.ts'
 import { SEARCH_PAGE, type SearchDemoId } from './search-page.ts'
-import { TABS_PAGE, type TabsDemoId } from './tabs-page.ts'
 import { TOAST_PAGE, type ToastDemoId } from './toast-page.ts'
 
 export type DisplayDemoId =
@@ -20,8 +19,7 @@ export type DisplayDemoId =
   | DialogDemoId
   | BadgeDemoId
   | SearchDemoId
-  | TabsDemoId
-  | InputDemoId
+  | ControlDemoId
 
 export const DISPLAY_PAGES = [
   COUNTER_PAGE,
@@ -32,6 +30,5 @@ export const DISPLAY_PAGES = [
   DIALOG_PAGE,
   BADGE_PAGE,
   SEARCH_PAGE,
-  TABS_PAGE,
-  INPUT_PAGE,
+  ...CONTROL_PAGES,
 ]
