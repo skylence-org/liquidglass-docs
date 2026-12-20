@@ -23,7 +23,7 @@ export const DIALOG_PAGE: DocPage = {
     { type: 'demo', demo: 'dialog-modal', react: true },
     { type: 'h', text: 'Alert' },
     { type: 'demo', demo: 'dialog-alert', react: true },
-    { type: 'h', text: 'Empty the trash' },
+    { type: 'h', text: 'Empty the trash?' },
     { type: 'demo', demo: 'dialog-trash', react: true },
     { type: 'h', text: 'Inline' },
     { type: 'demo', demo: 'dialog-nonmodal', react: true },

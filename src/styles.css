@@ -351,6 +351,6 @@
 [data-glass-popup] {
   --glass-card-shadow: 0 20px 48px rgb(0 0 0 / 0.105), 0 3px 10px rgb(0 0 0 / 0.045);
 }
-:is(.dark) [data-glass-popup] {
+:is(.dark) [data-glass-popup]:not([data-glass-tone='light']) {
   --glass-card-shadow: 0 22px 55px rgb(0 0 0 / 0.34);
 }
