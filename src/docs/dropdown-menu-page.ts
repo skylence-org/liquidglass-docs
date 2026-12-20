@@ -5,6 +5,7 @@ import type { DocPage } from './content.ts'
 /** The Dropdown Menu page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type DropdownMenuDemoId =
   | 'dropdown-basic'
+  | 'dropdown-stretch'
   | 'dropdown-choices'
   | 'dropdown-submenu'
   | 'dropdown-keyboard'
@@ -18,11 +19,11 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
   description: 'A menu of actions that drops down from a glass button.',
   blocks: [
     { type: 'h', text: 'Items' },
-    {
-      type: 'p',
-      text: "Click the button to open the menu; an item, Escape or a press outside closes it. `bg-stage`, `bg-foreground`, `text-background`, `text-ui` and `text-muted-foreground` are this site's classes for the stage, the buttons and the text.",
-    },
+    { type: 'p', text: 'Click the button to open the menu; an item, Escape or a press outside closes it.' },
     { type: 'demo', demo: 'dropdown-basic', react: true },
+    { type: 'h', text: 'Stretch' },
+    { type: 'p', text: 'Without over, the list swells out of the whole button.' },
+    { type: 'demo', demo: 'dropdown-stretch', react: true },
     { type: 'h', text: 'Checkboxes and radios' },
     { type: 'p', text: 'Choices that keep the menu open: two on and off, and one of three.' },
     { type: 'demo', demo: 'dropdown-choices', react: true },
@@ -36,7 +37,7 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
     },
     { type: 'demo', demo: 'dropdown-keyboard', react: true },
     { type: 'h', text: 'Your own trigger' },
-    { type: 'p', text: 'With asChild the trigger is your own button.' },
+    { type: 'p', text: 'With asChild the trigger is your own element, here the three dots of a button group.' },
     { type: 'demo', demo: 'dropdown-aschild', react: true },
   ],
 }
