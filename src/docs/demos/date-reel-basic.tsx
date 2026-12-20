@@ -8,8 +8,12 @@ const pad = (n: number): string => String(n).padStart(2, '0')
 const stamp = (d: Date): string =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
 
-/** From now, on every press: an hour on, tomorrow at nine, or the next Monday at nine. */
-const inAnHour = (): string => stamp(new Date(Date.now() + 3_600_000))
+/** From now, on every press: the top of the next hour (a multiple of the 5 minute step), tomorrow at nine, or the next Monday at nine. */
+const inAnHour = (): string => {
+  const d = new Date(Date.now() + 3_600_000)
+  d.setMinutes(0, 0, 0)
+  return stamp(d)
+}
 const atNine = (days: number): string => {
   const d = new Date()
   d.setDate(d.getDate() + days)
@@ -85,7 +89,7 @@ export function DateReelBasicDemo(): ReactNode {
     <DemoScene grid={false} className="min-h-[32rem] flex-col gap-5 p-6">
       {(scene) => (
         <>
-          <GlassDateReel aria-label="Meeting time" value={value} onValueChange={onRest} />
+          <GlassDateReel aria-label="Meeting time" minuteStep={5} value={value} onValueChange={onRest} />
           <Chips scene={scene} setValue={onRest} />
           <p role="status" className="h-5 text-ui text-muted-foreground tabular-nums">
             {when === null ? '' : new Date(when).toLocaleString(lang(), STATUS_FORMAT)}
