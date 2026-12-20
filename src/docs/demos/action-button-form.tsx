@@ -2,15 +2,15 @@ import '@skylence-ai/liquidglass-react/glass.css'
 import { GlassActionButton } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode, type SubmitEvent } from 'react'
 
+import { DemoScene } from '../../site/demo-scene.tsx'
+
 const wait = (ms: number): Promise<void> =>
   new Promise((resolve) => {
     setTimeout(resolve, ms)
   })
 
-// `type="submit"` makes it the submit button of a form: Enter in the field presses it, and the form's
-// `onSubmit` runs as it always does. The button stays pending while its `onAction` runs. `noValidate` leaves
-// the check of the address to you: otherwise the browser would stop an invalid one before `onSubmit`, while the
-// button still went pending and joined.
+// `type="submit"` makes it the form's submit button: Enter in the field presses it, and `onSubmit` runs as ever.
+// `noValidate` leaves checking the address to you, so the button never goes pending on an invalid one.
 export function ActionButtonFormDemo(): ReactNode {
   const [sent, setSent] = useState('Nothing sent yet')
   const submit = (event: SubmitEvent<HTMLFormElement>): void => {
@@ -19,30 +19,34 @@ export function ActionButtonFormDemo(): ReactNode {
     setSent(typeof email === 'string' && email !== '' ? `Sent ${email}` : 'Sent nothing: the field is empty')
   }
   return (
-    <div className="flex min-h-48 w-full items-center justify-center rounded-xl bg-stage p-6">
-      <form noValidate onSubmit={submit} className="flex flex-col items-center gap-4">
-        <div className="flex flex-wrap items-center justify-center gap-3">
+    <DemoScene>
+      {(scene) => (
+        <form noValidate onSubmit={submit} className="flex flex-wrap items-center justify-center gap-3">
           <input
             name="email"
             type="email"
             aria-label="Email"
             placeholder="you@example.com"
-            className="h-10 w-56 rounded-full border border-border bg-background px-4 text-ui text-foreground"
+            className="h-12 w-56 rounded-full border border-border bg-background px-5 text-ui text-foreground"
           />
           <GlassActionButton
+            backdrop={scene}
             type="submit"
+            size="lg"
+            material="tinted"
+            className="bg-blue-600 text-white"
             pendingLabel="Joining"
             successLabel="Joined"
             resetAfter={2000}
             onAction={() => wait(1000)}
           >
-            Join
+            Subscribe
           </GlassActionButton>
-        </div>
-        <p role="status" className="h-5 text-ui text-muted-foreground">
-          {sent}
-        </p>
-      </form>
-    </div>
+          <p role="status" className="absolute bottom-5 h-5 text-ui text-muted-foreground">
+            {sent}
+          </p>
+        </form>
+      )}
+    </DemoScene>
   )
 }

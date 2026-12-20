@@ -1,30 +1,56 @@
 import '@skylence-ai/liquidglass-react/glass.css'
+import { Add01Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { GlassActionButton } from '@skylence-ai/liquidglass-react'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+
+import { DemoScene } from '../../site/demo-scene.tsx'
 
 const wait = (ms: number): Promise<void> =>
   new Promise((resolve) => {
     setTimeout(resolve, ms)
   })
 
-// Without `resetAfter` a button that has succeeded stays done. Change `resetKey` and it returns to idle:
-// it stays mounted, and the result of an action that is still running is dropped.
+// Left: `resetAfter` goes back to idle after a success. Right: a rejected action goes back at once, `errorLabel` says
+// so until the next press, and `onActionError` gets the error.
 export function ActionButtonResetDemo(): ReactNode {
-  const [round, setRound] = useState(0)
   return (
-    <div className="flex min-h-48 w-full flex-wrap items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassActionButton pendingLabel="Sending" successLabel="Sent" resetKey={round} onAction={() => wait(1200)}>
-        Send
-      </GlassActionButton>
-      <button
-        type="button"
-        onClick={() => {
-          setRound(round + 1)
-        }}
-        className="h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background"
-      >
-        Reset
-      </button>
-    </div>
+    <DemoScene className="flex-wrap gap-x-8 gap-y-5">
+      {(scene) => (
+        <>
+          <GlassActionButton
+            backdrop={scene}
+            size="lg"
+            material="tinted"
+            className="bg-blue-600 text-white"
+            icon={<HugeiconsIcon icon={Add01Icon} />}
+            pendingLabel="Adding"
+            successLabel="Added"
+            resetAfter={2400}
+            onAction={() => wait(900)}
+          >
+            Add to cart
+          </GlassActionButton>
+          <GlassActionButton
+            backdrop={scene}
+            size="lg"
+            material="tinted"
+            className="bg-rose-600 text-white"
+            pendingLabel="Sending"
+            errorLabel="Not sent, retry"
+            onAction={() =>
+              wait(900).then(() => {
+                throw new Error('Offline')
+              })
+            }
+            onActionError={(error) => {
+              console.warn(error)
+            }}
+          >
+            Send (fails)
+          </GlassActionButton>
+        </>
+      )}
+    </DemoScene>
   )
 }
