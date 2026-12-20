@@ -1,35 +1,107 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { Copy01Icon, Delete02Icon, Share08Icon } from '@hugeicons/core-free-icons'
+import {
+  ArchiveIcon,
+  ArrowLeft02Icon,
+  BellOffIcon,
+  Clock01Icon,
+  Delete02Icon,
+  Flag02Icon,
+  MailOpenIcon,
+  MoreHorizontalIcon,
+  Tag01Icon,
+} from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { GlassButtonGroup, GlassButtonGroupItem } from '@skylence-ai/liquidglass-react'
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassMenu,
+  GlassMenuContent,
+  GlassMenuItem,
+  GlassMenuSeparator,
+  GlassMenuTrigger,
+} from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
-// Items are plain buttons inside one body of glass: point at any of them and the whole body swells. The
-// group is a toolbar with one tab stop, and the arrow keys, Home and End move between its items. `reveal`
-// is the word of an icon: it comes in beside the icon under the pointer or the focus, and is the
-// button's `aria-label` too.
+import { DemoScene } from '../../site/demo-scene.tsx'
+
+type Scene = HTMLCanvasElement | undefined
+type Pick = (word: string) => () => void
+
+/** The three dots: their own body of glass, and a menu that opens against it. */
+function More({ scene, pick }: { scene: Scene; pick: Pick }): ReactNode {
+  return (
+    <GlassMenu>
+      <GlassButtonGroup backdrop={scene}>
+        <GlassMenuTrigger asChild>
+          <GlassButtonGroupItem aria-label="More" className="px-0">
+            <HugeiconsIcon icon={MoreHorizontalIcon} />
+          </GlassButtonGroupItem>
+        </GlassMenuTrigger>
+      </GlassButtonGroup>
+      <GlassMenuContent aria-label="More">
+        <GlassMenuItem onSelect={pick('Mark as read')}>
+          <HugeiconsIcon icon={MailOpenIcon} />
+          Mark as read
+        </GlassMenuItem>
+        <GlassMenuItem onSelect={pick('Add label')}>
+          <HugeiconsIcon icon={Tag01Icon} />
+          Add label
+        </GlassMenuItem>
+        <GlassMenuItem onSelect={pick('Mute thread')}>
+          <HugeiconsIcon icon={BellOffIcon} />
+          Mute thread
+        </GlassMenuItem>
+        <GlassMenuSeparator />
+        <GlassMenuItem destructive onSelect={pick('Delete')}>
+          <HugeiconsIcon icon={Delete02Icon} />
+          Delete
+        </GlassMenuItem>
+      </GlassMenuContent>
+    </GlassMenu>
+  )
+}
+
+// The actions of a message: nested groups, the outer one only spaces them. A group takes its own colour
+// (Back) or clear glass (Snooze), and `reveal` is the word of an icon, shown under the pointer or the focus.
 export function ButtonGroupActionsDemo(): ReactNode {
   const [done, setDone] = useState('Nothing done yet')
-  const item = (word: string, icon: typeof Copy01Icon): ReactNode => (
-    <GlassButtonGroupItem
-      reveal={word}
-      onClick={() => {
-        setDone(`${word} pressed`)
-      }}
-    >
-      <HugeiconsIcon icon={icon} />
-    </GlassButtonGroupItem>
-  )
+  const pick: Pick = (word) => (): void => {
+    setDone(`${word} pressed`)
+  }
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassButtonGroup aria-label="File actions">
-        {item('Copy', Copy01Icon)}
-        {item('Share', Share08Icon)}
-        {item('Delete', Delete02Icon)}
-      </GlassButtonGroup>
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        {done}
-      </p>
-    </div>
+    <DemoScene className="@container">
+      {(scene) => (
+        <>
+          <GlassButtonGroup aria-label="Message" backdrop={scene}>
+            <GlassButtonGroup backdrop={scene} material="tinted" className="bg-neutral-900 text-white">
+              <GlassButtonGroupItem reveal="Back" onClick={pick('Back')}>
+                <HugeiconsIcon icon={ArrowLeft02Icon} />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+            <GlassButtonGroup backdrop={scene}>
+              <GlassButtonGroupItem
+                reveal="Archive"
+                onClick={pick('Archive')}
+                className="@min-[440px]:[--glass-open:1]"
+              >
+                <HugeiconsIcon icon={ArchiveIcon} />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupItem reveal="Report" onClick={pick('Report')} className="@min-[440px]:[--glass-open:1]">
+                <HugeiconsIcon icon={Flag02Icon} />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+            <GlassButtonGroup backdrop={scene} material="clear">
+              <GlassButtonGroupItem reveal="Snooze" onClick={pick('Snooze')}>
+                <HugeiconsIcon icon={Clock01Icon} />
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+            <More scene={scene} pick={pick} />
+          </GlassButtonGroup>
+          <p role="status" className="absolute bottom-5 h-5 text-ui text-muted-foreground">
+            {done}
+          </p>
+        </>
+      )}
+    </DemoScene>
   )
 }

@@ -1,43 +1,49 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { Add01Icon, MinusSignIcon } from '@hugeicons/core-free-icons'
+import { LocateFixedIcon, MinusSignIcon, PlusSignIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  GlassButtonGroup,
-  GlassButtonGroupItem,
-  GlassButtonGroupSeparator,
-  GlassButtonGroupText,
-} from '@skylence-ai/liquidglass-react'
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
-// `orientation="vertical"` stacks the items, and the up and down arrows move between them. `GlassButtonGroupText`
-// is text that is not a button, between the items, and `size` is `sm`, `md` or `lg`.
+import { DemoScene } from '../../site/demo-scene.tsx'
+
+// `orientation="vertical"` stacks the items, and the separators turn with them: a zoom control.
 export function ButtonGroupVerticalDemo(): ReactNode {
-  const [zoom, setZoom] = useState(100)
+  const [zoom, setZoom] = useState(3)
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassButtonGroup orientation="vertical" size="lg" aria-label="Zoom">
-        <GlassButtonGroupItem
-          aria-label="Zoom in"
-          disabled={zoom >= 200}
-          onClick={() => {
-            setZoom(zoom + 25)
-          }}
-        >
-          <HugeiconsIcon icon={Add01Icon} />
-        </GlassButtonGroupItem>
-        <GlassButtonGroupSeparator />
-        <GlassButtonGroupText>{zoom}%</GlassButtonGroupText>
-        <GlassButtonGroupSeparator />
-        <GlassButtonGroupItem
-          aria-label="Zoom out"
-          disabled={zoom <= 50}
-          onClick={() => {
-            setZoom(zoom - 25)
-          }}
-        >
-          <HugeiconsIcon icon={MinusSignIcon} />
-        </GlassButtonGroupItem>
-      </GlassButtonGroup>
-    </div>
+    <DemoScene>
+      {(scene) => (
+        <>
+          <GlassButtonGroup backdrop={scene} aria-label="Map" orientation="vertical" size="lg">
+            <GlassButtonGroupItem
+              aria-label="Zoom in"
+              disabled={zoom === 5}
+              onClick={() => {
+                setZoom(zoom + 1)
+              }}
+              className="px-0"
+            >
+              <HugeiconsIcon icon={PlusSignIcon} />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem
+              aria-label="Zoom out"
+              disabled={zoom === 1}
+              onClick={() => {
+                setZoom(zoom - 1)
+              }}
+              className="px-0"
+            >
+              <HugeiconsIcon icon={MinusSignIcon} />
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem aria-label="My location" className="px-0">
+              <HugeiconsIcon icon={LocateFixedIcon} />
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
+          <p role="status" className="absolute bottom-5 h-5 text-ui text-muted-foreground">
+            Zoom {zoom}
+          </p>
+        </>
+      )}
+    </DemoScene>
   )
 }
