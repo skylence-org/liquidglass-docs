@@ -17,7 +17,7 @@ const wait = (ms: number): Promise<void> =>
 export function ActionButtonBasicDemo(): ReactNode {
   const [run, setRun] = useState(0)
   return (
-    <DemoScene grid={false} className="flex-col gap-6">
+    <DemoScene grid={false} className="min-h-[340px] flex-col gap-6">
       {() => (
         <>
           <GlassActionButton
