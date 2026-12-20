@@ -10,6 +10,7 @@ export type DialogDemoId =
   | 'dialog-controlled'
   | 'dialog-form'
   | 'dialog-scroll'
+  | 'dialog-trash'
 
 // Only the examples so far; the text, the API table and the other frameworks come later.
 export const DIALOG_PAGE: DocPage = {
@@ -22,6 +23,8 @@ export const DIALOG_PAGE: DocPage = {
     { type: 'demo', demo: 'dialog-modal', react: true },
     { type: 'h', text: 'Alert' },
     { type: 'demo', demo: 'dialog-alert', react: true },
+    { type: 'h', text: 'Empty the trash' },
+    { type: 'demo', demo: 'dialog-trash', react: true },
     { type: 'h', text: 'Inline' },
     { type: 'demo', demo: 'dialog-nonmodal', react: true },
     { type: 'h', text: 'Controlled' },
