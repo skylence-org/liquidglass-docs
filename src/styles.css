@@ -345,3 +345,12 @@
 [data-glass-button-group] :where(button, a[href], [data-glass-item], [data-glass-text]) {
   line-height: calc(1.25 / var(--glass-leading-div, 0.875));
 }
+
+/* The library's popup shadow is a zero-specificity token (--glass-card-shadow) and a little heavier than the original's
+   (0 20px 48px / 0 22px 55px in dark), so the docs set the original's values. */
+[data-glass-popup] {
+  --glass-card-shadow: 0 20px 48px rgb(0 0 0 / 0.105), 0 3px 10px rgb(0 0 0 / 0.045);
+}
+:is(.dark) [data-glass-popup] {
+  --glass-card-shadow: 0 22px 55px rgb(0 0 0 / 0.34);
+}

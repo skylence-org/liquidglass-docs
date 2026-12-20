@@ -16,8 +16,8 @@ import { DemoScene } from '../../site/demo-scene.tsx'
 
 // DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // Press it: the page dims and a pane of glass rises in the middle of the screen, a little past its size, then
-// settled. A real <dialog>: the page behind it is inert and focus stays inside. Focus lands in the field; Enter saves,
-// and Escape, Cancel or a press outside closes it and gives focus back to the button.
+// settled. A real <dialog>: the page behind it is inert and focus stays inside. Escape, Cancel or a press outside
+// closes it and gives focus back to the button.
 export function DialogModalDemo(): ReactNode {
   const [name, setName] = useState('Spring launch')
   const rename = (event: SubmitEvent<HTMLFormElement>): void => {

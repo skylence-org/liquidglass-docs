@@ -29,7 +29,7 @@ export function PopoverBasicDemo(): ReactNode {
     <DemoScene className="min-h-[36rem]">
       {(scene) => (
         <GlassPopover>
-          <GlassPopoverTrigger backdrop={scene}>
+          <GlassPopoverTrigger backdrop={scene} className="h-12 text-[15px]">
             <HugeiconsIcon icon={AlarmClockIcon} />
             {TIMES.find((time) => time.id === picked)?.label ?? 'Remind me'}
           </GlassPopoverTrigger>

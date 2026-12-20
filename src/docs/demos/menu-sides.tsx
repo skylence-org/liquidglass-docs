@@ -24,7 +24,7 @@ export function MenuSidesDemo(): ReactNode {
           {SIDES.map(({ side, label, icon, place }) => (
             <div key={side} className={place}>
               <GlassMenu>
-                <GlassMenuTrigger backdrop={scene} aria-label={label} className="w-12 px-0">
+                <GlassMenuTrigger backdrop={scene} size="lg" aria-label={label} className="w-12 px-0">
                   <HugeiconsIcon icon={icon} />
                 </GlassMenuTrigger>
                 <GlassMenuContent aria-label={label} side={side} align="center">

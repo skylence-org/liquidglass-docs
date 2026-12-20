@@ -31,7 +31,7 @@ export function MenuGroupsDemo(): ReactNode {
       {(scene) => (
         <>
           <GlassMenu>
-            <GlassMenuTrigger backdrop={scene}>
+            <GlassMenuTrigger backdrop={scene} className="h-12 text-[15px]">
               <HugeiconsIcon icon={SlidersHorizontalIcon} />
               View
             </GlassMenuTrigger>

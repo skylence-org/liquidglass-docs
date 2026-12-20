@@ -29,7 +29,7 @@ type Pick = (word: string) => () => void
 /** What the three dots open. It sits beside the toolbar, not inside it: a button group styles every button in it. */
 function MoreItems({ pick }: { pick: Pick }): ReactNode {
   return (
-    <GlassDropdownMenuContent aria-label="More">
+    <GlassDropdownMenuContent aria-label="More" data-glass-tone="light" tint={0.9} className="text-neutral-900">
       <GlassDropdownMenuItem onSelect={pick('Mark as read')}>
         <HugeiconsIcon icon={MailOpenIcon} />
         Mark as read

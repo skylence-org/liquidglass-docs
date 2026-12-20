@@ -31,7 +31,7 @@ export function MenuActionsDemo(): ReactNode {
     <DemoScene className="min-h-[32rem]" rows={9}>
       {(scene) => (
         <GlassMenu>
-          <GlassMenuTrigger backdrop={scene} aria-label="More" className="w-12 px-0">
+          <GlassMenuTrigger backdrop={scene} size="lg" aria-label="More" className="w-12 px-0">
             <HugeiconsIcon icon={MoreHorizontalIcon} />
           </GlassMenuTrigger>
           <GlassMenuContent aria-label="More" align="center">
