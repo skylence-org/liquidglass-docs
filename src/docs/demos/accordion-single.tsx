@@ -38,7 +38,7 @@ const PILLARS = [
 // another closes the open one. The arrows step from card to card; the cross, or Escape, hands the card back to its pill.
 export function AccordionSingleDemo(): ReactNode {
   return (
-    <DemoScene cols={15} rows={13} className="min-h-[40rem] p-12">
+    <DemoScene cols={15} rows={13} className="min-h-[40rem] p-6 sm:p-12">
       {(scene) => (
         <GlassAccordion backdrop={scene} className="flex h-[34rem] w-full max-w-xl items-center gap-4 px-4 sm:gap-6">
           <div className="flex flex-col gap-5">
