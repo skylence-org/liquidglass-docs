@@ -25,7 +25,7 @@ export function AccordionMultipleDemo(): ReactNode {
     <DemoScene>
       {(scene) => (
         <GlassAccordion backdrop={scene} multiple defaultValue={['shipping']}>
-          <GlassAccordionClose />
+          <GlassAccordionClose backdrop={scene} />
           <GlassAccordionList>
             {ITEMS.map((item) => (
               <GlassAccordionItem key={item.value} value={item.value}>

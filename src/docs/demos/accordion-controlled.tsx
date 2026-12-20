@@ -32,9 +32,9 @@ export function AccordionControlledDemo(): ReactNode {
         <>
           <GlassAccordion backdrop={scene} value={open} onValueChange={setOpen}>
             <div className="mb-3 flex gap-2">
-              <GlassAccordionPrevious />
-              <GlassAccordionNext />
-              <GlassAccordionClose />
+              <GlassAccordionPrevious backdrop={scene} />
+              <GlassAccordionNext backdrop={scene} />
+              <GlassAccordionClose backdrop={scene} />
             </div>
             <GlassAccordionList>
               {ITEMS.map((item) => (
