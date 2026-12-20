@@ -338,3 +338,10 @@
     filter: none;
   }
 }
+
+/* The build's CSS minifier folds the library's calc(1.25 / 0.875) line-height into 1.42857, which lays a 14px label out
+   19.98px tall (not 20) and moves its text a device pixel at 2x. A var() in the divisor keeps the ratio from folding. */
+[data-glass-button]:not([data-glass-size='xl']),
+[data-glass-button-group] :where(button, a[href], [data-glass-item], [data-glass-text]) {
+  line-height: calc(1.25 / var(--glass-leading-div, 0.875));
+}
