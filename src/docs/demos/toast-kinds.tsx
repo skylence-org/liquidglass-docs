@@ -1,5 +1,5 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { GlassButton, GlassToaster, toast } from '@skylence-ai/liquidglass-react'
+import { GlassButton, toast } from '@skylence-ai/liquidglass-react'
 import type { ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
@@ -55,7 +55,7 @@ const KINDS: [name: string, show: () => void][] = [
 ]
 
 // DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
-// The page mounts one `GlassToaster`, this one, and `toast` can be called from anywhere, plain code outside
+// The page's one `GlassToaster` is the first example's, and `toast` can be called from anywhere, plain code outside
 // any component included: it needs no hook and no context. Press the buttons
 // one at a time: the toaster shows three toasts at once and the others wait for room. A toast goes by itself
 // after 5 seconds, a `loading` one stays until it is closed, and `toast.promise` turns its toast into
@@ -65,7 +65,6 @@ export function ToastKindsDemo(): ReactNode {
     <DemoScene className="flex-wrap gap-3 p-6">
       {(scene) => (
         <>
-          <GlassToaster />
           {KINDS.map(([name, show]) => (
             <GlassButton
               key={name}
