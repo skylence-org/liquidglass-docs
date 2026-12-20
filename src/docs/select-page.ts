@@ -12,10 +12,10 @@ export const SELECT_PAGE: DocPage = {
   title: 'Select',
   description: 'A select whose list of options opens in glass.',
   blocks: [
-    { type: 'h', text: 'Pick an option' },
+    { type: 'h', text: 'Basic' },
     {
       type: 'p',
-      text: "Click the button, or focus it and use the arrow keys or type a letter. Escape or a press outside closes the list. `bg-stage`, `bg-foreground`, `text-background`, `text-ui` and `text-muted-foreground` are this site's classes for the stage, the buttons and the text.",
+      text: 'Click the button, or focus it and use the arrow keys. Escape or a press outside closes the list.',
     },
     { type: 'demo', demo: 'select-basic', react: true },
     { type: 'h', text: 'Groups' },

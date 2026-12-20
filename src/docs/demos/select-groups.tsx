@@ -1,6 +1,8 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import { GlassSelect } from '@skylence-ai/liquidglass-react'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+
+import { DemoScene } from '../../site/demo-scene.tsx'
 
 const FOODS = [
   {
@@ -20,21 +22,12 @@ const FOODS = [
   },
 ]
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // An option group is `{ label, options }`; its label names the rows after it.
 export function SelectGroupsDemo(): ReactNode {
-  const [food, setFood] = useState('nothing yet')
   return (
-    <div className="flex min-h-64 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassSelect
-        label="Food"
-        placeholder="Pick a food"
-        options={FOODS}
-        className="w-full max-w-xs"
-        onValueChange={setFood}
-      />
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        Chosen: {food}
-      </p>
-    </div>
+    <DemoScene gridOffset={[0, 14]}>
+      {(scene) => <GlassSelect label="Food" placeholder="Pick a food" options={FOODS} backdrop={scene} />}
+    </DemoScene>
   )
 }

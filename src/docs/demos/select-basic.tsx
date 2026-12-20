@@ -2,28 +2,32 @@ import '@skylence-ai/liquidglass-react/glass.css'
 import { GlassSelect } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
-const ROLES = [
-  { value: 'admin', label: 'Admin' },
-  { value: 'editor', label: 'Editor' },
-  { value: 'viewer', label: 'Viewer' },
+import { DemoScene } from '../../site/demo-scene.tsx'
+
+const OPTIONS = [
+  { value: 'standard', label: 'Standard' },
+  { value: 'express', label: 'Express' },
+  { value: 'same-day', label: 'Same day' },
+  { value: 'pickup', label: 'Pickup (closed today)', disabled: true },
 ]
 
-// A native `<select>` sits underneath, so the label, the form and `required` are the browser's; the button and the
-// list in front are glass and take the arrows, Home, End and typing. `placeholder` shows until a value is chosen, and `onValueChange` hears each choice.
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
+// A native <select> sits underneath, so the label, the form and `required` are the browser's; the button and the
+// list in front are glass and take the arrows, Home, End and typing. Open it: the list swells out of the button.
 export function SelectBasicDemo(): ReactNode {
-  const [role, setRole] = useState('nothing yet')
+  const [value, setValue] = useState('')
   return (
-    <div className="flex min-h-64 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassSelect
-        label="Role"
-        placeholder="Pick a role"
-        options={ROLES}
-        className="w-full max-w-xs"
-        onValueChange={setRole}
-      />
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        Chosen: {role}
-      </p>
-    </div>
+    <DemoScene className="min-h-[30rem]" gridOffset={[0, 14]}>
+      {(scene) => (
+        <GlassSelect
+          label="Delivery"
+          placeholder="Choose a speed"
+          options={OPTIONS}
+          value={value}
+          onValueChange={setValue}
+          backdrop={scene}
+        />
+      )}
+    </DemoScene>
   )
 }
