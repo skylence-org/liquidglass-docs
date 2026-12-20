@@ -1,4 +1,6 @@
 import '@skylence-ai/liquidglass-react/glass.css'
+import { PencilIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
   GlassDialog,
   GlassDialogClose,
@@ -8,59 +10,55 @@ import {
   GlassDialogTitle,
   GlassDialogTrigger,
 } from '@skylence-ai/liquidglass-react'
-import { useState, type ReactNode } from 'react'
+import { useState, type ReactNode, type SubmitEvent } from 'react'
 
-// A real <dialog>: it rises in the middle of the page over a dim, the page behind it is inert, and focus
-// stays inside. Escape, a press outside and every `GlassDialogClose` close it, and the `value` of the close
-// part that was pressed arrives as `returnValue`. `alert` is for a question that must be answered: a press
-// outside does not close it, and focus starts on its first close part, the least destructive answer.
+import { DemoScene } from '../../site/demo-scene.tsx'
+
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
+// Press it: the page dims and a pane of glass rises in the middle of the screen, a little past its size, then
+// settled. A real <dialog>: the page behind it is inert and focus stays inside. Focus lands in the field; Enter saves,
+// and Escape, Cancel or a press outside closes it and gives focus back to the button.
 export function DialogModalDemo(): ReactNode {
-  const [answer, setAnswer] = useState('Nothing asked yet')
+  const [name, setName] = useState('Spring launch')
+  const rename = (event: SubmitEvent<HTMLFormElement>): void => {
+    const value = new FormData(event.currentTarget).get('name')
+    if (typeof value === 'string') setName(value.trim())
+  }
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <GlassDialog
-          onOpenChange={(open, details) => {
-            if (!open)
-              setAnswer(
-                `Rename closed by ${details.reason}: ${details.returnValue === '' ? 'no answer' : details.returnValue}`,
-              )
-          }}
-        >
-          <GlassDialogTrigger>Rename</GlassDialogTrigger>
-          <GlassDialogContent>
+    <DemoScene className="min-h-[28rem]">
+      {(scene) => (
+        <GlassDialog>
+          <GlassDialogTrigger
+            backdrop={scene}
+            size="lg"
+            icon={<HugeiconsIcon icon={PencilIcon} />}
+            iconPosition="start"
+          >
+            {name}
+          </GlassDialogTrigger>
+          <GlassDialogContent tint={0.9}>
             <GlassDialogTitle>Rename Board</GlassDialogTitle>
             <GlassDialogDescription>Everyone on the team will see the new name.</GlassDialogDescription>
-            <GlassDialogFooter>
-              <GlassDialogClose value="cancel">Cancel</GlassDialogClose>
-              <GlassDialogClose value="save" variant="solid">
-                Save
-              </GlassDialogClose>
-            </GlassDialogFooter>
+            {/* A form with method="dialog" closes the dialog when it is submitted, and only if it is valid. */}
+            <form method="dialog" className="flex flex-col gap-4" onSubmit={rename}>
+              <input
+                name="name"
+                aria-label="Board name"
+                defaultValue={name}
+                required
+                autoComplete="off"
+                className="-mx-2 h-12 rounded-full bg-current/8 px-5 outline-none placeholder:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
+              />
+              <GlassDialogFooter>
+                <GlassDialogClose>Cancel</GlassDialogClose>
+                <GlassDialogClose type="submit" variant="solid">
+                  Save
+                </GlassDialogClose>
+              </GlassDialogFooter>
+            </form>
           </GlassDialogContent>
         </GlassDialog>
-        <GlassDialog
-          alert
-          onOpenChange={(open, details) => {
-            if (!open) setAnswer(`Alert answered: ${details.returnValue === '' ? details.reason : details.returnValue}`)
-          }}
-        >
-          <GlassDialogTrigger>Delete</GlassDialogTrigger>
-          <GlassDialogContent>
-            <GlassDialogTitle>Delete this board?</GlassDialogTitle>
-            <GlassDialogDescription>This cannot be undone.</GlassDialogDescription>
-            <GlassDialogFooter>
-              <GlassDialogClose value="keep">Keep</GlassDialogClose>
-              <GlassDialogClose value="delete" variant="destructive">
-                Delete
-              </GlassDialogClose>
-            </GlassDialogFooter>
-          </GlassDialogContent>
-        </GlassDialog>
-      </div>
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        {answer}
-      </p>
-    </div>
+      )}
+    </DemoScene>
   )
 }

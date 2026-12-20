@@ -3,7 +3,13 @@
 import type { DocPage } from './content.ts'
 
 /** The Dialog page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
-export type DialogDemoId = 'dialog-modal' | 'dialog-nonmodal' | 'dialog-controlled' | 'dialog-form' | 'dialog-scroll'
+export type DialogDemoId =
+  | 'dialog-modal'
+  | 'dialog-alert'
+  | 'dialog-nonmodal'
+  | 'dialog-controlled'
+  | 'dialog-form'
+  | 'dialog-scroll'
 
 // Only the examples so far; the text, the API table and the other frameworks come later.
 export const DIALOG_PAGE: DocPage = {
@@ -12,9 +18,11 @@ export const DIALOG_PAGE: DocPage = {
   title: 'Dialog',
   description: 'A modal glass pane, alerts included.',
   blocks: [
-    { type: 'h', text: 'Modal and alert' },
+    { type: 'h', text: 'Modal' },
     { type: 'demo', demo: 'dialog-modal', react: true },
-    { type: 'h', text: 'Beside the page' },
+    { type: 'h', text: 'Alert' },
+    { type: 'demo', demo: 'dialog-alert', react: true },
+    { type: 'h', text: 'Inline' },
     { type: 'demo', demo: 'dialog-nonmodal', react: true },
     { type: 'h', text: 'Controlled' },
     { type: 'demo', demo: 'dialog-controlled', react: true },
