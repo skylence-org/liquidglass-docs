@@ -86,7 +86,7 @@ export function DateReelBasicDemo(): ReactNode {
       {(scene) => (
         <>
           <GlassDateReel aria-label="Meeting time" value={value} onValueChange={onRest} />
-          <Chips scene={scene} setValue={setValue} />
+          <Chips scene={scene} setValue={onRest} />
           <p role="status" className="h-5 text-ui text-muted-foreground tabular-nums">
             {when === null ? '' : new Date(when).toLocaleString(lang(), STATUS_FORMAT)}
           </p>
