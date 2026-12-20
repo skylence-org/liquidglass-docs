@@ -83,7 +83,7 @@ export function CardBasicDemo(): ReactNode {
   }, [])
 
   return (
-    <div className="relative isolate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
+    <div className="relative isolate flex h-72 w-full items-center justify-center gap-5 overrelative isolate flex min-h-96 w-fulllate flex h-72 w-full items-center justify-center gap-5 relative isolate flex min-h-96 w-full max-sm:min-h-[340px] flex h-72 w-full items-center justify-center gap-5 overrelative isolate flex min-h-96 w-fulllate flex h-72 w-full items-center justify-center gap-5 overflow-hidden rounded-xl bg-stage">
       <canvas ref={scene} aria-hidden className="absolute inset-0 -z-10 size-full bg-stage"></canvas>
       <GlassCard live backdrop={scene} className="flex size-44 flex-col justify-between p-4">
         <div>
