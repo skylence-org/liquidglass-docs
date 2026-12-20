@@ -7,8 +7,8 @@ const ROWS = 7
 const CELL = 40
 
 /** 1 around the middle of the grid, falling to 0 at its edge. */
-const fade = (col: number, row: number, rows: number): number => {
-  const distance = Math.hypot((col - (COLS - 1) / 2) / (COLS / 2), (row - (rows - 1) / 2) / (rows / 2))
+const fade = (col: number, row: number, cols: number, rows: number): number => {
+  const distance = Math.hypot((col - (cols - 1) / 2) / (cols / 2), (row - (rows - 1) / 2) / (rows / 2))
   return Math.min(1, Math.max(0, (1 - distance) / 0.45))
 }
 
@@ -17,7 +17,7 @@ const fade = (col: number, row: number, rows: number): number => {
  * top and left line, fainter the further it is from the glass. Colours come from the stage, so
  * the grid follows the theme.
  */
-function paint(canvas: HTMLCanvasElement, grid: boolean, dx: number, dy: number, rows: number): void {
+function paint(canvas: HTMLCanvasElement, grid: boolean, dx: number, dy: number, cols: number, rows: number): void {
   const dpr = window.devicePixelRatio
   const { width, height } = canvas.getBoundingClientRect()
   canvas.width = Math.round(width * dpr)
@@ -29,12 +29,12 @@ function paint(canvas: HTMLCanvasElement, grid: boolean, dx: number, dy: number,
   ctx.fillStyle = style.backgroundColor
   ctx.fillRect(0, 0, width, height)
   if (!grid) return
-  const left = Math.round((width - COLS * CELL) / 2 + dx)
+  const left = Math.round((width - cols * CELL) / 2 + dx)
   const top = Math.round((height - rows * CELL) / 2 + dy)
-  for (let i = 0; i < COLS * rows; i++) {
-    const col = i % COLS
-    const row = Math.floor(i / COLS)
-    ctx.globalAlpha = fade(col, row, rows)
+  for (let i = 0; i < cols * rows; i++) {
+    const col = i % cols
+    const row = Math.floor(i / cols)
+    ctx.globalAlpha = fade(col, row, cols, rows)
     ctx.fillStyle = style.color
     ctx.fillRect(left + col * CELL, top + row * CELL, CELL, 1)
     ctx.fillRect(left + col * CELL, top + row * CELL, 1, CELL)
@@ -58,8 +58,8 @@ function watch(canvas: HTMLCanvasElement, again: () => void): () => void {
  * the glass inside reads as its `backdrop`. Children render once the canvas is in the page and get it to
  * pass on, so no glass is built before its backdrop exists (the stage keeps its height meanwhile).
  * `grid={false}` leaves the plain stage colour; `gridOffset` moves the grid's centre off the stage's
- * (x, y in px) for glass that sits off-centre; `rows` is how many cell rows the grid has (7, or 9 and 11 where
- * the original draws a taller one). The canvas repaints when the stage is resized or the
+ * (x, y in px) for glass that sits off-centre; `rows` and `cols` are how many cell rows (7) and columns (13) the grid
+ * has, more where the original draws a bigger one. The canvas repaints when the stage is resized or the
  * theme changes, and the glass draws again.
  */
 export function DemoScene({
@@ -68,30 +68,32 @@ export function DemoScene({
   grid = true,
   gridOffset = [0, 0],
   rows = ROWS,
+  cols = COLS,
 }: {
   children: (backdrop: HTMLCanvasElement) => ReactNode
   className?: string
   grid?: boolean
   gridOffset?: readonly [x: number, y: number]
   rows?: number
+  cols?: number
 }): ReactNode {
   const [dx, dy] = gridOffset
   const [canvas, setCanvas] = useState<HTMLCanvasElement>()
   // Painted as the canvas joins the page, before any glass inside draws from it.
   const attach = useCallback(
     (node: HTMLCanvasElement | null): void => {
-      if (node !== null) paint(node, grid, dx, dy, rows)
+      if (node !== null) paint(node, grid, dx, dy, cols, rows)
       setCanvas(node ?? undefined)
     },
-    [grid, dx, dy, rows],
+    [grid, dx, dy, cols, rows],
   )
 
   useEffect(() => {
     if (canvas === undefined) return () => {}
     return watch(canvas, () => {
-      paint(canvas, grid, dx, dy, rows)
+      paint(canvas, grid, dx, dy, cols, rows)
     })
-  }, [canvas, grid, dx, dy, rows])
+  }, [canvas, grid, dx, dy, cols, rows])
 
   return (
     <div
