@@ -6,14 +6,15 @@ import { useState, type ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `orientation="vertical"` stacks the items, and the separators turn with them: a zoom control.
 export function ButtonGroupVerticalDemo(): ReactNode {
   const [zoom, setZoom] = useState(3)
   return (
     <DemoScene>
-      {(scene) => (
+      {() => (
         <>
-          <GlassButtonGroup backdrop={scene} aria-label="Map" orientation="vertical" size="lg">
+          <GlassButtonGroup material="tinted" aria-label="Map" orientation="vertical" size="lg">
             <GlassButtonGroupItem
               aria-label="Zoom in"
               disabled={zoom === 5}

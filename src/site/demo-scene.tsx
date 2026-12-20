@@ -17,7 +17,7 @@ const fade = (col: number, row: number): number => {
  * top and left line, fainter the further it is from the glass. Colours come from the stage, so
  * the grid follows the theme.
  */
-function paint(canvas: HTMLCanvasElement): void {
+function paint(canvas: HTMLCanvasElement, grid: boolean): void {
   const dpr = window.devicePixelRatio
   const { width, height } = canvas.getBoundingClientRect()
   canvas.width = Math.round(width * dpr)
@@ -28,6 +28,7 @@ function paint(canvas: HTMLCanvasElement): void {
   ctx.scale(dpr, dpr)
   ctx.fillStyle = style.backgroundColor
   ctx.fillRect(0, 0, width, height)
+  if (!grid) return
   const left = Math.round((width - COLS * CELL) / 2)
   const top = Math.round((height - ROWS * CELL) / 2)
   for (let i = 0; i < COLS * ROWS; i++) {
@@ -42,28 +43,34 @@ function paint(canvas: HTMLCanvasElement): void {
 
 /**
  * The stage every glass demo stands on: the stage colour and a fine grid, painted on one canvas that
- * the glass inside reads as its `backdrop`. Children get the canvas element to pass on (undefined on the
- * first render, until it is in the page). The grid repaints when the stage is resized or the theme
- * changes, and the glass draws again.
+ * the glass inside reads as its `backdrop`. Children render once the canvas is in the page and get it to
+ * pass on, so no glass is built before its backdrop exists (the stage keeps its height meanwhile).
+ * `grid={false}` leaves the plain stage colour. The canvas repaints when the stage is resized or the
+ * theme changes, and the glass draws again.
  */
 export function DemoScene({
   children,
   className,
+  grid = true,
 }: {
-  children: (backdrop: HTMLCanvasElement | undefined) => ReactNode
+  children: (backdrop: HTMLCanvasElement) => ReactNode
   className?: string
+  grid?: boolean
 }): ReactNode {
   const [canvas, setCanvas] = useState<HTMLCanvasElement>()
   // Painted as the canvas joins the page, before any glass inside draws from it.
-  const attach = useCallback((node: HTMLCanvasElement | null): void => {
-    if (node !== null) paint(node)
-    setCanvas(node ?? undefined)
-  }, [])
+  const attach = useCallback(
+    (node: HTMLCanvasElement | null): void => {
+      if (node !== null) paint(node, grid)
+      setCanvas(node ?? undefined)
+    },
+    [grid],
+  )
 
   useEffect(() => {
     if (canvas === undefined) return () => {}
     const again = (): void => {
-      paint(canvas)
+      paint(canvas, grid)
     }
     const resize = new ResizeObserver(again)
     resize.observe(canvas)
@@ -73,7 +80,7 @@ export function DemoScene({
       resize.disconnect()
       theme.disconnect()
     }
-  }, [canvas])
+  }, [canvas, grid])
 
   return (
     <div
@@ -87,7 +94,7 @@ export function DemoScene({
         aria-hidden
         className="absolute inset-0 -z-10 size-full bg-stage text-black/10 dark:text-white/10"
       />
-      {children(canvas)}
+      {canvas === undefined ? null : children(canvas)}
     </div>
   )
 }

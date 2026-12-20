@@ -9,6 +9,7 @@ const wait = (ms: number): Promise<void> =>
     setTimeout(resolve, ms)
   })
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `type="submit"` makes it the form's submit button: Enter in the field presses it, and `onSubmit` runs as ever.
 // `noValidate` leaves checking the address to you, so the button never goes pending on an invalid one.
 export function ActionButtonFormDemo(): ReactNode {
@@ -19,8 +20,8 @@ export function ActionButtonFormDemo(): ReactNode {
     setSent(typeof email === 'string' && email !== '' ? `Sent ${email}` : 'Sent nothing: the field is empty')
   }
   return (
-    <DemoScene>
-      {(scene) => (
+    <DemoScene grid={false}>
+      {() => (
         <form noValidate onSubmit={submit} className="flex flex-wrap items-center justify-center gap-3">
           <input
             name="email"
@@ -30,7 +31,6 @@ export function ActionButtonFormDemo(): ReactNode {
             className="h-12 w-56 rounded-full border border-border bg-background px-5 text-ui text-foreground"
           />
           <GlassActionButton
-            backdrop={scene}
             type="submit"
             size="lg"
             material="tinted"

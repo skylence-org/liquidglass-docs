@@ -6,15 +6,16 @@ import { useState, type ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `selection="multiple"` makes the items toggle buttons (`aria-pressed`). Controlled here: `value` in, `onValueChange` out.
 export function ButtonGroupMultipleDemo(): ReactNode {
   const [styles, setStyles] = useState<string[]>(['bold'])
   return (
     <DemoScene>
-      {(scene) => (
+      {() => (
         <>
           <GlassButtonGroup
-            backdrop={scene}
+            material="tinted"
             selection="multiple"
             value={styles}
             onValueChange={setStyles}
@@ -31,7 +32,6 @@ export function ButtonGroupMultipleDemo(): ReactNode {
             </GlassButtonGroupItem>
           </GlassButtonGroup>
           <p
-            role="status"
             className="absolute bottom-5 h-5 text-ui text-muted-foreground"
             style={{
               fontWeight: styles.includes('bold') ? 700 : 400,

@@ -11,11 +11,12 @@ const wait = (ms: number): Promise<void> =>
 
 const run = (): Promise<void> => wait(1200)
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `size` is `sm`, `md` (the default) or `lg`: 32, 40 or 48 px. `material="tinted"` takes its colour from a background
 // class. `disabled` is the button's own and keeps the press away.
 export function ActionButtonOptionsDemo(): ReactNode {
   return (
-    <DemoScene className="flex-col gap-6">
+    <DemoScene grid={false} className="flex-col gap-6">
       {(scene) => (
         <>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -35,7 +36,6 @@ export function ActionButtonOptionsDemo(): ReactNode {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <GlassActionButton
-              backdrop={scene}
               material="tinted"
               className="bg-blue-600 text-white"
               pendingLabel="Publishing"

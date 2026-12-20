@@ -11,15 +11,15 @@ const wait = (ms: number): Promise<void> =>
     setTimeout(resolve, ms)
   })
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // Left: `resetAfter` goes back to idle after a success. Right: a rejected action goes back at once, `errorLabel` says
 // so until the next press, and `onActionError` gets the error.
 export function ActionButtonResetDemo(): ReactNode {
   return (
-    <DemoScene className="flex-wrap gap-x-8 gap-y-5">
-      {(scene) => (
+    <DemoScene grid={false} className="flex-wrap gap-x-8 gap-y-5">
+      {() => (
         <>
           <GlassActionButton
-            backdrop={scene}
             size="lg"
             material="tinted"
             className="bg-blue-600 text-white"
@@ -32,7 +32,6 @@ export function ActionButtonResetDemo(): ReactNode {
             Add to cart
           </GlassActionButton>
           <GlassActionButton
-            backdrop={scene}
             size="lg"
             material="tinted"
             className="bg-rose-600 text-white"

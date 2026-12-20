@@ -6,15 +6,16 @@ import { useState, type ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `selection="single"` makes the items a radio group: one is picked, and the arrow keys pick as they move.
 export function ButtonGroupSingleDemo(): ReactNode {
   const [align, setAlign] = useState('left')
   return (
     <DemoScene>
-      {(scene) => (
+      {() => (
         <>
           <GlassButtonGroup
-            backdrop={scene}
+            material="tinted"
             selection="single"
             defaultValue={['left']}
             onValueChange={(value) => {

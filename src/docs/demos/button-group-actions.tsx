@@ -24,16 +24,15 @@ import { useState, type ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
-type Scene = HTMLCanvasElement | undefined
 type Pick = (word: string) => () => void
 
 /** The three dots: their own body of glass, and a menu that opens against it. */
-function More({ scene, pick }: { scene: Scene; pick: Pick }): ReactNode {
+function More({ pick }: { pick: Pick }): ReactNode {
   return (
     <GlassMenu>
-      <GlassButtonGroup backdrop={scene}>
+      <GlassButtonGroup material="tinted">
         <GlassMenuTrigger asChild>
-          <GlassButtonGroupItem aria-label="More" className="px-0">
+          <GlassButtonGroupItem aria-label="More">
             <HugeiconsIcon icon={MoreHorizontalIcon} />
           </GlassButtonGroupItem>
         </GlassMenuTrigger>
@@ -61,6 +60,7 @@ function More({ scene, pick }: { scene: Scene; pick: Pick }): ReactNode {
   )
 }
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // The actions of a message: nested groups, the outer one only spaces them. A group takes its own colour
 // (Back) or clear glass (Snooze), and `reveal` is the word of an icon, shown under the pointer or the focus.
 export function ButtonGroupActionsDemo(): ReactNode {
@@ -73,12 +73,12 @@ export function ButtonGroupActionsDemo(): ReactNode {
       {(scene) => (
         <>
           <GlassButtonGroup aria-label="Message" backdrop={scene}>
-            <GlassButtonGroup backdrop={scene} material="tinted" className="bg-neutral-900 text-white">
+            <GlassButtonGroup material="tinted" className="bg-neutral-900 text-white">
               <GlassButtonGroupItem reveal="Back" onClick={pick('Back')}>
                 <HugeiconsIcon icon={ArrowLeft02Icon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup backdrop={scene}>
+            <GlassButtonGroup material="tinted">
               <GlassButtonGroupItem
                 reveal="Archive"
                 onClick={pick('Archive')}
@@ -95,7 +95,7 @@ export function ButtonGroupActionsDemo(): ReactNode {
                 <HugeiconsIcon icon={Clock01Icon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <More scene={scene} pick={pick} />
+            <More pick={pick} />
           </GlassButtonGroup>
           <p role="status" className="absolute bottom-5 h-5 text-ui text-muted-foreground">
             {done}

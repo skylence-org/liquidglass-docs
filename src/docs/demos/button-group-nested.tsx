@@ -6,16 +6,17 @@ import { useState, type ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // A group that holds groups has no body of its own: each inner group is a body of glass, the outer one the toolbar.
 export function ButtonGroupNestedDemo(): ReactNode {
   const [track, setTrack] = useState(1)
   const [playing, setPlaying] = useState(false)
   return (
     <DemoScene>
-      {(scene) => (
+      {() => (
         <>
-          <GlassButtonGroup backdrop={scene} aria-label="Player">
-            <GlassButtonGroup backdrop={scene}>
+          <GlassButtonGroup aria-label="Player">
+            <GlassButtonGroup material="tinted">
               <GlassButtonGroupItem
                 aria-label="Previous track"
                 disabled={track <= 1}
@@ -35,7 +36,7 @@ export function ButtonGroupNestedDemo(): ReactNode {
                 <HugeiconsIcon icon={NextIcon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup backdrop={scene}>
+            <GlassButtonGroup material="tinted">
               <GlassButtonGroupItem
                 aria-label={playing ? 'Pause' : 'Play'}
                 onClick={() => {

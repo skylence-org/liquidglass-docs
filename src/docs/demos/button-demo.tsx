@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // Clear glass bends whatever sits behind it: here, only a fine grid centred on the glass, on the
 // stage's own colour. Watch its lines bend at the rim. The button is a real <button>: the pointer,
 // focus, Space and Enter are the browser's, and the glass answers them.
