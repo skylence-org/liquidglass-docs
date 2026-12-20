@@ -1,47 +1,49 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { GlassCounter } from '@skylence-ai/liquidglass-react'
+import { GlassButton, GlassCounter } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
-const BUTTON =
-  'h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background disabled:cursor-default disabled:opacity-40'
+import { DemoScene } from '../../site/demo-scene.tsx'
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // By default the drums always turn onward, like a counter. `follow` turns them the way the value went, up
 // or down, like a readout.
 export function CounterFollowDemo(): ReactNode {
   const [value, setValue] = useState(50)
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-5 rounded-xl bg-stage p-6">
-      <div className="flex items-start gap-12">
-        <div className="flex flex-col items-center gap-2">
-          <GlassCounter value={value} className="text-4xl font-semibold text-foreground" />
-          <span className="text-ui text-muted-foreground">Onward</span>
-        </div>
-        <div className="flex flex-col items-center gap-2">
-          <GlassCounter value={value} follow className="text-4xl font-semibold text-foreground" />
-          <span className="text-ui text-muted-foreground">Follow</span>
-        </div>
-      </div>
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          disabled={value < 10}
-          onClick={() => {
-            setValue(value - 10)
-          }}
-          className={BUTTON}
-        >
-          Down 10
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setValue(value + 10)
-          }}
-          className={BUTTON}
-        >
-          Up 10
-        </button>
-      </div>
-    </div>
+    <DemoScene className="flex-col gap-5 p-6">
+      {(scene) => (
+        <>
+          <div className="flex items-start gap-12">
+            <div className="flex flex-col items-center gap-2">
+              <GlassCounter value={value} className="text-4xl font-semibold text-foreground" />
+              <span className="text-ui text-muted-foreground">Onward</span>
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <GlassCounter value={value} follow className="text-4xl font-semibold text-foreground" />
+              <span className="text-ui text-muted-foreground">Follow</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <GlassButton
+              backdrop={scene}
+              disabled={value < 10}
+              onClick={() => {
+                setValue(value - 10)
+              }}
+            >
+              Down 10
+            </GlassButton>
+            <GlassButton
+              backdrop={scene}
+              onClick={() => {
+                setValue(value + 10)
+              }}
+            >
+              Up 10
+            </GlassButton>
+          </div>
+        </>
+      )}
+    </DemoScene>
   )
 }
