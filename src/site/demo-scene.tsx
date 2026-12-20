@@ -6,6 +6,19 @@ const COLS = 13
 const ROWS = 7
 const CELL = 40
 
+/** The stage's height, as the original draws it: the `min-h-*` of the class (24rem when there is none). */
+const MIN_HEIGHT = /(?:^|\s)min-h-(?:\[(?<n>[\d.]+)(?<unit>rem|px)\]|96)(?=\s|$)/u
+
+/**
+ * Below sm the original's stage has 24 px of padding instead of 48, so it is 48 px shorter, but never under 340.
+ * The stage reads the result from `--stage-min`.
+ */
+function stageMin(className: string | undefined): Record<string, string> {
+  const found = MIN_HEIGHT.exec(className ?? '')?.groups
+  const height = found?.['n'] === undefined ? 384 : Number(found['n']) * (found['unit'] === 'rem' ? 16 : 1)
+  return { '--stage-min': `${Math.max(340, height - 48)}px` }
+}
+
 /** 1 around the middle of the grid, falling to 0 at its edge. */
 const fade = (col: number, row: number, cols: number, rows: number): number => {
   const distance = Math.hypot((col - (cols - 1) / 2) / (cols / 2), (row - (rows - 1) / 2) / (rows / 2))
@@ -97,8 +110,9 @@ export function DemoScene({
 
   return (
     <div
+      style={stageMin(className)}
       className={cn(
-        'relative isolate flex min-h-96 w-full items-center justify-center overflow-hidden rounded-xl bg-stage',
+        'relative isolate flex min-h-96 w-full items-center justify-center overflow-hidden rounded-xl bg-stage max-sm:min-h-(--stage-min)',
         className,
       )}
     >

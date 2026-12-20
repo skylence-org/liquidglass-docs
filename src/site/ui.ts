@@ -18,7 +18,7 @@ export const UI = {
     home: 'liquidglass home',
   },
   theme: { label: 'Toggle theme' },
-  code: { copy: 'Copy', copied: 'Copied' },
+  code: { copy: 'Copy', copied: 'Copied', preview: 'Preview', code: 'Code', example: 'Example' },
   docs: {
     title: 'Docs',
     description: 'How liquidglass draws glass, and how to put it on a page.',

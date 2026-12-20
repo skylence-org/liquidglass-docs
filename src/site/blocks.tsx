@@ -5,6 +5,7 @@ import { FRAMEWORKS, frameworkById, type FrameworkId } from '../docs/frameworks.
 import { REACT } from '../docs/samples.ts'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
+import { DemoFrame } from './demo-frame.tsx'
 import { DEMOS } from './demos.ts'
 import { FrameworkTabs } from './framework.tsx'
 import { UI } from './ui.ts'
@@ -82,12 +83,19 @@ function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): React
       {block.title === undefined ? null : (
         <figcaption className="text-body-sm font-medium text-foreground">{block.title}</figcaption>
       )}
-      <View />
-      {block.code === false ? null : block.react === true ? (
-        <CodeBlock code={source} title={`${block.demo}.tsx`} />
-      ) : (
-        <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} />
-      )}
+      <DemoFrame
+        file={`${block.demo}.tsx`}
+        label={block.title}
+        code={
+          block.code === false ? undefined : block.react === true ? (
+            <CodeBlock code={source} title={`${block.demo}.tsx`} />
+          ) : (
+            <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} />
+          )
+        }
+      >
+        <View />
+      </DemoFrame>
     </figure>
   )
 }
