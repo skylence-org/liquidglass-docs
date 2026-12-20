@@ -18,10 +18,7 @@ export const POPOVER_PAGE: DocPage = {
   description: 'Floating glass content anchored to the element that opens it.',
   blocks: [
     { type: 'h', text: 'Open and close' },
-    {
-      type: 'p',
-      text: "The button opens it; the button again, Escape, a press outside or the close part shuts it. `bg-stage`, `bg-foreground`, `text-background`, `text-ui`, `text-foreground`, `text-muted-foreground`, `bg-background` and `border-border` are this site's classes for the stage, the buttons, the field and the text.",
-    },
+    { type: 'p', text: 'The button opens it; the button again, Escape, a press outside or the close part shuts it.' },
     { type: 'demo', demo: 'popover-basic', react: true },
     { type: 'h', text: 'Placement' },
     { type: 'p', text: 'Each button opens its popover on another side, and it flips when the page has no room.' },
