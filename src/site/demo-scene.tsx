@@ -17,7 +17,7 @@ const fade = (col: number, row: number): number => {
  * top and left line, fainter the further it is from the glass. Colours come from the stage, so
  * the grid follows the theme.
  */
-function paint(canvas: HTMLCanvasElement, grid: boolean): void {
+function paint(canvas: HTMLCanvasElement, grid: boolean, dx: number, dy: number): void {
   const dpr = window.devicePixelRatio
   const { width, height } = canvas.getBoundingClientRect()
   canvas.width = Math.round(width * dpr)
@@ -29,8 +29,8 @@ function paint(canvas: HTMLCanvasElement, grid: boolean): void {
   ctx.fillStyle = style.backgroundColor
   ctx.fillRect(0, 0, width, height)
   if (!grid) return
-  const left = Math.round((width - COLS * CELL) / 2)
-  const top = Math.round((height - ROWS * CELL) / 2)
+  const left = Math.round((width - COLS * CELL) / 2 + dx)
+  const top = Math.round((height - ROWS * CELL) / 2 + dy)
   for (let i = 0; i < COLS * ROWS; i++) {
     const col = i % COLS
     const row = Math.floor(i / COLS)
@@ -41,46 +41,54 @@ function paint(canvas: HTMLCanvasElement, grid: boolean): void {
   }
 }
 
+/** Calls `again` when the canvas is resized or the theme class on <html> changes; returns the way to stop. */
+function watch(canvas: HTMLCanvasElement, again: () => void): () => void {
+  const resize = new ResizeObserver(again)
+  resize.observe(canvas)
+  const theme = new MutationObserver(again)
+  theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => {
+    resize.disconnect()
+    theme.disconnect()
+  }
+}
+
 /**
  * The stage every glass demo stands on: the stage colour and a fine grid, painted on one canvas that
  * the glass inside reads as its `backdrop`. Children render once the canvas is in the page and get it to
  * pass on, so no glass is built before its backdrop exists (the stage keeps its height meanwhile).
- * `grid={false}` leaves the plain stage colour. The canvas repaints when the stage is resized or the
+ * `grid={false}` leaves the plain stage colour; `gridOffset` moves the grid's centre off the stage's
+ * (x, y in px) for glass that sits off-centre. The canvas repaints when the stage is resized or the
  * theme changes, and the glass draws again.
  */
 export function DemoScene({
   children,
   className,
   grid = true,
+  gridOffset = [0, 0],
 }: {
   children: (backdrop: HTMLCanvasElement) => ReactNode
   className?: string
   grid?: boolean
+  gridOffset?: readonly [x: number, y: number]
 }): ReactNode {
+  const [dx, dy] = gridOffset
   const [canvas, setCanvas] = useState<HTMLCanvasElement>()
   // Painted as the canvas joins the page, before any glass inside draws from it.
   const attach = useCallback(
     (node: HTMLCanvasElement | null): void => {
-      if (node !== null) paint(node, grid)
+      if (node !== null) paint(node, grid, dx, dy)
       setCanvas(node ?? undefined)
     },
-    [grid],
+    [grid, dx, dy],
   )
 
   useEffect(() => {
     if (canvas === undefined) return () => {}
-    const again = (): void => {
-      paint(canvas, grid)
-    }
-    const resize = new ResizeObserver(again)
-    resize.observe(canvas)
-    const theme = new MutationObserver(again)
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    return () => {
-      resize.disconnect()
-      theme.disconnect()
-    }
-  }, [canvas, grid])
+    return watch(canvas, () => {
+      paint(canvas, grid, dx, dy)
+    })
+  }, [canvas, grid, dx, dy])
 
   return (
     <div
