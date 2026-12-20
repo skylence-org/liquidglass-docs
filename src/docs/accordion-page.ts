@@ -25,7 +25,7 @@ export const ACCORDION_PAGE: DocPage = {
     { type: 'demo', demo: 'accordion-controlled', react: true },
     { type: 'h', text: 'Disabled item' },
     { type: 'demo', demo: 'accordion-disabled', react: true },
-    { type: 'h', text: 'Pills and tiles' },
+    { type: 'h', text: 'Tiles' },
     { type: 'demo', demo: 'accordion-variants', react: true },
   ],
 }
