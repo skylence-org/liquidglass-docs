@@ -1,6 +1,10 @@
+import '@skylence-ai/liquidglass-react/glass.css'
+import { GlassButton, GlassTabs } from '@skylence-ai/liquidglass-react'
 import type { SweepFrom, SweepLook } from '@skylence-ai/liquidglass/page-effects'
 import { useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
+
+import { DemoScene } from '../../site/demo-scene.tsx'
 
 const FROMS: SweepFrom[] = ['top', 'bottom', 'left', 'right', 'center']
 const LOOKS: SweepLook[] = ['wave', 'band']
@@ -17,10 +21,8 @@ const PAGES = [
   { name: 'Green page', fill: '#30d158', ink: '#000000' },
 ]
 
-const chip = (on: boolean): string =>
-  on
-    ? 'h-8 cursor-pointer rounded-full bg-foreground px-4 text-ui font-medium text-background'
-    : 'h-8 cursor-pointer rounded-full border border-border-strong px-4 text-ui font-medium text-foreground'
+const options = (names: readonly string[]): { value: string; label: string }[] =>
+  names.map((name) => ({ value: name, label: name }))
 
 function Page({ page }: { page: (typeof PAGES)[number] }): ReactNode {
   return (
@@ -33,33 +35,52 @@ function Page({ page }: { page: (typeof PAGES)[number] }): ReactNode {
   )
 }
 
-function Choice<T extends string>({
-  label,
-  names,
-  active,
-  onPick,
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
+function Choices({
+  from,
+  look,
+  colour,
+  onFrom,
+  onLook,
+  onColour,
 }: {
-  label: string
-  names: T[]
-  active: T | undefined
-  onPick: (name: T) => void
+  from: SweepFrom
+  look: SweepLook
+  colour: Colour
+  onFrom: (from: SweepFrom) => void
+  onLook: (look: SweepLook) => void
+  onColour: (colour: Colour) => void
 }): ReactNode {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label={label}>
-      {names.map((name) => (
-        <button
-          key={name}
-          type="button"
-          aria-pressed={name === active}
-          onClick={() => {
-            onPick(name)
-          }}
-          className={chip(name === active)}
-        >
-          {name}
-        </button>
-      ))}
-    </div>
+    <>
+      <GlassTabs
+        aria-label="From"
+        size="sm"
+        options={options(FROMS)}
+        value={from}
+        onValueChange={(value) => {
+          onFrom(FROMS.find((side) => side === value) ?? 'left')
+        }}
+      />
+      <GlassTabs
+        aria-label="Look"
+        size="sm"
+        options={options(LOOKS)}
+        value={look}
+        onValueChange={(value) => {
+          onLook(value === 'band' ? 'band' : 'wave')
+        }}
+      />
+      <GlassTabs
+        aria-label="Colours"
+        size="sm"
+        options={options(COLOUR_NAMES)}
+        value={colour}
+        onValueChange={(value) => {
+          onColour(COLOUR_NAMES.find((name) => name === value) ?? 'Blue')
+        }}
+      />
+    </>
   )
 }
 
@@ -94,22 +115,22 @@ export function SweepOptionsDemo(): ReactNode {
     }
   }
   return (
-    <div className="flex min-h-48 w-full items-center justify-center rounded-xl bg-stage p-6">
-      <div className="flex flex-col items-center gap-5">
-        <Choice label="From" names={FROMS} active={from} onPick={setFrom} />
-        <Choice label="Look" names={LOOKS} active={look} onPick={setLook} />
-        <Choice label="Colours" names={COLOUR_NAMES} active={colour} onPick={setColour} />
-        <Page page={page} />
-        <button
-          type="button"
-          onClick={(event) => {
-            void turn(event.currentTarget)
-          }}
-          className="h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background"
-        >
-          Turn the page
-        </button>
-      </div>
-    </div>
+    <DemoScene rows={9} className="min-h-[27rem] flex-col gap-4 p-6">
+      {(scene) => (
+        <>
+          <Choices from={from} look={look} colour={colour} onFrom={setFrom} onLook={setLook} onColour={setColour} />
+          <Page page={page} />
+          <GlassButton
+            backdrop={scene}
+            size="lg"
+            onClick={(event) => {
+              void turn(event.currentTarget)
+            }}
+          >
+            Turn the page
+          </GlassButton>
+        </>
+      )}
+    </DemoScene>
   )
 }
