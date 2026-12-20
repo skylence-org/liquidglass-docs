@@ -1,4 +1,6 @@
 import '@skylence-ai/liquidglass-react/glass.css'
+import { ArrowUp02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { GlassActionButton } from '@skylence-ai/liquidglass-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
@@ -15,12 +17,12 @@ const wait = (ms: number): Promise<void> =>
 
 function Footnote({ paid, onBack }: { paid: boolean; onBack: () => void }): ReactNode {
   return (
-    <p className="h-10 text-sm text-muted-foreground">
+    <p className="h-10 text-sm text-neutral-600 dark:text-neutral-400">
       {paid ? (
         <button
           type="button"
           onClick={onBack}
-          className="cursor-pointer underline underline-offset-4 hover:text-foreground"
+          className="cursor-pointer underline underline-offset-4 hover:text-neutral-900 dark:hover:text-white"
         >
           Back to the order
         </button>
@@ -61,11 +63,11 @@ export function SweepBasicDemo(): ReactNode {
     })
   }
   return (
-    <DemoScene className="min-h-[22rem] flex-col gap-6 text-center">
+    <DemoScene className="min-h-[28rem] flex-col gap-6 text-center">
       {() => (
         <>
           {/* As tall above the button as below it, so the button stays in the middle of the grid. */}
-          <p className="flex h-10 items-end text-4xl font-semibold tracking-tight text-foreground tabular-nums">
+          <p className="flex h-10 items-end text-4xl font-semibold tracking-tight text-neutral-900 tabular-nums dark:text-white">
             {paid ? 'Paid' : '$48.00'}
           </p>
           <GlassActionButton
@@ -77,6 +79,7 @@ export function SweepBasicDemo(): ReactNode {
             pendingLabel="Paying"
             successLabel="Paid"
             onAction={() => turn(button.current, pay)}
+            icon={<HugeiconsIcon icon={ArrowUp02Icon} strokeWidth={2} />}
           >
             Pay now
           </GlassActionButton>
