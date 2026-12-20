@@ -4,6 +4,8 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { GlassSearch, type GlassSearchItem, type GlassSearchLayer } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode, type SubmitEvent } from 'react'
 
+import { DemoScene } from '../../site/demo-scene.tsx'
+
 const LAYERS: GlassSearchLayer[] = [
   {
     value: 'pages',
@@ -16,6 +18,7 @@ const LAYERS: GlassSearchLayer[] = [
   },
 ]
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `name` is the field's name in a form: the text goes with the form as an input's does. Enter on a
 // highlighted result runs `onAction`; with none highlighted, here "billing", it submits the form.
 export function SearchFormDemo(): ReactNode {
@@ -31,13 +34,25 @@ export function SearchFormDemo(): ReactNode {
     )
   }
   return (
-    <div className="flex min-h-80 w-full flex-col items-center justify-start gap-4 rounded-xl bg-stage p-6">
-      <form onSubmit={submit} className="flex w-full flex-col items-center gap-4">
-        <p role="status" className="h-5 text-ui text-muted-foreground">
-          {sent}
-        </p>
-        <GlassSearch label="Search the site" placeholder="Search the site" name="q" layers={LAYERS} onAction={open} />
-      </form>
-    </div>
+    <DemoScene>
+      {(scene) => (
+        <>
+          <p role="status" className="absolute top-5 h-5 text-ui text-muted-foreground">
+            {sent}
+          </p>
+          <form onSubmit={submit} className="flex w-full max-w-md justify-center px-4">
+            <GlassSearch
+              label="Search the site"
+              placeholder="Search the site"
+              name="q"
+              layers={LAYERS}
+              backdrop={scene}
+              className="w-full"
+              onAction={open}
+            />
+          </form>
+        </>
+      )}
+    </DemoScene>
   )
 }

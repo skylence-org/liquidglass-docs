@@ -4,6 +4,8 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { GlassSearch, type GlassSearchLayer } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
+import { DemoScene } from '../../site/demo-scene.tsx'
+
 const CITIES = [
   'Amsterdam',
   'Antwerp',
@@ -38,21 +40,29 @@ const LAYERS: GlassSearchLayer[] = [
   { value: 'cities', label: 'Cities', icon: <HugeiconsIcon icon={Search01Icon} />, search: findCities },
 ]
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 export function SearchAsyncDemo(): ReactNode {
   const [picked, setPicked] = useState('Pick a city')
   return (
-    <div className="flex min-h-[30rem] w-full flex-col items-center justify-start gap-4 rounded-xl bg-stage p-6">
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        {picked}
-      </p>
-      <GlassSearch
-        label="Find a city"
-        placeholder="Find a city"
-        layers={LAYERS}
-        onAction={(item) => {
-          setPicked(`Going to ${item.label}`)
-        }}
-      />
-    </div>
+    <DemoScene className="min-h-[30rem]">
+      {(scene) => (
+        <>
+          <p role="status" className="absolute top-5 h-5 text-ui text-muted-foreground">
+            {picked}
+          </p>
+          <GlassSearch
+            label="Find a city"
+            placeholder="Find a city"
+            layers={LAYERS}
+            limit={3}
+            backdrop={scene}
+            className="w-[calc(100%-2rem)] max-w-md"
+            onAction={(item) => {
+              setPicked(`Going to ${item.label}`)
+            }}
+          />
+        </>
+      )}
+    </DemoScene>
   )
 }

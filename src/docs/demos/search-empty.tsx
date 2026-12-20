@@ -4,6 +4,8 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { GlassSearch, type GlassSearchLayer } from '@skylence-ai/liquidglass-react'
 import type { ReactNode } from 'react'
 
+import { DemoScene } from '../../site/demo-scene.tsx'
+
 const LAYERS: GlassSearchLayer[] = [
   {
     value: 'rooms',
@@ -17,16 +19,21 @@ const LAYERS: GlassSearchLayer[] = [
   },
 ]
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `empty` is what the list shows when nothing matches (`No results` by default): any node. Type "attic".
 export function SearchEmptyDemo(): ReactNode {
   return (
-    <div className="flex min-h-80 w-full flex-col items-center justify-start gap-4 rounded-xl bg-stage p-6">
-      <GlassSearch
-        label="Find a room"
-        placeholder="Find a room"
-        layers={LAYERS}
-        empty={<span className="text-muted-foreground">No room by that name. Try the kitchen.</span>}
-      />
-    </div>
+    <DemoScene>
+      {(scene) => (
+        <GlassSearch
+          label="Find a room"
+          placeholder="Find a room"
+          layers={LAYERS}
+          backdrop={scene}
+          className="w-[calc(100%-2rem)] max-w-md"
+          empty={<span className="text-muted-foreground">No room by that name. Try the kitchen.</span>}
+        />
+      )}
+    </DemoScene>
   )
 }
