@@ -27,7 +27,7 @@ const ITEMS = [
 export function AccordionControlledDemo(): ReactNode {
   const [open, setOpen] = useState<string[]>(['returns'])
   return (
-    <DemoScene className="min-h-[30rem] flex-col gap-4 p-6">
+    <DemoScene className="min-h-[30rem] flex-col gap-4 p-6 max-sm:min-h-[30rem]">
       {(scene) => (
         <>
           <GlassAccordion backdrop={scene} value={open} onValueChange={setOpen}>
