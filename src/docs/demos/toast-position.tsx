@@ -1,39 +1,52 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { GlassToaster, toast } from '@skylence-ai/liquidglass-react'
+import { GlassButton, GlassTabs, GlassToaster, toast } from '@skylence-ai/liquidglass-react'
 import { useEffect, useState, type ReactNode } from 'react'
+
+import { DemoScene } from '../../site/demo-scene.tsx'
 
 const SIDES = ['top', 'bottom'] as const
 const ALIGNS = ['start', 'center', 'end'] as const
 type Shown = { id: number; side: (typeof SIDES)[number]; align: (typeof ALIGNS)[number] }
 
-function Choices<T extends string>({
-  names,
-  value,
-  onPick,
+const SIDE_OPTIONS = SIDES.map((side) => ({ value: side, label: side }))
+const ALIGN_OPTIONS = ALIGNS.map((align) => ({ value: align, label: align }))
+
+function Choices({
+  side,
+  align,
+  onSide,
+  onAlign,
 }: {
-  names: readonly T[]
-  value: T
-  onPick: (name: T) => void
+  side: (typeof SIDES)[number]
+  align: (typeof ALIGNS)[number]
+  onSide: (side: (typeof SIDES)[number]) => void
+  onAlign: (align: (typeof ALIGNS)[number]) => void
 }): ReactNode {
   return (
-    <div className="flex flex-wrap justify-center gap-2">
-      {names.map((name) => (
-        <button
-          key={name}
-          type="button"
-          aria-pressed={value === name}
-          onClick={() => {
-            onPick(name)
-          }}
-          className="h-8 cursor-pointer rounded-full bg-muted px-3 text-ui font-medium text-foreground aria-pressed:bg-foreground aria-pressed:text-background"
-        >
-          {name}
-        </button>
-      ))}
-    </div>
+    <>
+      <GlassTabs
+        aria-label="Side"
+        size="sm"
+        options={SIDE_OPTIONS}
+        value={side}
+        onValueChange={(value) => {
+          onSide(value === 'top' ? 'top' : 'bottom')
+        }}
+      />
+      <GlassTabs
+        aria-label="Align"
+        size="sm"
+        options={ALIGN_OPTIONS}
+        value={align}
+        onValueChange={(value) => {
+          onAlign(value === 'start' || value === 'end' ? value : 'center')
+        }}
+      />
+    </>
   )
 }
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // `side` is the edge the stack stands on and `align` where along it: start, center or end. The toaster here
 // stands only for a few seconds after each press, so it does not take the toasts of the other examples.
 export function ToastPositionDemo(): ReactNode {
@@ -53,19 +66,21 @@ export function ToastPositionDemo(): ReactNode {
     }
   }, [shown])
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      {shown === null ? null : <GlassToaster key={shown.id} side={shown.side} align={shown.align} />}
-      <Choices names={SIDES} value={side} onPick={setSide} />
-      <Choices names={ALIGNS} value={align} onPick={setAlign} />
-      <button
-        type="button"
-        onClick={() => {
-          setShown({ id: (shown?.id ?? 0) + 1, side, align })
-        }}
-        className="h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background"
-      >
-        Show a toast
-      </button>
-    </div>
+    <DemoScene className="flex-col gap-4 p-6">
+      {(scene) => (
+        <>
+          {shown === null ? null : <GlassToaster key={shown.id} side={shown.side} align={shown.align} />}
+          <Choices side={side} align={align} onSide={setSide} onAlign={setAlign} />
+          <GlassButton
+            backdrop={scene}
+            onClick={() => {
+              setShown({ id: (shown?.id ?? 0) + 1, side, align })
+            }}
+          >
+            Show a toast
+          </GlassButton>
+        </>
+      )}
+    </DemoScene>
   )
 }

@@ -1,6 +1,8 @@
 import '@skylence-ai/liquidglass-react/glass.css'
-import { GlassToaster, toast } from '@skylence-ai/liquidglass-react'
+import { GlassButton, GlassToaster, toast } from '@skylence-ai/liquidglass-react'
 import type { ReactNode } from 'react'
+
+import { DemoScene } from '../../site/demo-scene.tsx'
 
 const wait = (ms: number): Promise<void> =>
   new Promise((resolve) => {
@@ -52,6 +54,7 @@ const KINDS: [name: string, show: () => void][] = [
   ],
 ]
 
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
 // The page mounts one `GlassToaster`, this one, and `toast` can be called from anywhere, plain code outside
 // any component included: it needs no hook and no context. Press the buttons
 // one at a time: the toaster shows three toasts at once and the others wait for room. A toast goes by itself
@@ -59,20 +62,23 @@ const KINDS: [name: string, show: () => void][] = [
 // `success` or `error` as the promise settles, and `toast.update` changes a toast by its id. An error is announced at once, the others politely.
 export function ToastKindsDemo(): ReactNode {
   return (
-    <div className="flex min-h-48 w-full flex-wrap items-center justify-center gap-3 rounded-xl bg-stage p-6">
-      <GlassToaster />
-      {KINDS.map(([name, show]) => (
-        <button
-          key={name}
-          type="button"
-          onClick={() => {
-            show()
-          }}
-          className="h-9 cursor-pointer rounded-full bg-foreground px-5 text-ui font-medium text-background"
-        >
-          {name}
-        </button>
-      ))}
-    </div>
+    <DemoScene className="flex-wrap gap-3 p-6">
+      {(scene) => (
+        <>
+          <GlassToaster />
+          {KINDS.map(([name, show]) => (
+            <GlassButton
+              key={name}
+              backdrop={scene}
+              onClick={() => {
+                show()
+              }}
+            >
+              {name}
+            </GlassButton>
+          ))}
+        </>
+      )}
+    </DemoScene>
   )
 }
