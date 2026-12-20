@@ -1,49 +1,71 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import {
+  Delete02Icon,
+  Download01Icon,
+  FolderInputIcon,
+  HeartIcon,
+  MoreHorizontalIcon,
+  Share08Icon,
+} from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
   GlassMenu,
   GlassMenuContent,
   GlassMenuItem,
   GlassMenuSeparator,
-  GlassMenuShortcut,
+  GlassMenuSub,
+  GlassMenuSubContent,
+  GlassMenuSubTrigger,
   GlassMenuTrigger,
 } from '@skylence-ai/liquidglass-react'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-// A menu opens against its button, lined up with the button's start. Each item says it was chosen through
-// `onSelect` and the menu closes, with focus back on the button. `GlassMenuShortcut` writes the keys at the end of
-// a row, `disabled` takes an item out of reach and `destructive` paints it red.
+import { DemoScene } from '../../site/demo-scene.tsx'
+
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
+// Press the three dots: the round button's own glass is thrown down, swells into the menu and the dots go. Press
+// outside, pick an item or press Escape and it runs the same way back into the button. `GlassMenuSub` holds a row
+// and the card it opens beside it, and `destructive` paints an item red.
 export function MenuActionsDemo(): ReactNode {
-  const [chosen, setChosen] = useState('nothing yet')
-  const pick = (name: string) => (): void => {
-    setChosen(name)
-  }
   return (
-    <div className="flex min-h-64 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassMenu>
-        <GlassMenuTrigger>Edit</GlassMenuTrigger>
-        <GlassMenuContent aria-label="Edit">
-          <GlassMenuItem disabled>Undo</GlassMenuItem>
-          <GlassMenuItem onSelect={pick('Copy')}>
-            Copy
-            <GlassMenuShortcut>⌘C</GlassMenuShortcut>
-          </GlassMenuItem>
-          <GlassMenuItem onSelect={pick('Cut')}>
-            Cut
-            <GlassMenuShortcut>⌘X</GlassMenuShortcut>
-          </GlassMenuItem>
-          <GlassMenuItem onSelect={pick('Paste')}>
-            Paste
-            <GlassMenuShortcut>⌘V</GlassMenuShortcut>
-          </GlassMenuItem>
-          <GlassMenuSeparator />
-          <GlassMenuItem destructive onSelect={pick('Delete')}>
-            Delete
-          </GlassMenuItem>
-        </GlassMenuContent>
-      </GlassMenu>
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        Chose: {chosen}
-      </p>
-    </div>
+    <DemoScene className="min-h-[32rem]" rows={9}>
+      {(scene) => (
+        <GlassMenu>
+          <GlassMenuTrigger backdrop={scene} aria-label="More" className="w-12 px-0">
+            <HugeiconsIcon icon={MoreHorizontalIcon} />
+          </GlassMenuTrigger>
+          <GlassMenuContent aria-label="More" align="center">
+            <GlassMenuItem>
+              <HugeiconsIcon icon={HeartIcon} />
+              Save to library
+            </GlassMenuItem>
+            <GlassMenuItem>
+              <HugeiconsIcon icon={Share08Icon} />
+              Share
+            </GlassMenuItem>
+            <GlassMenuItem>
+              <HugeiconsIcon icon={Download01Icon} />
+              Download
+            </GlassMenuItem>
+            <GlassMenuSub>
+              <GlassMenuSubTrigger>
+                <HugeiconsIcon icon={FolderInputIcon} />
+                Move to
+              </GlassMenuSubTrigger>
+              <GlassMenuSubContent aria-label="Move to">
+                <GlassMenuItem>Favourites</GlassMenuItem>
+                <GlassMenuItem>Archive</GlassMenuItem>
+                <GlassMenuItem>New folder…</GlassMenuItem>
+              </GlassMenuSubContent>
+            </GlassMenuSub>
+            <GlassMenuSeparator />
+            <GlassMenuItem destructive>
+              <HugeiconsIcon icon={Delete02Icon} />
+              Delete
+            </GlassMenuItem>
+          </GlassMenuContent>
+        </GlassMenu>
+      )}
+    </DemoScene>
   )
 }

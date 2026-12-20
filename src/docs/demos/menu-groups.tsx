@@ -1,42 +1,71 @@
 import '@skylence-ai/liquidglass-react/glass.css'
+import { SlidersHorizontalIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import {
   GlassMenu,
+  GlassMenuCheckboxItem,
   GlassMenuContent,
   GlassMenuGroup,
   GlassMenuItem,
   GlassMenuLabel,
+  GlassMenuRadioGroup,
+  GlassMenuRadioItem,
   GlassMenuSeparator,
+  GlassMenuShortcut,
   GlassMenuTrigger,
 } from '@skylence-ai/liquidglass-react'
 import { useState, type ReactNode } from 'react'
 
-// `GlassMenuGroup` and `GlassMenuLabel` name a run of items, and `GlassMenuSeparator` draws a line between runs.
+import { DemoScene } from '../../site/demo-scene.tsx'
+
+// DemoScene is this site's stage (src/site/demo-scene.tsx): copy it, or pass any element as the backdrop.
+// A view menu: options that stay on (checkbox items), one choice among a few (radio items), a label over each
+// group (`GlassMenuGroup`, `GlassMenuLabel`), a line between runs and a shortcut at the end of an action. Checking
+// an option keeps the menu open; the action closes it.
 export function MenuGroupsDemo(): ReactNode {
-  const [chosen, setChosen] = useState('nothing yet')
-  const pick = (name: string) => (): void => {
-    setChosen(name)
-  }
+  const [sidebar, setSidebar] = useState(true)
+  const [preview, setPreview] = useState(false)
+  const [sort, setSort] = useState('name')
   return (
-    <div className="flex min-h-64 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
-      <GlassMenu>
-        <GlassMenuTrigger>Share</GlassMenuTrigger>
-        <GlassMenuContent aria-label="Share">
-          <GlassMenuGroup>
-            <GlassMenuLabel>Send</GlassMenuLabel>
-            <GlassMenuItem onSelect={pick('Email')}>Email</GlassMenuItem>
-            <GlassMenuItem onSelect={pick('Message')}>Message</GlassMenuItem>
-          </GlassMenuGroup>
-          <GlassMenuSeparator />
-          <GlassMenuGroup>
-            <GlassMenuLabel>Export</GlassMenuLabel>
-            <GlassMenuItem onSelect={pick('PDF')}>PDF</GlassMenuItem>
-            <GlassMenuItem onSelect={pick('Image')}>Image</GlassMenuItem>
-          </GlassMenuGroup>
-        </GlassMenuContent>
-      </GlassMenu>
-      <p role="status" className="h-5 text-ui text-muted-foreground">
-        Chose: {chosen}
-      </p>
-    </div>
+    <DemoScene className="min-h-[38rem]" rows={11}>
+      {(scene) => (
+        <>
+          <GlassMenu>
+            <GlassMenuTrigger backdrop={scene}>
+              <HugeiconsIcon icon={SlidersHorizontalIcon} />
+              View
+            </GlassMenuTrigger>
+            <GlassMenuContent aria-label="View" align="center" className="min-w-56">
+              <GlassMenuGroup>
+                <GlassMenuLabel>Show</GlassMenuLabel>
+                <GlassMenuCheckboxItem checked={sidebar} onCheckedChange={setSidebar}>
+                  Sidebar
+                </GlassMenuCheckboxItem>
+                <GlassMenuCheckboxItem checked={preview} onCheckedChange={setPreview}>
+                  Preview
+                </GlassMenuCheckboxItem>
+              </GlassMenuGroup>
+              <GlassMenuSeparator />
+              <GlassMenuGroup>
+                <GlassMenuLabel>Sort by</GlassMenuLabel>
+                <GlassMenuRadioGroup value={sort} onValueChange={setSort}>
+                  <GlassMenuRadioItem value="name">Name</GlassMenuRadioItem>
+                  <GlassMenuRadioItem value="date">Date modified</GlassMenuRadioItem>
+                  <GlassMenuRadioItem value="size">Size</GlassMenuRadioItem>
+                </GlassMenuRadioGroup>
+              </GlassMenuGroup>
+              <GlassMenuSeparator />
+              <GlassMenuItem>
+                Refresh
+                <GlassMenuShortcut>⌘R</GlassMenuShortcut>
+              </GlassMenuItem>
+            </GlassMenuContent>
+          </GlassMenu>
+          <p role="status" className="absolute bottom-5 h-5 text-ui text-muted-foreground">
+            Sidebar {sidebar ? 'on' : 'off'}, preview {preview ? 'on' : 'off'}, sorted by {sort}
+          </p>
+        </>
+      )}
+    </DemoScene>
   )
 }
