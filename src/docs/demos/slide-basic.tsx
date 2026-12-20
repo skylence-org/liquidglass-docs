@@ -11,7 +11,7 @@ export function SlideBasicDemo(): ReactNode {
   const [sent, setSent] = useState(false)
   const [round, setRound] = useState(0)
   return (
-    <DemoScene className="flex-col gap-4 p-6">
+    <DemoScene className="min-h-[340px] flex-col gap-4 p-6">
       {(scene) => (
         <>
           <div className="w-full max-w-sm">
