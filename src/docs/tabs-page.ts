@@ -3,7 +3,13 @@
 import type { DocPage } from './content.ts'
 
 /** The Tabs page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
-export type TabsDemoId = 'tabs-basic' | 'tabs-controlled' | 'tabs-disabled' | 'tabs-vertical' | 'tabs-panels'
+export type TabsDemoId =
+  | 'tabs-distance'
+  | 'tabs-basic'
+  | 'tabs-controlled'
+  | 'tabs-disabled'
+  | 'tabs-vertical'
+  | 'tabs-panels'
 
 // Only the examples so far; the text, the API table and the other frameworks come later.
 export const TABS_PAGE: DocPage = {
@@ -12,6 +18,8 @@ export const TABS_PAGE: DocPage = {
   title: 'Tabs',
   description: 'A segmented control whose glass lens slides to the tab you pick.',
   blocks: [
+    { type: 'h', text: 'A figure that follows the tabs' },
+    { type: 'demo', demo: 'tabs-distance', react: true },
     { type: 'h', text: 'Tabs of their own' },
     {
       type: 'p',
