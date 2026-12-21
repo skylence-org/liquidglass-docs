@@ -12,9 +12,9 @@ export function BadgeBasicDemo(): ReactNode {
 
   return (
     <div className="flex min-h-[340px] w-full items-center justify-center rounded-xl bg-stage p-6 sm:p-12">
-      <div className="relative w-full max-w-xs rounded-[28px] border border-border-strong p-6">
-        <p className="font-display text-2xl text-foreground">{month}</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <div className="relative w-full max-w-xs rounded-[28px] border border-neutral-950/15 p-6 dark:border-white/20">
+        <p className="font-display text-2xl text-neutral-950 dark:text-white">{month}</p>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
           Sliders, switches and checkboxes, now in liquid glass.
         </p>
         <GlassBadge color="#ea580c" className="absolute -top-2.5 -right-2.5">
