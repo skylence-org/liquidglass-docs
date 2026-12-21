@@ -3,7 +3,13 @@
 import type { DocPage } from './content.ts'
 
 /** The Slide to Confirm page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
-export type SlideToConfirmDemoId = 'slide-basic' | 'slide-reset' | 'slide-disabled' | 'slide-async' | 'slide-form'
+export type SlideToConfirmDemoId =
+  | 'slide-alarm'
+  | 'slide-basic'
+  | 'slide-reset'
+  | 'slide-disabled'
+  | 'slide-async'
+  | 'slide-form'
 
 // Only the examples so far; the text, the API table and the other frameworks come later.
 export const SLIDE_TO_CONFIRM_PAGE: DocPage = {
@@ -12,10 +18,12 @@ export const SLIDE_TO_CONFIRM_PAGE: DocPage = {
   title: 'Slide to Confirm',
   description: 'A track you drag a glass thumb along to confirm, for actions that should not happen by accident.',
   blocks: [
+    { type: 'h', text: 'An alarm' },
+    { type: 'demo', demo: 'slide-alarm', react: true },
     { type: 'h', text: 'Drag to confirm' },
     {
       type: 'p',
-      text: "Drag the thumb to the end, let go past nine tenths of the track, or flick it forward past the middle. The label shimmers by default (a text mask); every example here turns that off with `shimmer={false}`. `bg-stage`, `bg-foreground`, `text-background`, `text-ui`, `text-foreground`, `text-muted-foreground`, `bg-background` and `border-border` are this site's classes for the stage, the buttons, the fields and the text.",
+      text: "Drag the thumb to the end, let go past nine tenths of the track, or flick it forward past the middle. The label shimmers by default (a text mask); every example here but the alarm turns that off with `shimmer={false}`. `bg-stage`, `bg-foreground`, `text-background`, `text-ui`, `text-foreground`, `text-muted-foreground`, `bg-background` and `border-border` are this site's classes for the stage, the buttons, the fields and the text.",
     },
     { type: 'demo', demo: 'slide-basic', react: true },
     { type: 'h', text: 'Pending and done' },
