@@ -4,10 +4,11 @@ import { useEffect, useState, type ReactNode } from 'react'
 
 // A plain card with one orange badge on its corner. Hover the card: the text flows faster.
 export function BadgeBasicDemo(): ReactNode {
-  // The month we are in, in Turkish. Set after mount: a prerendered page may be months old.
-  const [month, setMonth] = useState('Kasım')
+  // The month we are in, in the visitor's language. Set after mount: a prerendered page may be months old, so the
+  // server renders a fixed English month.
+  const [month, setMonth] = useState('December')
   useEffect(() => {
-    setMonth(new Intl.DateTimeFormat('tr-TR', { month: 'long' }).format(new Date()))
+    setMonth(new Intl.DateTimeFormat(undefined, { month: 'long' }).format(new Date()))
   }, [])
 
   return (
