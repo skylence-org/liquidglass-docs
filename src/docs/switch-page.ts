@@ -12,7 +12,7 @@ export const SWITCH_PAGE: DocPage = {
   title: 'Switch',
   description: 'An on and off switch with a glass knob.',
   blocks: [
-    { type: 'demo', demo: 'switch-basic', title: 'On and off', react: true },
+    { type: 'demo', demo: 'switch-basic', title: 'A label and a description', react: true },
     { type: 'h', text: 'Controlled' },
     { type: 'demo', demo: 'switch-controlled', react: true },
     { type: 'h', text: 'Disabled' },
