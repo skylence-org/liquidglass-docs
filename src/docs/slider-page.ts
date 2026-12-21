@@ -12,7 +12,7 @@ export const SLIDER_PAGE: DocPage = {
   title: 'Slider',
   description: 'A range slider with a glass thumb.',
   blocks: [
-    { type: 'h', text: 'Basic range' },
+    { type: 'h', text: 'A label, a value and icons' },
     { type: 'demo', demo: 'slider-basic', react: true },
     { type: 'h', text: 'Min, max and step' },
     { type: 'demo', demo: 'slider-range', react: true },
