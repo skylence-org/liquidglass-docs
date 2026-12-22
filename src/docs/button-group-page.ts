@@ -18,7 +18,7 @@ export const BUTTON_GROUP_PAGE: DocPage = {
   description: 'Buttons that sit together on one strip of glass, like a toolbar.',
   blocks: [
     { type: 'h', text: 'Message actions' },
-    { type: 'demo', demo: 'button-group-actions', react: true },
+    { type: 'demo', demo: 'button-group-actions', react: true, quick: true },
     { type: 'h', text: 'Pick one' },
     { type: 'demo', demo: 'button-group-single', react: true },
     { type: 'h', text: 'Pick several' },

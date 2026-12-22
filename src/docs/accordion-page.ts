@@ -18,7 +18,7 @@ export const ACCORDION_PAGE: DocPage = {
   description: 'Sections of glass that open and close.',
   blocks: [
     { type: 'h', text: 'One open at a time' },
-    { type: 'demo', demo: 'accordion-single', react: true },
+    { type: 'demo', demo: 'accordion-single', react: true, quick: true },
     { type: 'h', text: 'More than one open' },
     { type: 'demo', demo: 'accordion-multiple', react: true },
     { type: 'h', text: 'Controlled' },

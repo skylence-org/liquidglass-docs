@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react'
 export function SlideResetDemo(): ReactNode {
   const [sent, setSent] = useState(0)
   return (
-    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl bg-stage p-6">
+    <div className="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
       <div className="w-full max-w-sm">
         <GlassSlideToConfirm
           shimmer={false}

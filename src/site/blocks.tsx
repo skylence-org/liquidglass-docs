@@ -5,7 +5,7 @@ import { FRAMEWORKS, frameworkById, type FrameworkId } from '../docs/frameworks.
 import { REACT } from '../docs/samples.ts'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
-import { DemoFrame } from './demo-frame.tsx'
+import { DemoFrame, useDemoSource } from './demo-frame.tsx'
 import { DEMOS } from './demos.ts'
 import { FrameworkTabs } from './framework.tsx'
 import { UI } from './ui.ts'
@@ -77,7 +77,7 @@ export function BlockView({ block }: { block: Block }): ReactNode {
 /** A live example, under its title, and its file shown as its code unless `code` is false. */
 function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): ReactNode {
   const View = DEMOS[block.demo]
-  const source = SOURCES[`../docs/demos/${block.demo}.tsx`] ?? ''
+  const source = useDemoSource(SOURCES[`../docs/demos/${block.demo}.tsx`] ?? '', block.quick)
   return (
     <figure className="mt-6 flex flex-col gap-3">
       {block.title === undefined ? null : (
@@ -86,6 +86,7 @@ function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): React
       <DemoFrame
         file={`${block.demo}.tsx`}
         label={block.title}
+        quick={block.quick}
         code={
           block.code === false ? undefined : block.react === true ? (
             <CodeBlock code={source} title={`${block.demo}.tsx`} />

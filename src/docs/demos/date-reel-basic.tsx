@@ -1,6 +1,6 @@
 import '@skylence-ai/liquidglass-react/glass.css'
 import { GlassButton, GlassDateReel } from '@skylence-ai/liquidglass-react'
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 import { DemoScene } from '../../site/demo-scene.tsx'
 
@@ -34,10 +34,9 @@ const STATUS_FORMAT: Intl.DateTimeFormatOptions = {
 // Reels for the date and the time that turn through one band: drag, flick, tap, scroll the wheel, or focus a reel and use
 // the arrow keys (each reel is a number input). The value is an ISO string, and `onValueChange` runs once a reel has
 // come to rest on a new entry. The group needs a name: `aria-label` or `aria-labelledby`. The buttons set the value and
-// the reels turn to it, one after another; the orange and the violet are tinted glass, the middle one clear.
-type Backdrop = ComponentProps<typeof GlassButton>['backdrop']
-
-function Chips({ scene, setValue }: { scene: Backdrop; setValue: (value: string) => void }): ReactNode {
+// the reels turn to it, one after another; the orange and the violet are tinted glass, the middle one clear, and
+// `backdrop="body"` makes it bend the page itself, the two buttons beside it included.
+function Chips({ setValue }: { setValue: (value: string) => void }): ReactNode {
   return (
     <div className="flex flex-wrap justify-center gap-2">
       <GlassButton
@@ -51,7 +50,7 @@ function Chips({ scene, setValue }: { scene: Backdrop; setValue: (value: string)
         In an hour
       </GlassButton>
       <GlassButton
-        backdrop={scene}
+        backdrop="body"
         size="sm"
         onClick={() => {
           setValue(atNine(1))
@@ -87,10 +86,10 @@ export function DateReelBasicDemo(): ReactNode {
   }
   return (
     <DemoScene grid={false} className="min-h-[32rem] flex-col gap-5 p-6">
-      {(scene) => (
+      {() => (
         <>
           <GlassDateReel aria-label="Meeting time" minuteStep={5} value={value} onValueChange={onRest} />
-          <Chips scene={scene} setValue={onRest} />
+          <Chips setValue={onRest} />
           <p role="status" className="h-5 text-ui text-muted-foreground tabular-nums">
             {when === null ? '' : new Date(when).toLocaleString(lang(), STATUS_FORMAT)}
           </p>

@@ -339,13 +339,6 @@
   }
 }
 
-/* The build's CSS minifier folds the library's calc(1.25 / 0.875) line-height into 1.42857, which lays a 14px label out
-   19.98px tall (not 20) and moves its text a device pixel at 2x. A var() in the divisor keeps the ratio from folding. */
-[data-glass-button]:not([data-glass-size='xl']),
-[data-glass-button-group] :where(button, a[href], [data-glass-item], [data-glass-text]) {
-  line-height: calc(1.25 / var(--glass-leading-div, 0.875));
-}
-
 /* The library's popup shadow is a zero-specificity token (--glass-card-shadow) and a little heavier than the original's
    (0 20px 48px / 0 22px 55px in dark), so the docs set the original's values. */
 [data-glass-popup] {

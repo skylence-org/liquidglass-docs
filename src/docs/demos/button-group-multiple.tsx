@@ -14,13 +14,7 @@ export function ButtonGroupMultipleDemo(): ReactNode {
     <DemoScene>
       {() => (
         <>
-          <GlassButtonGroup
-            material="tinted"
-            selection="multiple"
-            value={styles}
-            onValueChange={setStyles}
-            aria-label="Text style"
-          >
+          <GlassButtonGroup selection="multiple" value={styles} onValueChange={setStyles} aria-label="Text style">
             <GlassButtonGroupItem value="bold" reveal="Bold">
               <HugeiconsIcon icon={TextBoldIcon} />
             </GlassButtonGroupItem>

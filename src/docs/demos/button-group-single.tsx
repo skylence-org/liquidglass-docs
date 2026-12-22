@@ -15,7 +15,6 @@ export function ButtonGroupSingleDemo(): ReactNode {
       {() => (
         <>
           <GlassButtonGroup
-            material="tinted"
             selection="single"
             defaultValue={['left']}
             onValueChange={(value) => {

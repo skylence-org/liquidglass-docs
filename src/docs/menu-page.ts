@@ -20,7 +20,7 @@ export const MENU_PAGE: DocPage = {
   blocks: [
     { type: 'h', text: 'Actions' },
     { type: 'p', text: 'Click the button to open the menu; an item, Escape or a press outside closes it.' },
-    { type: 'demo', demo: 'menu-actions', react: true },
+    { type: 'demo', demo: 'menu-actions', react: true, quick: true },
     { type: 'h', text: 'Sides' },
     { type: 'p', text: 'Four buttons open their menu above, below and to each side.' },
     { type: 'demo', demo: 'menu-sides', react: true },

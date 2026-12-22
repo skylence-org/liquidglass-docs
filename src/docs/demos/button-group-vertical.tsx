@@ -14,7 +14,7 @@ export function ButtonGroupVerticalDemo(): ReactNode {
     <DemoScene>
       {() => (
         <>
-          <GlassButtonGroup material="tinted" aria-label="Map" orientation="vertical" size="lg">
+          <GlassButtonGroup aria-label="Map" orientation="vertical" size="lg">
             <GlassButtonGroupItem
               aria-label="Zoom in"
               disabled={zoom === 5}

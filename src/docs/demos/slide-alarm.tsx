@@ -23,8 +23,9 @@ function useClock(): string {
 
 // An alarm laid on its side: your own clock on the left, Snooze and the slide stacked on the right. Snooze is a flat
 // orange pill, so it uses `tier="css"` (the original draws it flat too, with its own press and focus classes). The
-// track is bare (`fill={false}`): the thumb pulls no fill behind it. Where the two would not fit side by side (a
-// phone), the clock moves on top.
+// track is bare (`fill={false}`): the thumb pulls no fill behind it. With `mirror`, the held thumb's rim picks up the
+// orange button above it. `color` and `ink` are the success (a dark pill, white in the dark), and the icon takes the
+// text colour. Where the two would not fit side by side (a phone), the clock moves on top.
 export function SlideAlarmDemo(): ReactNode {
   const time = useClock()
 
@@ -56,7 +57,11 @@ export function SlideAlarmDemo(): ReactNode {
             <GlassSlideToConfirm
               size="xl"
               fill={false}
-              icon={<span className="block size-7 rounded-md bg-neutral-900" />}
+              mirror
+              icon={<span className="block size-7 rounded-md bg-current" />}
+              color="var(--pill)"
+              ink="var(--pill-ink)"
+              className="[--pill-ink:var(--color-white)] [--pill:var(--color-neutral-900)] dark:[--pill-ink:var(--color-neutral-900)] dark:[--pill:var(--color-white)]"
               successLabel="Stopped"
               resetAfter={2600}
               onConfirm={() => {}}

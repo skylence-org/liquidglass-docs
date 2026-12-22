@@ -21,8 +21,8 @@ export type Block =
   | { type: 'install' }
   /** The five frameworks, each with its package. */
   | { type: 'frameworks' }
-  /** A live example from src/docs/demos, shown with its own source unless `code` is false. `react` shows that source without the framework tabs, for an example that has no ports yet. */
-  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean; react?: true }
+  /** A live example from src/docs/demos, shown with its own source unless `code` is false. `react` shows that source without the framework tabs, for an example that has no ports yet. `quick` puts the Quick switch (the page's tempo) in its header. */
+  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean; react?: true; quick?: true }
   /** A component's props, as a table. */
   | { type: 'props'; rows: PropRow[] }
 

@@ -16,7 +16,7 @@ export function ButtonGroupNestedDemo(): ReactNode {
       {() => (
         <>
           <GlassButtonGroup aria-label="Player">
-            <GlassButtonGroup material="tinted">
+            <GlassButtonGroup>
               <GlassButtonGroupItem
                 aria-label="Previous track"
                 disabled={track <= 1}
@@ -36,7 +36,7 @@ export function ButtonGroupNestedDemo(): ReactNode {
                 <HugeiconsIcon icon={NextIcon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup material="tinted">
+            <GlassButtonGroup>
               <GlassButtonGroupItem
                 aria-label={playing ? 'Pause' : 'Play'}
                 onClick={() => {
