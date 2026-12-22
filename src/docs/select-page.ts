@@ -17,7 +17,7 @@ export const SELECT_PAGE: DocPage = {
       type: 'p',
       text: 'Click the button, or focus it and use the arrow keys. Escape or a press outside closes the list.',
     },
-    { type: 'demo', demo: 'select-basic', react: true },
+    { type: 'demo', demo: 'select-basic', react: true, quick: true },
     { type: 'h', text: 'Groups' },
     { type: 'p', text: 'Options in named groups.' },
     { type: 'demo', demo: 'select-groups', react: true },

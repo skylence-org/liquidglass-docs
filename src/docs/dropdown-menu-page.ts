@@ -20,7 +20,7 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
   blocks: [
     { type: 'h', text: 'Items' },
     { type: 'p', text: 'Click the button to open the menu; an item, Escape or a press outside closes it.' },
-    { type: 'demo', demo: 'dropdown-basic', react: true },
+    { type: 'demo', demo: 'dropdown-basic', react: true, quick: true },
     { type: 'h', text: 'Stretch' },
     { type: 'p', text: 'Without over, the list swells out of the whole button.' },
     { type: 'demo', demo: 'dropdown-stretch', react: true },

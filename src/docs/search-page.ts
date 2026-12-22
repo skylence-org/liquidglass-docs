@@ -13,7 +13,7 @@ export const SEARCH_PAGE: DocPage = {
   description: 'A search field and its results, in glass.',
   blocks: [
     { type: 'h', text: 'Results as you type' },
-    { type: 'demo', demo: 'search-basic', react: true },
+    { type: 'demo', demo: 'search-basic', react: true, quick: true },
     { type: 'h', text: 'Results that take a while' },
     { type: 'demo', demo: 'search-async', react: true },
     { type: 'h', text: 'Nothing found' },

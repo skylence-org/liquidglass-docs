@@ -18,7 +18,15 @@ export const UI = {
     home: 'liquidglass home',
   },
   theme: { label: 'Toggle theme' },
-  code: { copy: 'Copy', copied: 'Copied', preview: 'Preview', code: 'Code', example: 'Example' },
+  code: {
+    copy: 'Copy',
+    copied: 'Copied',
+    preview: 'Preview',
+    code: 'Code',
+    example: 'Example',
+    quick: 'Quick',
+    quickHint: "Emil Kowalski's timings: in by 250 ms, out by 200",
+  },
   docs: {
     title: 'Docs',
     description: 'How liquidglass draws glass, and how to put it on a page.',
