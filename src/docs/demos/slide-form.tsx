@@ -18,7 +18,7 @@ export function SlideFormDemo(): ReactNode {
     if (typeof amount === 'string' && typeof to === 'string') setStatus(`Sent ${amount} to ${to}`)
   }
   return (
-    <div className="flex min-h-72 w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl bg-stage p-6">
+    <div className="flex min-h-72 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
       <form ref={form} onSubmit={submit} className="flex w-full max-w-sm flex-col gap-3">
         <input name="to" required aria-label="Send to" placeholder="Send to" className={FIELD} />
         <input name="amount" required inputMode="decimal" aria-label="Amount" placeholder="Amount" className={FIELD} />
