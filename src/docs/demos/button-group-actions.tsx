@@ -30,7 +30,7 @@ type Pick = (word: string) => () => void
 function More({ pick }: { pick: Pick }): ReactNode {
   return (
     <GlassMenu>
-      <GlassButtonGroup material="tinted">
+      <GlassButtonGroup>
         <GlassMenuTrigger asChild>
           <GlassButtonGroupItem aria-label="More">
             <HugeiconsIcon icon={MoreHorizontalIcon} />
@@ -73,12 +73,12 @@ export function ButtonGroupActionsDemo(): ReactNode {
       {(scene) => (
         <>
           <GlassButtonGroup aria-label="Message" backdrop={scene}>
-            <GlassButtonGroup material="tinted" className="bg-neutral-900 text-white">
+            <GlassButtonGroup className="bg-neutral-900 text-white">
               <GlassButtonGroupItem reveal="Back" onClick={pick('Back')}>
                 <HugeiconsIcon icon={ArrowLeft02Icon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup material="tinted">
+            <GlassButtonGroup>
               <GlassButtonGroupItem
                 reveal="Archive"
                 onClick={pick('Archive')}

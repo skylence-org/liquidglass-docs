@@ -66,12 +66,12 @@ export function DropdownAsChildDemo(): ReactNode {
         <>
           <GlassDropdownMenu over="center">
             <GlassButtonGroup aria-label="Message" backdrop={scene}>
-              <GlassButtonGroup material="tinted" className="bg-neutral-900 text-white">
+              <GlassButtonGroup className="bg-neutral-900 text-white">
                 <GlassButtonGroupItem aria-label="Back" className="px-0" onClick={pick('Back')}>
                   <HugeiconsIcon icon={ArrowLeft02Icon} />
                 </GlassButtonGroupItem>
               </GlassButtonGroup>
-              <GlassButtonGroup material="tinted">
+              <GlassButtonGroup>
                 <GlassButtonGroupItem className="@max-[440px]:px-0" onClick={pick('Archive')}>
                   <HugeiconsIcon icon={ArchiveIcon} />
                   <span className="@max-[440px]:sr-only">Archive</span>
@@ -87,7 +87,7 @@ export function DropdownAsChildDemo(): ReactNode {
                   <span className="@max-[440px]:sr-only">Snooze</span>
                 </GlassButtonGroupItem>
               </GlassButtonGroup>
-              <GlassButtonGroup material="tinted">
+              <GlassButtonGroup>
                 <GlassDropdownMenuTrigger asChild>
                   <GlassButtonGroupItem aria-label="More" className="px-0">
                     <HugeiconsIcon icon={MoreHorizontalIcon} />
