@@ -48,7 +48,10 @@ export const DATE_REEL_PAGE: DocPage = {
     },
     { type: 'h', text: 'In a form' },
     { type: 'demo', demo: 'date-reel-form' },
-    { type: 'p', text: 'Until a reel is turned there is no value, and the form sends an empty text. Give it a `defaultValue` when now, or any other start, is an answer too.' },
+    {
+      type: 'p',
+      text: 'Until a reel is turned there is no value, and the form sends an empty text. Give it a `defaultValue` when now, or any other start, is an answer too.',
+    },
     { type: 'h', text: 'API reference' },
     { type: 'props', of: 'GlassDateReel', selector: 'div[lgGlassDateReel]', rows: DATE_REEL_PROPS },
     { type: 'h', text: 'Accessibility' },
