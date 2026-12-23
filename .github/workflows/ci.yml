@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  # A newer push to a pull request cancels the older run. Every commit on main keeps its own run.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check and build
+    # GitHub-hosted on purpose: this repository is public, and a self-hosted runner would run
+    # code from pull requests of anyone.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          path: docs
+          persist-credentials: false
+      # package.json links the library from the checkout beside this one, and reads it from source: no build.
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          repository: skylence-org/liquidglass
+          ref: main
+          path: liquidglass
+          persist-credentials: false
+      - name: The library commit this run uses
+        run: git -C ../liquidglass log -1 --format='%H %s' | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: docs/.node-version
+          cache: npm
+          cache-dependency-path: |
+            docs/package-lock.json
+            liquidglass/package-lock.json
+      # The type check follows the links to the library's own files, whose imports of React and of the core
+      # resolve from the library's node_modules.
+      - run: npm ci --ignore-scripts
+        working-directory: liquidglass
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm run check:ports
+      - run: npm run build
