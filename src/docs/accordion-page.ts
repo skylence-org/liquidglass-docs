@@ -10,7 +10,7 @@ export type AccordionDemoId =
   | 'accordion-disabled'
   | 'accordion-variants'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const ACCORDION_PAGE: DocPage = {
   slug: 'accordion',
   group: 'glass',
@@ -18,14 +18,14 @@ export const ACCORDION_PAGE: DocPage = {
   description: 'Sections of glass that open and close.',
   blocks: [
     { type: 'h', text: 'One open at a time' },
-    { type: 'demo', demo: 'accordion-single', react: true, quick: true },
+    { type: 'demo', demo: 'accordion-single', quick: true },
     { type: 'h', text: 'More than one open' },
-    { type: 'demo', demo: 'accordion-multiple', react: true },
+    { type: 'demo', demo: 'accordion-multiple' },
     { type: 'h', text: 'Controlled' },
-    { type: 'demo', demo: 'accordion-controlled', react: true },
+    { type: 'demo', demo: 'accordion-controlled' },
     { type: 'h', text: 'Disabled item' },
-    { type: 'demo', demo: 'accordion-disabled', react: true },
+    { type: 'demo', demo: 'accordion-disabled' },
     { type: 'h', text: 'Tiles' },
-    { type: 'demo', demo: 'accordion-variants', react: true },
+    { type: 'demo', demo: 'accordion-variants' },
   ],
 }
