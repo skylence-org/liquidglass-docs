@@ -61,10 +61,11 @@ const found = PAGES.flatMap((page) =>
   page.blocks.flatMap((block): string[] => {
     if (block.type === 'fields') return problems(block, 'core').map((text) => `${page.slug}, ${text}`)
     if (block.type !== 'props' && block.type !== 'items') return []
+    // One directive can go by two names: `[lgGlassMenu], [lgGlassDropdownMenu]`.
     const selector = block.type === 'props' ? selectorOf(block.of) : undefined
     return [
       ...FRAMEWORKS.flatMap(({ id }) => problems(block, id)),
-      ...(block.type === 'items' || selector === block.selector
+      ...(block.type === 'items' || selector?.split(', ').includes(block.selector) === true
         ? []
         : [`angular: the selector of ${block.of} is ${String(selector)}`]),
     ].map((text) => `${page.slug}, ${text}`)
