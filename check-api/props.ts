@@ -1,5 +1,5 @@
 // Reads the props of a component from the type its package exports, in each of the five frameworks, and the fields of
-// a type of the core's page effects.
+// a type of the core.
 
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
@@ -8,18 +8,20 @@ import type { FrameworkId } from '../src/docs/frameworks.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
-/** Where a type comes from: a framework's package, or the core's page effects. */
+/** Where a type comes from: a framework's package, or the core, its page effects included. */
 export type Source = FrameworkId | 'core'
 
-const entry = (id: Source): string =>
-  `${root}node_modules/@skylence-ai/${id === 'core' ? 'liquidglass/src/page-effects' : `liquidglass-${id}/src`}/index.ts`
+const entries = (id: Source): string[] =>
+  (id === 'core' ? ['liquidglass/src', 'liquidglass/src/page-effects'] : [`liquidglass-${id}/src`]).map(
+    (path) => `${root}node_modules/@skylence-ai/${path}/index.ts`,
+  )
 
 /** A prop as its package declares it: its name, its type as TypeScript writes it, and its doc comment. */
 export type Declared = { name: string; type: string; doc: string; own: boolean }
 
 /** The packages' own sources, read as the site's type check reads them (preserveSymlinks: see check-ports/tsconfig.base.json). */
 const program = ts.createProgram({
-  rootNames: (['react', 'vue', 'svelte', 'solid', 'angular', 'core'] as const).map((id) => entry(id)),
+  rootNames: (['react', 'vue', 'svelte', 'solid', 'angular', 'core'] as const).flatMap((id) => entries(id)),
   options: {
     target: ts.ScriptTarget.ES2022,
     lib: ['lib.es2023.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts'],
@@ -38,12 +40,13 @@ const program = ts.createProgram({
 })
 const checker = program.getTypeChecker()
 
-const exportsOf = (id: Source): ts.Symbol[] => {
-  const file = program.getSourceFile(entry(id))
-  const module = file === undefined ? undefined : checker.getSymbolAtLocation(file)
-  if (module === undefined) throw new Error(`check-api: ${entry(id)} is not there`)
-  return checker.getExportsOfModule(module)
-}
+const exportsOf = (id: Source): ts.Symbol[] =>
+  entries(id).flatMap((path) => {
+    const file = program.getSourceFile(path)
+    const module = file === undefined ? undefined : checker.getSymbolAtLocation(file)
+    if (module === undefined) throw new Error(`check-api: ${path} is not there`)
+    return checker.getExportsOfModule(module)
+  })
 
 /**
  * Declared in the library, not by React, the DOM or the framework. A prop of a mapped type of the library's own (`{ [K in
@@ -53,6 +56,10 @@ const isOwn = ({ declarations = [] }: ts.Symbol): boolean =>
   declarations.length === 0 || declarations.some((node) => node.getSourceFile().fileName.includes('/@skylence-ai/'))
 
 const SIGNAL = /^(?:Input|Model|OutputEmitter)/u
+
+/** `protected` is for the component's own template. */
+const isPublic = ({ valueDeclaration: node }: ts.Symbol): boolean =>
+  node === undefined || (ts.getCombinedModifierFlags(node) & ts.ModifierFlags.NonPublicAccessibilityModifier) === 0
 
 /** The name a template uses: an Angular input can have an `alias`. */
 const templateName = (prop: ts.Symbol): string =>
@@ -76,7 +83,7 @@ export function propsOf(id: Source, name: string): Declared[] | undefined {
       type,
       doc: ts.displayPartsToString(prop.getDocumentationComment(checker)),
       // An Angular component's other members are its insides.
-      own: isOwn(prop) && (!isClass || SIGNAL.test(type)),
+      own: isOwn(prop) && (!isClass || (SIGNAL.test(type) && isPublic(prop))),
     }
   })
 }
