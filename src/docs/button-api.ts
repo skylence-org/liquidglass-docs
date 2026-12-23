@@ -65,6 +65,12 @@ export const BUTTON_PROPS: PropRow[] = [
     description: 'The highest tier to use.',
   },
   {
+    name: 'tempo',
+    type: "'default' | 'quick'",
+    description:
+      "The button's own tempo, over the page's (`setGlassTempo`). It is marked on the button as `data-glass-tempo`, for what changes inside it.",
+  },
+  {
     name: '…rest',
     type: 'button attributes',
     description: 'Passed to the `<button>`: `onClick`, `disabled`, `type`, `className`, `ref` and the rest.',
