@@ -4,15 +4,19 @@
 import { existsSync } from 'node:fs'
 
 import { PAGES } from '../src/docs/content.ts'
-import { FRAMEWORKS } from '../src/docs/frameworks.ts'
+import { FRAMEWORKS, type FrameworkId } from '../src/docs/frameworks.ts'
 
-const ports = PAGES.flatMap((page) => page.blocks).flatMap((block) => {
-  if (block.type === 'demo') return block.react === true || block.code === false ? [] : [block.demo]
-  return block.type === 'code' && block.port !== undefined ? [block.port] : []
+type Sample = { port: string; only?: FrameworkId[] | undefined }
+
+const samples = PAGES.flatMap((page) => page.blocks).flatMap((block): Sample[] => {
+  if (block.type === 'demo') return block.code === false ? [] : [{ port: block.demo, only: block.only }]
+  return block.type === 'code' && block.port !== undefined ? [{ port: block.port }] : []
 })
 
-const missing = ['hero', ...ports].flatMap((port) =>
-  FRAMEWORKS.filter(({ id }) => id !== 'react')
+samples.push({ port: 'hero' })
+
+const missing = samples.flatMap(({ port, only }) =>
+  FRAMEWORKS.filter(({ id }) => id !== 'react' && (only === undefined || only.includes(id)))
     .map(({ id, ext }) => `src/docs/ports/${id}/${port}.${ext}`)
     .filter((path) => !existsSync(new URL(`../${path}`, import.meta.url))),
 )

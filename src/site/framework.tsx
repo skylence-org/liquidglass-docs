@@ -59,8 +59,16 @@ const tab =
  * A row of framework tabs over the panel of the picked one. Arrow keys, Home and End move between
  * the tabs (Radix Tabs), and picking one switches every other group of tabs on the site too.
  */
-export function FrameworkTabs({ panel }: { panel: (id: FrameworkId) => ReactNode }): ReactNode {
-  const id = useFramework()
+export function FrameworkTabs({
+  panel,
+  only,
+}: {
+  panel: (id: FrameworkId) => ReactNode
+  /** The frameworks to show, when it is not all of them. A picked one that is not here leaves React's open. */
+  only?: FrameworkId[] | undefined
+}): ReactNode {
+  const picked = useFramework()
+  const id = only === undefined || only.includes(picked) ? picked : DEFAULT_FRAMEWORK
   return (
     <Tabs.Root
       value={id}
@@ -70,7 +78,7 @@ export function FrameworkTabs({ panel }: { panel: (id: FrameworkId) => ReactNode
       className="flex min-w-0 flex-col gap-3"
     >
       <Tabs.List aria-label={UI.docs.framework} className="flex gap-1 overflow-x-auto">
-        {FRAMEWORKS.map((f) => (
+        {FRAMEWORKS.filter((f) => only === undefined || only.includes(f.id)).map((f) => (
           <Tabs.Trigger key={f.id} value={f.id} className={tab}>
             {f.name}
           </Tabs.Trigger>

@@ -88,10 +88,8 @@ function DemoView({ block }: { block: Extract<Block, { type: 'demo' }> }): React
         label={block.title}
         quick={block.quick}
         code={
-          block.code === false ? undefined : block.react === true ? (
-            <CodeBlock code={source} title={`${block.demo}.tsx`} />
-          ) : (
-            <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} />
+          block.code === false ? undefined : (
+            <Sample react={{ code: source, title: `${block.demo}.tsx` }} port={block.demo} only={block.only} />
           )
         }
       >
@@ -108,9 +106,18 @@ function portOf(id: FrameworkId, port: PortId): { code: string; title: string } 
 }
 
 /** A sample behind the framework tabs: React's is the one given, the others come from src/docs/ports. */
-function Sample({ react, port }: { react: { code: string; title?: string | undefined }; port: PortId }): ReactNode {
+function Sample({
+  react,
+  port,
+  only,
+}: {
+  react: { code: string; title?: string | undefined }
+  port: PortId
+  only?: FrameworkId[] | undefined
+}): ReactNode {
   return (
     <FrameworkTabs
+      only={only}
       panel={(id) =>
         id === 'react' ? <CodeBlock code={react.code} title={react.title} /> : <CodeBlock {...portOf(id, port)} />
       }

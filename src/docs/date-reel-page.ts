@@ -10,7 +10,7 @@ export type DateReelDemoId =
   | 'date-reel-locale'
   | 'date-reel-form'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const DATE_REEL_PAGE: DocPage = {
   slug: 'date-reel',
   group: 'glass',
@@ -22,21 +22,21 @@ export const DATE_REEL_PAGE: DocPage = {
       type: 'p',
       text: "Drag or scroll a reel, or focus one and use the arrow keys. `bg-stage`, `text-ui` and `text-muted-foreground` are this site's classes for the stage and its text.",
     },
-    { type: 'demo', demo: 'date-reel-basic', react: true },
+    { type: 'demo', demo: 'date-reel-basic' },
     { type: 'h', text: 'Controlled' },
     { type: 'p', text: 'The page owns the value, so the buttons and the reels change the same state.' },
-    { type: 'demo', demo: 'date-reel-controlled', react: true },
+    { type: 'demo', demo: 'date-reel-controlled' },
     { type: 'h', text: 'Earliest and latest' },
     { type: 'p', text: 'The date alone, and the reels stop at the limits.' },
-    { type: 'demo', demo: 'date-reel-limits', react: true },
+    { type: 'demo', demo: 'date-reel-limits' },
     { type: 'h', text: 'Language and clock' },
     {
       type: 'p',
       text: 'The same moment in German on a 24 hour clock and in English on a 12 hour one, and a time on its own.',
     },
-    { type: 'demo', demo: 'date-reel-locale', react: true },
+    { type: 'demo', demo: 'date-reel-locale' },
     { type: 'h', text: 'In a form' },
     { type: 'p', text: "The ISO value goes into the form under the picker's name." },
-    { type: 'demo', demo: 'date-reel-form', react: true },
+    { type: 'demo', demo: 'date-reel-form' },
   ],
 }
