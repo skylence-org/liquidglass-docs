@@ -10,7 +10,7 @@ export type PopoverDemoId =
   | 'popover-form'
   | 'popover-align'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const POPOVER_PAGE: DocPage = {
   slug: 'popover',
   group: 'glass',
@@ -19,18 +19,18 @@ export const POPOVER_PAGE: DocPage = {
   blocks: [
     { type: 'h', text: 'Open and close' },
     { type: 'p', text: 'The button opens it; the button again, Escape, a press outside or the close part shuts it.' },
-    { type: 'demo', demo: 'popover-basic', react: true, quick: true },
+    { type: 'demo', demo: 'popover-basic', quick: true },
     { type: 'h', text: 'Placement' },
     { type: 'p', text: 'Each button opens its popover on another side, and it flips when the page has no room.' },
-    { type: 'demo', demo: 'popover-placement', react: true },
+    { type: 'demo', demo: 'popover-placement' },
     { type: 'h', text: 'Controlled' },
     { type: 'p', text: 'The page owns open, and hears why the popover wants to change.' },
-    { type: 'demo', demo: 'popover-controlled', react: true },
+    { type: 'demo', demo: 'popover-controlled' },
     { type: 'h', text: 'A form inside' },
     { type: 'p', text: 'A valid submit shuts it; Cancel shuts it without saving.' },
-    { type: 'demo', demo: 'popover-form', react: true },
+    { type: 'demo', demo: 'popover-form' },
     { type: 'h', text: 'Align and cover' },
     { type: 'p', text: 'Lined up with the start, middle or end of the button, or laid over it from its edge.' },
-    { type: 'demo', demo: 'popover-align', react: true },
+    { type: 'demo', demo: 'popover-align' },
   ],
 }

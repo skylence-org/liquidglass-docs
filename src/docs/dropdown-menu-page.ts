@@ -11,7 +11,7 @@ export type DropdownMenuDemoId =
   | 'dropdown-keyboard'
   | 'dropdown-aschild'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const DROPDOWN_MENU_PAGE: DocPage = {
   slug: 'dropdown-menu',
   group: 'glass',
@@ -20,24 +20,24 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
   blocks: [
     { type: 'h', text: 'Items' },
     { type: 'p', text: 'Click the button to open the menu; an item, Escape or a press outside closes it.' },
-    { type: 'demo', demo: 'dropdown-basic', react: true, quick: true },
+    { type: 'demo', demo: 'dropdown-basic', quick: true },
     { type: 'h', text: 'Stretch' },
     { type: 'p', text: 'Without over, the list swells out of the whole button.' },
-    { type: 'demo', demo: 'dropdown-stretch', react: true },
+    { type: 'demo', demo: 'dropdown-stretch' },
     { type: 'h', text: 'Checkboxes and radios' },
     { type: 'p', text: 'Choices that keep the menu open: two on and off, and one of three.' },
-    { type: 'demo', demo: 'dropdown-choices', react: true },
+    { type: 'demo', demo: 'dropdown-choices' },
     { type: 'h', text: 'Submenu' },
     { type: 'p', text: 'A row that opens a second card beside it.' },
-    { type: 'demo', demo: 'dropdown-submenu', react: true },
+    { type: 'demo', demo: 'dropdown-submenu' },
     { type: 'h', text: 'Keyboard' },
     {
       type: 'p',
       text: 'Focus the button and press ArrowDown or ArrowUp to open on the first or last item. The arrows, Home and End move, a typed letter jumps, Enter or Space chooses.',
     },
-    { type: 'demo', demo: 'dropdown-keyboard', react: true },
+    { type: 'demo', demo: 'dropdown-keyboard' },
     { type: 'h', text: 'Your own trigger' },
     { type: 'p', text: 'With asChild the trigger is your own element, here the three dots of a button group.' },
-    { type: 'demo', demo: 'dropdown-aschild', react: true },
+    { type: 'demo', demo: 'dropdown-aschild' },
   ],
 }
