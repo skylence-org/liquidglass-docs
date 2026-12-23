@@ -61,7 +61,7 @@ function Row({ row }: { row: Cells }): ReactNode {
       <td role="cell" className={`${cell} font-mono text-foreground sm:whitespace-nowrap`}>
         {row.name}
       </td>
-      <td role="cell" className={`${cell} font-mono wrap-anywhere text-muted-foreground`}>
+      <td role="cell" className={`${cell} font-mono wrap-anywhere text-muted-foreground sm:wrap-break-word`}>
         {row.type}
       </td>
       <td
