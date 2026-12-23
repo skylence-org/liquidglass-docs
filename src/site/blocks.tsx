@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 
-import type { Block, PortId, PropRow } from '../docs/content.ts'
-import { FRAMEWORKS, frameworkById, type FrameworkId } from '../docs/frameworks.ts'
+import type { Block, PortId } from '../docs/content.ts'
+import { frameworkById, type FrameworkId } from '../docs/frameworks.ts'
 import { REACT } from '../docs/samples.ts'
 import { Inline } from './chrome.tsx'
 import { CodeBlock } from './code.tsx'
 import { DemoFrame, useDemoSource } from './demo-frame.tsx'
 import { DEMOS } from './demos.ts'
-import { FrameworkTabs } from './framework.tsx'
-import { UI } from './ui.ts'
+import { FrameworkList, FrameworkTabs } from './framework.tsx'
+import { PropsView } from './props-table.tsx'
 
 /** The text of every demo file, shown as its code. */
 const SOURCES = import.meta.glob<string>('../docs/demos/*.tsx', { query: '?raw', import: 'default', eager: true })
@@ -70,7 +70,8 @@ export function BlockView({ block }: { block: Block }): ReactNode {
       return <DemoView block={block} />
     }
     case 'props':
-      return <PropsTable rows={block.rows} />
+    case 'fields':
+      return <PropsView block={block} />
   }
 }
 
@@ -155,50 +156,5 @@ function InstallView(): ReactNode {
         )
       }}
     />
-  )
-}
-
-/** The five frameworks and their packages. */
-function FrameworkList(): ReactNode {
-  return (
-    <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
-      {FRAMEWORKS.map((framework) => (
-        <li key={framework.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
-          <span className="w-20 text-body-sm font-medium text-foreground">{framework.name}</span>
-          <code className="min-w-0 flex-1 font-mono text-ui break-all text-muted-foreground">{framework.pkg}</code>
-          <span className="text-caption text-faint">{UI.docs.ready}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** A component's API reference: one row per prop. */
-function PropsTable({ rows }: { rows: PropRow[] }): ReactNode {
-  return (
-    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
-      <table className="w-full border-collapse text-left text-ui">
-        <thead className="text-muted-foreground">
-          <tr className="border-b border-border">
-            <th className="px-4 py-2.5 font-medium">Prop</th>
-            <th className="px-4 py-2.5 font-medium">Type</th>
-            <th className="px-4 py-2.5 font-medium">Default</th>
-            <th className="px-4 py-2.5 font-medium">Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.name} className="border-b border-border align-top last:border-b-0">
-              <td className="px-4 py-2.5 font-mono whitespace-nowrap text-foreground">{row.name}</td>
-              <td className="px-4 py-2.5 font-mono text-muted-foreground">{row.type}</td>
-              <td className="px-4 py-2.5 font-mono whitespace-nowrap text-muted-foreground">{row.default ?? '-'}</td>
-              <td className="px-4 py-2.5 text-muted-foreground">
-                <Inline text={row.description} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   )
 }

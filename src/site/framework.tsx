@@ -90,3 +90,18 @@ export function FrameworkTabs({
     </Tabs.Root>
   )
 }
+
+/** The five frameworks and their packages. */
+export function FrameworkList(): ReactNode {
+  return (
+    <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+      {FRAMEWORKS.map((framework) => (
+        <li key={framework.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+          <span className="w-20 text-body-sm font-medium text-foreground">{framework.name}</span>
+          <code className="min-w-0 flex-1 font-mono text-ui break-all text-muted-foreground">{framework.pkg}</code>
+          <span className="text-caption text-faint">{UI.docs.ready}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
