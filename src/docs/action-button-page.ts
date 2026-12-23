@@ -10,7 +10,7 @@ export type ActionButtonDemoId =
   | 'action-button-form'
   | 'action-button-options'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const ACTION_BUTTON_PAGE: DocPage = {
   slug: 'action-button',
   group: 'glass',
@@ -18,14 +18,14 @@ export const ACTION_BUTTON_PAGE: DocPage = {
   description: 'A button that runs its action in place and shows how it went: working, done or failed.',
   blocks: [
     { type: 'h', text: 'Press, wait, done' },
-    { type: 'demo', demo: 'action-button-basic', react: true },
+    { type: 'demo', demo: 'action-button-basic' },
     { type: 'h', text: 'When it fails' },
-    { type: 'demo', demo: 'action-button-failure', react: true },
+    { type: 'demo', demo: 'action-button-failure' },
     { type: 'h', text: 'Back to idle' },
-    { type: 'demo', demo: 'action-button-reset', react: true },
+    { type: 'demo', demo: 'action-button-reset' },
     { type: 'h', text: 'In a form' },
-    { type: 'demo', demo: 'action-button-form', react: true },
+    { type: 'demo', demo: 'action-button-form' },
     { type: 'h', text: 'Sizes, tint and disabled' },
-    { type: 'demo', demo: 'action-button-options', react: true },
+    { type: 'demo', demo: 'action-button-options' },
   ],
 }
