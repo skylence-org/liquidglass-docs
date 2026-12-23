@@ -11,7 +11,7 @@ export type ToastDemoId =
   | 'toast-position'
   | 'toast-gather'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const TOAST_PAGE: DocPage = {
   slug: 'toast',
   group: 'glass',
@@ -19,16 +19,16 @@ export const TOAST_PAGE: DocPage = {
   description: 'Short glass notices that stack at the edge of the screen.',
   blocks: [
     { type: 'h', text: 'Notify' },
-    { type: 'demo', demo: 'toast-basic', react: true },
+    { type: 'demo', demo: 'toast-basic' },
     { type: 'h', text: 'Kinds' },
-    { type: 'demo', demo: 'toast-kinds', react: true },
+    { type: 'demo', demo: 'toast-kinds' },
     { type: 'h', text: 'Action and dismiss' },
-    { type: 'demo', demo: 'toast-action', react: true },
+    { type: 'demo', demo: 'toast-action' },
     { type: 'h', text: 'A stack of toasts' },
-    { type: 'demo', demo: 'toast-stack', react: true },
+    { type: 'demo', demo: 'toast-stack' },
     { type: 'h', text: 'Position' },
-    { type: 'demo', demo: 'toast-position', react: true },
+    { type: 'demo', demo: 'toast-position' },
     { type: 'h', text: 'The page leans in' },
-    { type: 'demo', demo: 'toast-gather', react: true },
+    { type: 'demo', demo: 'toast-gather' },
   ],
 }
