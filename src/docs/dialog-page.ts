@@ -1,13 +1,8 @@
 // The Dialog page, kept apart from the page list.
 
 import type { DocPage } from './content.ts'
-import {
-  DIALOG_CLOSE_PROPS,
-  DIALOG_CONTENT_PROPS,
-  DIALOG_FOOTER_PROPS,
-  DIALOG_PROPS,
-  DIALOG_TRIGGER_PROPS,
-} from './dialog-api.ts'
+import { DIALOG_CLOSE_PROPS, DIALOG_CONTENT_PROPS, DIALOG_FOOTER_PROPS, DIALOG_PROPS } from './dialog-api.ts'
+import { TRIGGER_PROPS } from './popup-api.ts'
 
 /** The Dialog page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type DialogDemoId =
@@ -86,7 +81,7 @@ export const DIALOG_PAGE: DocPage = {
       type: 'props',
       of: 'GlassDialogTrigger',
       selector: '[lgGlassDialogTrigger]',
-      rows: DIALOG_TRIGGER_PROPS,
+      rows: TRIGGER_PROPS,
       like: 'GlassButton',
     },
     { type: 'props', of: 'GlassDialogContent', selector: 'dialog[lgGlassDialogContent]', rows: DIALOG_CONTENT_PROPS },

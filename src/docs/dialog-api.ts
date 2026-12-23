@@ -47,41 +47,6 @@ export const DIALOG_PROPS: PropRow[] = [
   },
 ]
 
-export const DIALOG_TRIGGER_PROPS: PropRow[] = [
-  {
-    name: 'asChild',
-    type: 'boolean',
-    default: 'false',
-    description: 'Put the trigger on the one element inside it, a button of your own.',
-    differs: {
-      svelte: {
-        name: 'child',
-        type: 'Snippet<[props]>',
-        description: 'Draws a button of your own. Spread what it is given on that button.',
-      },
-      solid: {
-        name: 'as',
-        type: 'string | Component',
-        description: 'A button of your own: the name of an element, or a component that hands its props on to one.',
-      },
-      angular: null,
-    },
-  },
-  {
-    name: '…rest',
-    type: 'GlassButton props',
-    description: 'Everything a [Button](button) takes, since the trigger is one.',
-    differs: {
-      angular: {
-        name: '[lgGlassButton]',
-        type: 'attribute',
-        description:
-          'Put it on the same element and the trigger is a [Button](button). Without it, the button is your own.',
-      },
-    },
-  },
-]
-
 export const DIALOG_CONTENT_PROPS: PropRow[] = [
   {
     name: 'dim',
