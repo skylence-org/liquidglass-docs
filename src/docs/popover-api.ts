@@ -1,7 +1,7 @@
 // The rows of the Popover page's API reference, kept apart from the page itself.
 
 import type { PropRow } from './api.ts'
-import { elementRows } from './control-api.ts'
+import { elementRows, refRow } from './control-api.ts'
 import { CHILDREN_ROW, contentRows, openRows, OVER_ROW, TEMPO_ROW } from './popup-api.ts'
 
 export const POPOVER_PROPS: PropRow[] = [...openRows('popover', 'a `GlassPopoverClose`'), TEMPO_ROW, CHILDREN_ROW]
@@ -26,6 +26,7 @@ export const POPOVER_CLOSE_PROPS: PropRow[] = [
     native: true,
     description: 'What it does in a form around it.',
   },
+  refRow('button', 'HTMLButtonElement', 'close button', ['react', 'vue', 'solid']),
   {
     name: '…rest',
     type: 'button attributes',

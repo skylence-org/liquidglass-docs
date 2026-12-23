@@ -109,10 +109,10 @@ export const PAGES: DocPage[] = [
         'The webgl2 tier draws the glass the way Liquid Glass UI draws its button glass. It runs the same fragment shader with the same values, so over the same backdrop the two match pixel for pixel.',
       ),
       p(
-        'With an image or a canvas as `backdrop`, the glass shows that and nothing else. `backdrop` can also be a CSS selector: the glass then paints its own picture of what the page holds behind it, inside the closest ancestor that matches, and paints it again when that content changes. It cannot follow a video or a canvas of yours that way; pass those as the `backdrop` themselves, or add `live`.',
+        'With an image or a canvas as `backdrop`, the glass shows that and nothing else. `backdrop` can also be a CSS selector: the glass then paints its own picture of what the page holds behind it, inside the closest ancestor that matches, and paints it again when that content changes, for as long as the glass is on screen. It cannot follow a video or a canvas of yours that way; pass those as the `backdrop` themselves, or add `live`.',
       ),
       p(
-        'Every glass on a page shares one WebGL context, and a backdrop is uploaded when it changes, not on every frame, unless you ask for that with `live`.',
+        'Every glass on a page shares one WebGL context, and a backdrop is uploaded when it changes, not on every frame, unless you ask for that with `live`. Glass that a CSS transition or animation moves shows what lies behind it all the way.',
       ),
       h('Packages'),
       p(
@@ -144,7 +144,9 @@ export const PAGES: DocPage[] = [
       h('Install'),
       { type: 'install' },
       h('Without a framework'),
-      p('The core on its own has no framework in it and works on any element.'),
+      p(
+        'The core on its own has no framework in it and works on any element. The [Astro app](https://github.com/skylence-org/liquidglass/tree/main/examples/astro) uses it in plain scripts.',
+      ),
       { type: 'code', title: 'terminal', code: 'npm install @skylence-ai/liquidglass' },
       h('The material'),
       p('Import the stylesheet once. Every element with `data-glass` then gets the frosted material, with no script.'),
@@ -161,7 +163,7 @@ export const PAGES: DocPage[] = [
       ),
       h('Example apps'),
       p(
-        'The library has an app for each framework, with server rendering and the components of these docs on a few pages: [Next.js](https://github.com/skylence-org/liquidglass/tree/main/examples/next), [Nuxt](https://github.com/skylence-org/liquidglass/tree/main/examples/nuxt), [SvelteKit](https://github.com/skylence-org/liquidglass/tree/main/examples/sveltekit), [SolidStart](https://github.com/skylence-org/liquidglass/tree/main/examples/solidstart) and [Angular](https://github.com/skylence-org/liquidglass/tree/main/examples/angular).',
+        'The library has an app for each framework, with server rendering and the components of these docs on a few pages: [Next.js](https://github.com/skylence-org/liquidglass/tree/main/examples/next), [Nuxt](https://github.com/skylence-org/liquidglass/tree/main/examples/nuxt), [SvelteKit](https://github.com/skylence-org/liquidglass/tree/main/examples/sveltekit), [SolidStart](https://github.com/skylence-org/liquidglass/tree/main/examples/solidstart) and [Angular](https://github.com/skylence-org/liquidglass/tree/main/examples/angular). There is one for [Astro](https://github.com/skylence-org/liquidglass/tree/main/examples/astro) too, with the core in plain scripts and React islands.',
       ),
     ],
   },

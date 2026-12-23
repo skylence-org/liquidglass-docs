@@ -22,7 +22,7 @@ export const CARD_BLOCKS: Block[] = [
     'The glass draws only what you pass as `backdrop`: an image or a canvas under it, or a ref to one, read when the card mounts. Page content between the backdrop and the card does not show through. A card on a flat colour has nothing to bend, so give it something to sit over: a photo, a wallpaper, a scene. With no backdrop, or no WebGL2, the card keeps its CSS look.',
   ),
   p(
-    'The glass draws when something changes and rests otherwise, so a still backdrop needs nothing more. Pass `live` when the canvas keeps changing: the card then reads it again on every frame, for as long as it is on screen.',
+    'The glass draws when something changes and rests otherwise, so a still backdrop needs nothing more, also when a CSS transition or animation moves the card. Pass `live` when the canvas keeps changing: the card then reads it again on every frame, for as long as it is on screen.',
   ),
   h('Look'),
   p(

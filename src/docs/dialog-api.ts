@@ -1,7 +1,7 @@
 // The rows of the Dialog page's API reference, kept apart from the page itself.
 
 import type { PropRow } from './api.ts'
-import { elementRows } from './control-api.ts'
+import { elementRows, refRow } from './control-api.ts'
 
 export const DIALOG_PROPS: PropRow[] = [
   { name: 'open', type: 'boolean', twoWay: true, description: 'Whether it is open, when you keep the state.' },
@@ -125,6 +125,7 @@ export const DIALOG_CLOSE_PROPS: PropRow[] = [
     native: true,
     description: '`submit` answers with the form around it, which closes the dialog once it is valid.',
   },
+  refRow('button', 'HTMLButtonElement', 'answer', ['react', 'vue', 'solid']),
   {
     name: '…rest',
     type: 'button attributes',
@@ -138,4 +139,5 @@ export const DIALOG_FOOTER_PROPS: PropRow[] = [
     type: 'boolean',
     description: 'Whether the answers stand on each other. Left out, they do from three on.',
   },
+  refRow('div', 'HTMLDivElement', 'footer', ['react', 'vue', 'solid']),
 ]

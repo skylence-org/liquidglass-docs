@@ -68,27 +68,29 @@ export const inputRows = (outside: string, more = ''): PropRow[] => [
   },
 ]
 
-/** What a component that is one element (`tag`, of the type `node`) hands on to it. `what` names it, `such` some attributes, `only` who has a ref of it. */
-export const elementRows = (
+/** The ref of a component that is one element (`tag`, of the type `node`). `what` names it, `only` who has a ref of it. */
+export const refRow = (
   tag: string,
   node: string,
   what: string,
-  such: string,
   only: FrameworkId[] = ['react', 'vue', 'svelte', 'solid'],
-): PropRow[] => [
+): PropRow => ({
+  name: 'ref',
+  type: `Ref<${node}>`,
+  description: `The ${what}, a \`<${tag}>\`.`,
+  only,
+  differs: {
+    vue: { type: 'template ref', description: `The component, which has the \`<${tag}>\` as \`$el\`.` },
+    svelte: { type: `${node} | null`, description: `The \`<${tag}>\`: \`bind:ref\`.` },
+    angular: null,
+  },
+})
+
+/** What such a component hands on to its element. `such` names some attributes. */
+export const elementRows = (tag: string, node: string, what: string, such: string, only?: FrameworkId[]): PropRow[] => [
   { name: 'className', type: 'string', description: `The class of the ${what}.` },
   { name: 'style', type: 'CSSProperties', description: `The style of the ${what}.`, differs: STYLE },
-  {
-    name: 'ref',
-    type: `Ref<${node}>`,
-    description: `The ${what}, a \`<${tag}>\`.`,
-    only,
-    differs: {
-      vue: { type: 'template ref', description: `The component, which has the \`<${tag}>\` as \`$el\`.` },
-      svelte: { type: `${node} | null`, description: `The \`<${tag}>\`: \`bind:ref\`.` },
-      angular: null,
-    },
-  },
+  refRow(tag, node, what, only),
   {
     name: '…rest',
     type: `${tag} attributes`,

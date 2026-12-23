@@ -98,5 +98,5 @@ export const SLIDE_TO_CONFIRM_PROPS: PropRow[] = [
     description: 'Takes the track out of use. It cannot get the focus either.',
   },
   { name: 'tier', type: "'css' | 'webgl2'", default: "'webgl2'", description: 'The highest tier to use.' },
-  ...elementRows('div', 'HTMLDivElement', 'track', '`id`', ['vue', 'svelte', 'solid']),
+  ...elementRows('div', 'HTMLDivElement', 'track', '`id`'),
 ]
