@@ -5,21 +5,21 @@ import type { DocPage } from './content.ts'
 /** The Switch page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type SwitchDemoId = 'switch-basic' | 'switch-controlled' | 'switch-disabled' | 'switch-form' | 'switch-options'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const SWITCH_PAGE: DocPage = {
   slug: 'switch',
   group: 'glass',
   title: 'Switch',
   description: 'An on and off switch with a glass knob.',
   blocks: [
-    { type: 'demo', demo: 'switch-basic', title: 'A label and a description', react: true },
+    { type: 'demo', demo: 'switch-basic', title: 'A label and a description' },
     { type: 'h', text: 'Controlled' },
-    { type: 'demo', demo: 'switch-controlled', react: true },
+    { type: 'demo', demo: 'switch-controlled' },
     { type: 'h', text: 'Disabled' },
-    { type: 'demo', demo: 'switch-disabled', react: true },
+    { type: 'demo', demo: 'switch-disabled' },
     { type: 'h', text: 'In a form' },
-    { type: 'demo', demo: 'switch-form', react: true },
+    { type: 'demo', demo: 'switch-form' },
     { type: 'h', text: 'Size and colour' },
-    { type: 'demo', demo: 'switch-options', react: true },
+    { type: 'demo', demo: 'switch-options' },
   ],
 }
