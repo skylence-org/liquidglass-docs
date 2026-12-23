@@ -11,6 +11,8 @@ export type PropRow = Cells & {
   twoWay?: true
   /** An attribute of the element inside, which Vue's types do not name: it hands the ones it does not know on. */
   native?: true
+  /** The frameworks that have it, where it is not all five. */
+  only?: FrameworkId[]
   /** What a framework writes in another way than `rowIn` works out, or `null` where it has no such prop. */
   differs?: Partial<Record<Exclude<FrameworkId, 'react'>, Partial<Cells> | null>>
 }
@@ -50,11 +52,11 @@ function typeIn(name: string, type: string, id: FrameworkId): string {
 
 /** The row as `id` writes it, or undefined where that framework has no such prop. */
 export function rowIn(
-  { name, type, default: preset, description, twoWay, differs }: PropRow,
+  { name, type, default: preset, description, twoWay, only, differs }: PropRow,
   id: FrameworkId,
 ): Cells | undefined {
   const own = id === 'react' ? undefined : differs?.[id]
-  if (own === null) return undefined
+  if (own === null || only?.includes(id) === false) return undefined
   const cells: Cells = {
     name: nameIn(name, id),
     type: typeIn(name, type, id),

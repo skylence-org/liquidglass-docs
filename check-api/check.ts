@@ -6,7 +6,7 @@ import { PAGES, type Block } from '../src/docs/content.ts'
 import { FRAMEWORKS } from '../src/docs/frameworks.ts'
 import { propsOf, selectorOf, type Source } from './props.ts'
 
-type Table = Extract<Block, { type: 'props' | 'fields' }>
+type Table = Extract<Block, { type: 'props' | 'fields' | 'items' }>
 
 /** The prop a name in a table stands for: `@checkedChange` is Vue's `onCheckedChange`, `(checkedChange)` Angular's `checkedChange`. */
 function propOf(name: string): string {
@@ -24,8 +24,8 @@ const HOST = new Set(['class', 'style'])
 const UNUSED = new Map([['GlassButton', ['shadow', 'kind', 'blur', 'restHeight', 'optics', 'droplet']]])
 
 function problems(table: Table, source: Source): string[] {
-  const type = source === 'angular' || source === 'core' ? table.of : `${table.of}Props`
-  const declared = propsOf(source, table.of)
+  const type = table.type !== 'props' || source === 'angular' ? table.of : `${table.of}Props`
+  const declared = propsOf(source, type)
   if (declared === undefined) return [`${source}: no ${type}`]
   // Vue's types do not name the attributes that go to the element inside.
   const native = new Set(source === 'vue' ? table.rows.filter((row) => row.native).map((row) => row.name) : [])
@@ -57,11 +57,13 @@ function problems(table: Table, source: Source): string[] {
 const found = PAGES.flatMap((page) =>
   page.blocks.flatMap((block): string[] => {
     if (block.type === 'fields') return problems(block, 'core').map((text) => `${page.slug}, ${text}`)
-    if (block.type !== 'props') return []
-    const selector = selectorOf(block.of)
+    if (block.type !== 'props' && block.type !== 'items') return []
+    const selector = block.type === 'props' ? selectorOf(block.of) : undefined
     return [
       ...FRAMEWORKS.flatMap(({ id }) => problems(block, id)),
-      ...(selector === block.selector ? [] : [`angular: the selector of ${block.of} is ${String(selector)}`]),
+      ...(block.type === 'items' || selector === block.selector
+        ? []
+        : [`angular: the selector of ${block.of} is ${String(selector)}`]),
     ].map((text) => `${page.slug}, ${text}`)
   }),
 )

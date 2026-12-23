@@ -58,25 +58,25 @@ const SIGNAL = /^(?:Input|Model|OutputEmitter)/u
 const templateName = (prop: ts.Symbol): string =>
   /\balias: '(?<alias>[^']+)'/u.exec(prop.valueDeclaration?.getText() ?? '')?.groups?.['alias'] ?? prop.name
 
-/** What `name` is declared as: `GlassSwitchProps`, and in Angular the class `GlassSwitch`. */
+/** What a package exports as `name`. */
 function find(id: Source, name: string): ts.Symbol | undefined {
-  const type = id === 'angular' || id === 'core' ? name : `${name}Props`
-  const found = exportsOf(id).find((symbol) => symbol.name === type)
+  const found = exportsOf(id).find((symbol) => symbol.name === name)
   return found !== undefined && found.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(found) : found
 }
 
-/** The props of the component `name` (`GlassSwitch`), or undefined when the package has no such component. */
+/** The props in `name`: a type (`GlassSwitchProps`), or an Angular component. Undefined when the package has no such thing. */
 export function propsOf(id: Source, name: string): Declared[] | undefined {
   const symbol = find(id, name)
   if (symbol === undefined) return undefined
+  const isClass = (symbol.flags & ts.SymbolFlags.Class) !== 0
   return checker.getPropertiesOfType(checker.getDeclaredTypeOfSymbol(symbol)).map((prop) => {
     const type = checker.typeToString(checker.getTypeOfSymbol(prop), undefined, ts.TypeFormatFlags.NoTruncation)
     return {
-      name: id === 'angular' ? templateName(prop) : prop.name,
+      name: isClass ? templateName(prop) : prop.name,
       type,
       doc: ts.displayPartsToString(prop.getDocumentationComment(checker)),
       // An Angular component's other members are its insides.
-      own: isOwn(prop) && (id !== 'angular' || SIGNAL.test(type)),
+      own: isOwn(prop) && (!isClass || SIGNAL.test(type)),
     }
   })
 }

@@ -15,7 +15,7 @@ export const CARD_BLOCKS: Block[] = [
   h('Usage'),
   { type: 'code', title: 'widget.tsx', code: CARD_USAGE, port: 'widget' },
   p(
-    "Import `glass.css` once. It holds the card's look before the glass draws, and wherever it cannot: corners of 28 px unless you give your own, a tint, a frost and a soft drop shadow. Size and padding are yours, from classes. `className`, `role`, `aria-label` and every other attribute go to the `<div>`.",
+    "Import `glass.css` once. It holds the card's look before the glass draws, and wherever it cannot: corners of 28 px unless you give your own, a tint, a frost and a soft drop shadow. Size and padding are yours, from classes. Your class, `role`, `aria-label` and every other attribute go to the `<div>`.",
   ),
   h('Backdrop'),
   p(
