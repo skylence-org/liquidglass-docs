@@ -1,6 +1,7 @@
 // The single source of truth for the documentation. Plain data, no React: the site renders it,
 // and vite.config.ts reads it to list the pages to prerender.
 
+import type { PropRow } from './api.ts'
 import { BUTTON_PROPS } from './button-api.ts'
 import { CARD_PAGE } from './card-page.ts'
 import { CHECKBOX_PAGE, type CheckboxDemoId } from './checkbox-page.ts'
@@ -24,8 +25,13 @@ export type Block =
   | { type: 'frameworks' }
   /** A live example from src/docs/demos, shown with its own source unless `code` is false. `only` names the frameworks it has a sample in, when that is not all five. `quick` puts the Quick switch (the page's tempo) in its header. */
   | { type: 'demo'; demo: DemoId; title?: string; code?: boolean; only?: FrameworkId[]; quick?: true }
-  /** A component's props, as a table. */
-  | { type: 'props'; rows: PropRow[] }
+  /**
+   * The props of the component `of`, as a table that follows the framework picked. `selector` is what it goes on in
+   * Angular.
+   */
+  | { type: 'props'; of: string; rows: PropRow[]; selector: string }
+  /** The fields of `of`, a type of the core's page effects: the same in every framework. */
+  | { type: 'fields'; of: string; rows: PropRow[] }
 
 /** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type DemoId =
@@ -46,9 +52,6 @@ export type DemoId =
 
 /** A code sample that has a file in each framework, besides the demos' own. */
 export type PortId = DemoId | 'hero' | 'player' | 'docs-link' | 'widget'
-
-/** One row of a component's API reference. */
-export type PropRow = { name: string; type: string; default?: string; description: string }
 
 export type DocGroup = 'start' | 'glass'
 
@@ -96,7 +99,7 @@ export const PAGES: DocPage[] = [
         items: [
           '**css**: the frosted material alone. This is what a browser gets when it can draw neither of the tiers below.',
           '**svg**: a bent rim drawn by an SVG displacement filter inside `backdrop-filter`. Only Chromium-family browsers draw it; Safari and Firefox keep the frosted material.',
-          '**webgl2**: pass `backdrop`, an image or a canvas under the glass, and the glass is drawn from it in WebGL2, in every engine that has WebGL2.',
+          '**webgl2**: pass `backdrop`, such as an image or a canvas under the glass, and the glass is drawn from it in WebGL2, in every engine that has WebGL2.',
         ],
       },
       h('The webgl2 look'),
@@ -104,7 +107,10 @@ export const PAGES: DocPage[] = [
         'The webgl2 tier draws the glass the way Liquid Glass UI draws its button glass. It runs the same fragment shader with the same values, so over the same backdrop the two match pixel for pixel.',
       ),
       p(
-        'The backdrop is one the page passes in. liquidglass does not take a picture of the page by itself. Every glass on a page shares one WebGL context, and each backdrop is uploaded once, not on every frame.',
+        'With an image or a canvas as `backdrop`, the glass shows that and nothing else. `backdrop` can also be a CSS selector: the glass then paints its own picture of what the page holds behind it, inside the closest ancestor that matches, and paints it again when that content changes. It cannot follow a video or a canvas of yours that way; pass those as the `backdrop` themselves, or add `live`.',
+      ),
+      p(
+        'Every glass on a page shares one WebGL context, and a backdrop is uploaded when it changes, not on every frame, unless you ask for that with `live`.',
       ),
       h('Packages'),
       p(
@@ -149,7 +155,11 @@ export const PAGES: DocPage[] = [
       { type: 'code', title: 'main.ts', code: CORE },
       h('In a framework'),
       p(
-        "Each package's `Glass` renders an element with `data-glass` (a div, and `<lg-glass>` in Angular) and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image or a canvas, or what your framework holds one in: a ref, a template reference or a bound element.",
+        "Each package's `Glass` renders an element with `data-glass` (a div, and `<lg-glass>` in Angular) and calls `createGlass` after it mounts, so the server and the client render the same markup. `backdrop` takes an image or a canvas, or what your framework holds one in: a ref, a template reference or a bound element. It also takes a CSS selector.",
+      ),
+      h('Example apps'),
+      p(
+        'The library has an app for each framework, with server rendering and the components of these docs on a few pages: [Next.js](https://github.com/skylence-org/liquidglass/tree/main/examples/next), [Nuxt](https://github.com/skylence-org/liquidglass/tree/main/examples/nuxt), [SvelteKit](https://github.com/skylence-org/liquidglass/tree/main/examples/sveltekit), [SolidStart](https://github.com/skylence-org/liquidglass/tree/main/examples/solidstart) and [Angular](https://github.com/skylence-org/liquidglass/tree/main/examples/angular).',
       ),
     ],
   },
@@ -209,7 +219,7 @@ export const PAGES: DocPage[] = [
         'Press a button and drag: it follows the pointer a little way, stretches along the pull and thins across it, then swings back when you let go. A press that does not move is a click as ever, the keys move nothing, and under reduced motion nothing is pulled. The two round buttons follow from the point you pressed; the wide one waits until the pointer is past its edge. The ruler is plain canvas, there to read the stretch against. Pass `pull={false}` to keep a button still.',
       ),
       h('API reference'),
-      { type: 'props', rows: BUTTON_PROPS },
+      { type: 'props', of: 'GlassButton', selector: 'button[lgGlassButton]', rows: BUTTON_PROPS },
       h('In your framework'),
       p('The props are the same in every package; a framework only spells some of them its own way.'),
       {

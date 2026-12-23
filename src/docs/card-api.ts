@@ -1,6 +1,6 @@
 // The rows of the Card page's API reference, kept apart from the page itself.
 
-import type { PropRow } from './content.ts'
+import type { PropRow } from './api.ts'
 
 export const CARD_PROPS: PropRow[] = [
   {
@@ -12,8 +12,9 @@ export const CARD_PROPS: PropRow[] = [
   },
   {
     name: 'backdrop',
-    type: 'image, canvas or a ref to one',
-    description: 'What the glass draws from, on the webgl2 tier.',
+    type: 'image, canvas, a ref to one, or string',
+    description:
+      'What the glass draws from, on the webgl2 tier. A string is a CSS selector: the glass draws what the page holds behind it, inside the closest ancestor that matches.',
   },
   {
     name: 'tint',
@@ -47,8 +48,18 @@ export const CARD_PROPS: PropRow[] = [
     description: 'The highest tier to use.',
   },
   {
+    name: 'ref',
+    type: 'Ref<HTMLDivElement>',
+    description: 'The `<div>`.',
+    differs: {
+      vue: { type: 'template ref', description: 'The component, which has the `<div>` as `$el`.' },
+      svelte: { type: 'HTMLDivElement | null', description: 'The `<div>`: `bind:ref`.' },
+      angular: null,
+    },
+  },
+  {
     name: '…rest',
     type: 'div attributes',
-    description: 'Passed to the `<div>`: `className`, `role`, `aria-label`, `onClick`, `ref` and the rest.',
+    description: 'Passed to the `<div>`: `role`, `aria-label`, its class, its events and the rest.',
   },
 ]

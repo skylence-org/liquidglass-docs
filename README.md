@@ -11,6 +11,6 @@ The site's chrome and styles are ported from [Liquid Glass UI](https://github.co
 ```sh
 npm install
 npm run dev     # local server
-npm run check   # format, lint and type check
+npm run check   # format, lint, type check, and the API tables against the library's types
 npm run build   # static site in .output/public
 ```

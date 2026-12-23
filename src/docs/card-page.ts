@@ -37,7 +37,7 @@ export const CARD_BLOCKS: Block[] = [
     'A home screen of widgets: an activity ring, the battery of three devices and a track that is playing. The wallpaper is five bands of colour and three flat discs, painted on one canvas that is the backdrop of every card, and the rims bend it. Nothing moves behind these cards, so none of them is `live`. The cards are plain `<div>`s inside, so anything fits on them: a ring, bars, text.',
   ),
   h('API reference'),
-  { type: 'props', rows: CARD_PROPS },
+  { type: 'props', of: 'GlassCard', selector: 'div[lgGlassCard]', rows: CARD_PROPS },
   h('In your framework'),
   p('The props are the same in every package; a framework only spells some of them its own way.'),
   {

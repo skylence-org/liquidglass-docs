@@ -1,11 +1,14 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 
+import { pageBySlug } from '../docs/content.ts'
+import { DocLink } from './links.tsx'
+
 // Site chrome is deliberately plain. The frame is lines: rails at the column edges, full-bleed
 // dividers, a rivet where they cross.
 
-/** `code` and **bold** inside a docs string. */
+/** `code`, **bold** and [a link](slug) inside a docs string: to a page by its slug, or to an https address. */
 export function Inline({ text }: { text: string }): ReactNode {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/gu)
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/gu)
   return (
     <>
       {parts.map((part, index) => {
@@ -28,10 +31,30 @@ export function Inline({ text }: { text: string }): ReactNode {
             </strong>
           )
         }
+        const link = /^\[(?<label>[^\]]+)\]\((?<to>[^)]+)\)$/u.exec(part)?.groups
+        if (link !== undefined) {
+          // oxlint-disable-next-line react/no-array-index-key -- the parts of one fixed string never reorder
+          return <InlineLink key={index} label={link['label'] ?? ''} to={link['to'] ?? ''} />
+        }
         // oxlint-disable-next-line react/no-array-index-key -- the parts of one fixed string never reorder
         return <Fragment key={index}>{part}</Fragment>
       })}
     </>
+  )
+}
+
+const inlineLink = 'text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground'
+
+function InlineLink({ label, to }: { label: string; to: string }): ReactNode {
+  const page = pageBySlug(to)
+  return page === undefined ? (
+    <a href={to} className={inlineLink}>
+      {label}
+    </a>
+  ) : (
+    <DocLink page={page} className={inlineLink}>
+      {label}
+    </DocLink>
   )
 }
 
