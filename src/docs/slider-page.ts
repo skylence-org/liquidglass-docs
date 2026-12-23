@@ -5,7 +5,7 @@ import type { DocPage } from './content.ts'
 /** The Slider page's live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type SliderDemoId = 'slider-basic' | 'slider-range' | 'slider-controlled' | 'slider-disabled' | 'slider-form'
 
-// Only the examples so far; the text, the API table and the other frameworks come later.
+// Only the examples so far; the text and the API table come later.
 export const SLIDER_PAGE: DocPage = {
   slug: 'slider',
   group: 'glass',
@@ -13,14 +13,14 @@ export const SLIDER_PAGE: DocPage = {
   description: 'A range slider with a glass thumb.',
   blocks: [
     { type: 'h', text: 'A label, a value and icons' },
-    { type: 'demo', demo: 'slider-basic', react: true },
+    { type: 'demo', demo: 'slider-basic' },
     { type: 'h', text: 'Min, max and step' },
-    { type: 'demo', demo: 'slider-range', react: true },
+    { type: 'demo', demo: 'slider-range' },
     { type: 'h', text: 'Controlled' },
-    { type: 'demo', demo: 'slider-controlled', react: true },
+    { type: 'demo', demo: 'slider-controlled' },
     { type: 'h', text: 'Disabled' },
-    { type: 'demo', demo: 'slider-disabled', react: true },
+    { type: 'demo', demo: 'slider-disabled' },
     { type: 'h', text: 'In a form' },
-    { type: 'demo', demo: 'slider-form', react: true },
+    { type: 'demo', demo: 'slider-form' },
   ],
 }

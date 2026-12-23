@@ -1,0 +1,24 @@
+<script lang="ts">
+  import '@skylence-ai/liquidglass-svelte/glass.css'
+  import { GlassTabs } from '@skylence-ai/liquidglass-svelte'
+
+  const OPTIONS = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'activity', label: 'Activity' },
+    { value: 'settings', label: 'Settings' },
+  ]
+
+  // Tabs of their own: `defaultValue` picks the first one, `onValueChange` hears each choice. A click, the
+  // left and right arrows, Home and End all move the glass lens.
+  let chosen = $state('overview')
+</script>
+
+<div class="flex min-h-48 w-full flex-col items-center justify-center gap-4 rounded-xl bg-stage p-6">
+  <GlassTabs
+    aria-label="Project"
+    options={OPTIONS}
+    defaultValue="overview"
+    onValueChange={(value) => (chosen = value)}
+  />
+  <p role="status" class="h-5 text-ui text-muted-foreground">Chosen: {chosen}</p>
+</div>
