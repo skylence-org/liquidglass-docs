@@ -7,7 +7,7 @@ import { Inline } from './chrome.tsx'
 import { FrameworkTabs } from './framework.tsx'
 
 /** A component's API reference, in the framework picked: where it comes from, and its props. */
-export function PropsView({ block }: { block: Extract<Block, { type: 'props' | 'fields' }> }): ReactNode {
+export function PropsView({ block }: { block: Extract<Block, { type: 'props' | 'fields' | 'items' }> }): ReactNode {
   if (block.type === 'fields') return <PropsTable rows={block.rows} id="react" />
   return (
     <FrameworkTabs
@@ -15,7 +15,7 @@ export function PropsView({ block }: { block: Extract<Block, { type: 'props' | '
         <>
           <p className="text-body-sm text-muted-foreground">
             <Inline
-              text={`\`${block.of}\` from \`${frameworkById(id).pkg}\`${id === 'angular' ? `, on \`${block.selector}\`` : ''}.`}
+              text={`\`${block.of}\` from \`${frameworkById(id).pkg}\`${id === 'angular' && block.type === 'props' ? `, on \`${block.selector}\`` : ''}.`}
             />
           </p>
           <PropsTable rows={block.rows} id={id} />

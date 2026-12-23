@@ -32,6 +32,8 @@ export type Block =
   | { type: 'props'; of: string; rows: PropRow[]; selector: string }
   /** The fields of `of`, a type of the core's page effects: the same in every framework. */
   | { type: 'fields'; of: string; rows: PropRow[] }
+  /** The fields of `of`, a type that each of the five packages exports as its own: what a prop holds a list of. */
+  | { type: 'items'; of: string; rows: PropRow[] }
 
 /** The live examples, by the file they are in (src/docs/demos/<id>.tsx). */
 export type DemoId =
@@ -176,7 +178,7 @@ export const PAGES: DocPage[] = [
       h('Usage'),
       { type: 'code', title: 'player.tsx', code: USAGE, port: 'player' },
       p(
-        'Import `glass.css` once. It holds the button\'s sizes, layout and fallback look, so the button needs no Tailwind; your own classes override all of it. `type` is `"button"` unless you pass another, and `onClick`, `disabled`, `className` and every other attribute go to the `<button>`.',
+        'Import `glass.css` once. It holds the button\'s sizes, layout and fallback look, so the button needs no Tailwind; your own classes override all of it. `type` is `"button"` unless you pass another, and `disabled`, `aria-label`, your class and every other attribute go to the `<button>`.',
       ),
       h('Sizes'),
       p(
@@ -216,7 +218,7 @@ export const PAGES: DocPage[] = [
       ),
       { type: 'demo', demo: 'button-pull', title: 'Hold and drag (pull)' },
       p(
-        'Press a button and drag: it follows the pointer a little way, stretches along the pull and thins across it, then swings back when you let go. A press that does not move is a click as ever, the keys move nothing, and under reduced motion nothing is pulled. The two round buttons follow from the point you pressed; the wide one waits until the pointer is past its edge. The ruler is plain canvas, there to read the stretch against. Pass `pull={false}` to keep a button still.',
+        'Press a button and drag: it follows the pointer a little way, stretches along the pull and thins across it, then swings back when you let go. A press that does not move is a click as ever, the keys move nothing, and under reduced motion nothing is pulled. The two round buttons follow from the point you pressed; the wide one waits until the pointer is past its edge. The ruler is plain canvas, there to read the stretch against. Turn `pull` off to keep a button still.',
       ),
       h('API reference'),
       { type: 'props', of: 'GlassButton', selector: 'button[lgGlassButton]', rows: BUTTON_PROPS },

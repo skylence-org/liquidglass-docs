@@ -71,6 +71,7 @@ export function BlockView({ block }: { block: Block }): ReactNode {
     }
     case 'props':
     case 'fields':
+    case 'items':
       return <PropsView block={block} />
   }
 }

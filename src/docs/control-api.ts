@@ -1,9 +1,17 @@
-// The rows that the controls (Switch, Slider, Checkbox) have in common.
+// The rows that components have in common: the press, the input inside, the element a component is, the field's glass.
 
 import type { PropRow } from './api.ts'
+import type { FrameworkId } from './frameworks.ts'
 
-const NATIVE =
+export const NATIVE =
   '`id`, `name`, `disabled`, `required`, `title`, `tabindex`, `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-invalid`'
+
+export const STYLE = {
+  vue: { type: 'StyleValue' },
+  svelte: { type: 'string' },
+  solid: { type: 'JSX.CSSProperties' },
+  angular: { type: 'string' },
+} as const
 
 export const PRESS_ROWS: PropRow[] = [
   {
@@ -26,24 +34,27 @@ export const PRESS_ROWS: PropRow[] = [
   },
 ]
 
+/** The ref of the `<input>` inside. */
+export const INPUT_REF: PropRow = {
+  name: 'ref',
+  type: 'Ref<HTMLInputElement>',
+  description: 'The input.',
+  differs: {
+    vue: { type: 'template ref', description: 'The component, which has the input as `input`.' },
+    svelte: { type: 'HTMLInputElement | null', description: 'The input: `bind:ref`.' },
+    angular: {
+      name: 'nativeInput',
+      type: 'Signal<ElementRef>',
+      description: 'The input, to read from the component.',
+    },
+  },
+}
+
 /** What the outside takes, the input's ref, and what goes on to the input. `more` names what goes there besides. */
 export const inputRows = (outside: string, more = ''): PropRow[] => [
   { name: 'className', type: 'string', description: `The class of ${outside}. The input inside it cannot be seen.` },
-  { name: 'style', type: 'CSSProperties', description: `The style of ${outside}.`, differs: { ...STYLE } },
-  {
-    name: 'ref',
-    type: 'Ref<HTMLInputElement>',
-    description: 'The input.',
-    differs: {
-      vue: { type: 'template ref', description: 'The component, which has the input as `input`.' },
-      svelte: { type: 'HTMLInputElement | null', description: 'The input: `bind:ref`.' },
-      angular: {
-        name: 'nativeInput',
-        type: 'Signal<ElementRef>',
-        description: 'The input, to read from the component.',
-      },
-    },
-  },
+  { name: 'style', type: 'CSSProperties', description: `The style of ${outside}.`, differs: STYLE },
+  INPUT_REF,
   {
     name: '…rest',
     type: 'input attributes',
@@ -57,9 +68,51 @@ export const inputRows = (outside: string, more = ''): PropRow[] => [
   },
 ]
 
-const STYLE = {
-  vue: { type: 'StyleValue' },
-  svelte: { type: 'string' },
-  solid: { type: 'JSX.CSSProperties' },
-  angular: { type: 'string' },
-} as const
+/** What a component that is one element (`tag`, of the type `node`) hands on to it. `what` names it, `such` some attributes, `only` who has a ref of it. */
+export const elementRows = (
+  tag: string,
+  node: string,
+  what: string,
+  such: string,
+  only: FrameworkId[] = ['react', 'vue', 'svelte', 'solid'],
+): PropRow[] => [
+  { name: 'className', type: 'string', description: `The class of the ${what}.` },
+  { name: 'style', type: 'CSSProperties', description: `The style of the ${what}.`, differs: STYLE },
+  {
+    name: 'ref',
+    type: `Ref<${node}>`,
+    description: `The ${what}, a \`<${tag}>\`.`,
+    only,
+    differs: {
+      vue: { type: 'template ref', description: `The component, which has the \`<${tag}>\` as \`$el\`.` },
+      svelte: { type: `${node} | null`, description: `The \`<${tag}>\`: \`bind:ref\`.` },
+      angular: null,
+    },
+  },
+  {
+    name: '…rest',
+    type: `${tag} attributes`,
+    description: `Passed to the \`<${tag}>\`: ${such}, its events and the rest.`,
+  },
+]
+
+/** The glass of a field: Input and Search. */
+export const FIELD_ROWS: PropRow[] = [
+  {
+    name: 'tint',
+    type: 'number',
+    default: '0.74',
+    description: "How much of the glass's own colour covers the backdrop: 0 is clear, 1 opaque.",
+  },
+  {
+    name: 'blur',
+    type: 'number',
+    default: '3.5',
+    description: 'How much the backdrop is frosted, in px like CSS `blur()`. `0` shows it sharp.',
+  },
+  {
+    name: 'optics',
+    type: 'GlassOptics',
+    description: "Fine-tuning of the glass, merged over the field's own; `dark` holds the values of dark glass.",
+  },
+]

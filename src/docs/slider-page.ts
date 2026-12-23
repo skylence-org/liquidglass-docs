@@ -30,7 +30,7 @@ export const SLIDER_PAGE: DocPage = {
     { type: 'demo', demo: 'slider-range' },
     {
       type: 'p',
-      text: 'The steps are counted from `min` and not from 0: with `min={1}` and `step={2}` the values are 1, 3, 5.',
+      text: 'The steps are counted from `min` and not from 0: with a `min` of 1 and a `step` of 2 the values are 1, 3, 5.',
     },
     { type: 'h', text: 'Controlled' },
     { type: 'demo', demo: 'slider-controlled' },
