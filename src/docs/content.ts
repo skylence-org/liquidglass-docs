@@ -5,6 +5,7 @@ import { BUTTON_PROPS } from './button-api.ts'
 import { CARD_PAGE } from './card-page.ts'
 import { CHECKBOX_PAGE, type CheckboxDemoId } from './checkbox-page.ts'
 import { DISPLAY_PAGES, type DisplayDemoId } from './display-pages.ts'
+import type { FrameworkId } from './frameworks.ts'
 import { CORE, LINK, USAGE } from './samples.ts'
 import { SLIDER_PAGE, type SliderDemoId } from './slider-page.ts'
 import { SWEEP_PAGE, type SweepDemoId } from './sweep-page.ts'
@@ -21,8 +22,8 @@ export type Block =
   | { type: 'install' }
   /** The five frameworks, each with its package. */
   | { type: 'frameworks' }
-  /** A live example from src/docs/demos, shown with its own source unless `code` is false. `react` shows that source without the framework tabs, for an example that has no ports yet. `quick` puts the Quick switch (the page's tempo) in its header. */
-  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean; react?: true; quick?: true }
+  /** A live example from src/docs/demos, shown with its own source unless `code` is false. `only` names the frameworks it has a sample in, when that is not all five. `quick` puts the Quick switch (the page's tempo) in its header. */
+  | { type: 'demo'; demo: DemoId; title?: string; code?: boolean; only?: FrameworkId[]; quick?: true }
   /** A component's props, as a table. */
   | { type: 'props'; rows: PropRow[] }
 
