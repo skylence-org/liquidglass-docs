@@ -29,8 +29,8 @@ export type Block =
    * The props of the component `of`, as a table that follows the framework picked. `selector` is what it goes on in
    * Angular.
    */
-  | { type: 'props'; of: string; rows: PropRow[]; selector: string }
-  /** The fields of `of`, a type of the core's page effects: the same in every framework. */
+  | { type: 'props'; of: string; rows: PropRow[]; selector: string; like?: 'GlassButton' }
+  /** The fields of `of`, a type of the core: the same in every framework. */
   | { type: 'fields'; of: string; rows: PropRow[] }
   /** The fields of `of`, a type that each of the five packages exports as its own: what a prop holds a list of. */
   | { type: 'items'; of: string; rows: PropRow[] }

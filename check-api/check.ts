@@ -47,6 +47,9 @@ function problems(table: Table, source: Source): string[] {
   const wrong = [...shown].filter(
     (name) => !known.has(name) && !native.has(name) && !(source === 'angular' && HOST.has(name)),
   )
+  // A trigger is a button, and takes what a button takes.
+  const like = table.type === 'props' && table.like !== undefined ? propsOf(source, `${table.like}Props`) : []
+  for (const prop of like ?? []) covered.add(prop.name)
   const missing = declared.filter((prop) => prop.own && !covered.has(prop.name))
   return [
     ...wrong.map((name) => `${source}: the table has ${name}, ${type} has not`),
