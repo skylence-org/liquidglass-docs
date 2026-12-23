@@ -2,6 +2,10 @@
 
 import type { PropRow } from './api.ts'
 
+/** Why it opens or closes. A page can be put away and kept in Vue and Angular alone. */
+const reasons = (close: string): string =>
+  `\`reason\` is \`'trigger'\`, \`'escape'\`, \`'outside'\` or \`'close'\` (${close})`
+
 /** The state of what opens; `close` is what closes it from the inside. */
 export const openRows = (what: string, close: string): PropRow[] => [
   { name: 'open', type: 'boolean', twoWay: true, description: 'Whether it is open, when you keep the state.' },
@@ -14,14 +18,19 @@ export const openRows = (what: string, close: string): PropRow[] => [
   {
     name: 'onOpenChange',
     type: '(open, { reason }) => void',
-    description: `It wants to open or close. \`reason\` is \`'trigger'\`, \`'escape'\`, \`'outside'\` or \`'close'\` (${close}).`,
-    differs: { angular: { type: 'boolean', description: 'It wants to open or close.' } },
+    description: `It wants to open or close. ${reasons(close)}.`,
+    differs: {
+      vue: {
+        description: `It wants to open or close. ${reasons(close)}, or \`'hidden'\` when \`KeepAlive\` puts its page away.`,
+      },
+      angular: { type: 'boolean', description: 'It wants to open or close.' },
+    },
   },
   {
     name: '(openChangeDetails)',
     type: '{ open, reason }',
     only: ['angular'],
-    description: `The same, and why. \`reason\` is \`'trigger'\`, \`'escape'\`, \`'outside'\` or \`'close'\` (${close}).`,
+    description: `The same, and why. ${reasons(close)}, or \`'hidden'\` when the router puts its page away and keeps it.`,
   },
 ]
 

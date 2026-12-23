@@ -1,7 +1,7 @@
 // The rows of the Menu page's API reference, kept apart from the page itself.
 
 import type { PropRow } from './api.ts'
-import { elementRows } from './control-api.ts'
+import { elementRows, refRow } from './control-api.ts'
 import { CHILDREN_ROW, contentRows, openRows, OVER_ROW, TEMPO_ROW } from './popup-api.ts'
 
 export const MENU_PROPS: PropRow[] = [...openRows('menu', 'an item was chosen'), OVER_ROW, TEMPO_ROW, CHILDREN_ROW]
@@ -39,17 +39,14 @@ const DISABLED: PropRow = {
   description: 'An item that cannot be chosen, and that the keys skip.',
 }
 
-const PASSED = 'Passed to the `<button>`: `type`, its class, its events and the rest.'
-
-const REST: PropRow = {
-  name: '…rest',
-  type: 'button attributes',
-  description: 'Passed to the `<button>`: `type`, `ref`, its class, its events and the rest.',
-  differs: {
-    vue: { description: PASSED },
-    angular: { description: PASSED },
+const REST: PropRow[] = [
+  refRow('button', 'HTMLButtonElement', 'item'),
+  {
+    name: '…rest',
+    type: 'button attributes',
+    description: 'Passed to the `<button>`: `type`, its class, its events and the rest.',
   },
-}
+]
 
 const VALUE: PropRow = {
   name: 'value',
@@ -67,7 +64,7 @@ export const MENU_ITEM_PROPS: PropRow[] = [
     description: 'Red, for an action that cannot be taken back.',
   },
   DISABLED,
-  REST,
+  ...REST,
 ]
 
 export const MENU_CHECKBOX_PROPS: PropRow[] = [
@@ -86,7 +83,7 @@ export const MENU_CHECKBOX_PROPS: PropRow[] = [
   SELECT,
   VALUE,
   DISABLED,
-  REST,
+  ...REST,
 ]
 
 export const MENU_RADIO_GROUP_PROPS: PropRow[] = [
@@ -102,6 +99,7 @@ export const MENU_RADIO_GROUP_PROPS: PropRow[] = [
     description: 'The item picked, each time the user picks another.',
   },
   { ...CHILDREN_ROW, description: 'The radio items.' },
+  refRow('div', 'HTMLDivElement', 'group', ['react', 'vue', 'solid']),
   { name: '…rest', type: 'div attributes', description: 'Passed to the `<div>`: its class, its events and the rest.' },
 ]
 
@@ -113,5 +111,5 @@ export const MENU_RADIO_ITEM_PROPS: PropRow[] = [
   },
   SELECT,
   DISABLED,
-  REST,
+  ...REST,
 ]

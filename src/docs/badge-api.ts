@@ -3,8 +3,6 @@
 import type { PropRow } from './api.ts'
 import { elementRows } from './control-api.ts'
 
-const NAME = { name: 'aria-label' }
-
 export const BADGE_PROPS: PropRow[] = [
   {
     name: 'variant',
@@ -33,17 +31,22 @@ export const BADGE_PROPS: PropRow[] = [
     default: '0.82',
     description: 'How much of its colour covers the badge, from 0 to 1.',
   },
-  { name: 'speed', type: 'number', default: '0.4', description: 'How fast a label flows, in loops per second.' },
+  {
+    name: 'speed',
+    type: 'number',
+    default: '0.4',
+    description: 'How fast a label flows, in loops per second. At `0` it rests.',
+  },
   {
     name: 'dotColor',
     type: 'string',
     description: "The mark between two repeats of the label. Left out, it has the text's colour.",
   },
   {
-    name: 'ariaLabel',
+    name: 'aria-label',
     type: 'string',
     description: 'What a screen reader says in place of the text: `3 unread messages` for a 3.',
-    differs: { svelte: NAME, solid: NAME, angular: NAME },
+    differs: { vue: { name: 'ariaLabel' } },
   },
   {
     name: 'announce',

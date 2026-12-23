@@ -1,7 +1,7 @@
 // The rows of the Tabs page's API reference, kept apart from the page itself.
 
 import type { PropRow } from './api.ts'
-import { elementRows } from './control-api.ts'
+import { elementRows, refRow } from './control-api.ts'
 
 export const TABS_PROPS: PropRow[] = [
   { name: 'options', type: 'GlassTabOption[]', description: 'The tabs, in order. Required.' },
@@ -66,7 +66,7 @@ export const TABS_PROPS: PropRow[] = [
     description: 'The panels: one `GlassTabPanel` per tab. They come after the list of tabs in the page.',
     differs: { vue: { name: '#default', type: 'slot' }, svelte: { type: 'Snippet' }, angular: null },
   },
-  ...elementRows('div', 'HTMLDivElement', 'tab list', '`id`, `aria-label`', ['svelte', 'solid']),
+  ...elementRows('div', 'HTMLDivElement', 'tab list', '`id`, `aria-label`', ['react', 'svelte', 'solid']),
 ]
 
 export const TAB_OPTION: PropRow[] = [
@@ -96,5 +96,6 @@ export const TAB_PANEL_PROPS: PropRow[] = [
     only: ['angular'],
     description: 'The tabs it belongs to, through a template reference: `#range` on the tabs, `[tabs]="range"` here.',
   },
+  refRow('div', 'HTMLDivElement', 'panel', ['react', 'vue', 'solid']),
   { name: '…rest', type: 'div attributes', description: 'Passed to the `<div>`: its class, its events and the rest.' },
 ]

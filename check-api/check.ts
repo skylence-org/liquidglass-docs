@@ -17,12 +17,6 @@ function propOf(name: string): string {
 /** What the class and the style of an Angular component's own element are, is not the component's to declare. */
 const HOST = new Set(['class', 'style'])
 
-/**
- * Options of the glass that the button's type takes along in React, Svelte and Solid, and that are not for a button: they
- * belong to cards, fields and the action button. No row for them.
- */
-const UNUSED = new Map([['GlassButton', ['shadow', 'kind', 'blur', 'restHeight', 'optics', 'droplet']]])
-
 function problems(table: Table, source: Source): string[] {
   const type = table.type !== 'props' || source === 'angular' ? table.of : `${table.of}Props`
   const declared = propsOf(source, type)
@@ -38,12 +32,7 @@ function problems(table: Table, source: Source): string[] {
   const passed = rows
     .filter((row) => row.name.startsWith('…'))
     .flatMap((row) => row.description.match(/(?<=`)[\w-]+(?=`)/gu) ?? [])
-  const covered = new Set([
-    ...shown,
-    ...passed,
-    ...(UNUSED.get(table.of) ?? []),
-    ...[...shown].map((name) => `onUpdate:${name}`),
-  ])
+  const covered = new Set([...shown, ...passed, ...[...shown].map((name) => `onUpdate:${name}`)])
   const wrong = [...shown].filter(
     (name) => !known.has(name) && !native.has(name) && !(source === 'angular' && HOST.has(name)),
   )

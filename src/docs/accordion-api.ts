@@ -1,7 +1,7 @@
 // The rows of the Accordion page's API reference, kept apart from the page itself.
 
 import type { PropRow } from './api.ts'
-import { elementRows } from './control-api.ts'
+import { elementRows, refRow } from './control-api.ts'
 
 export const ACCORDION_PROPS: PropRow[] = [
   {
@@ -90,5 +90,6 @@ export const ACCORDION_ITEM_PROPS: PropRow[] = [
     default: 'false',
     description: 'An item that cannot be opened, and that the keys skip.',
   },
+  refRow('div', 'HTMLDivElement', 'item', ['react', 'vue', 'solid']),
   { name: '…rest', type: 'div attributes', description: 'Passed to the `<div>`: its class, its events and the rest.' },
 ]
